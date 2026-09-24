@@ -1,0 +1,20 @@
+# Segredos
+.env
+.env.*
+*.key
+*.pem
+
+# Saídas geradas (reprodutíveis a partir do .scad)
+stl/*.stl
+stl/*.png
+*.3mf
+*.gcode
+
+# Desenhos originais de pessoas: nunca versionar (Bloco 3, LGPD)
+originais/
+
+# Sistema
+Thumbs.db
+.DS_Store
+__pycache__/
+node_modules/

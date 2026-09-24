@@ -1,0 +1,35 @@
+# Projeto impressao-3d-ia
+
+Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e, em etapa final, produtos derivados de desenhos autorais. Não é sistema de governo: o padrão gov.br, a Conta gov.br e o e-PING **não se aplicam**. Continuam valendo LGPD, segurança, acessibilidade (WCAG 2.1 AA em qualquer interface web) e testes.
+
+## Stack
+- Modelagem: OpenSCAD 2021.01 (instalado via winget). No Windows, usar `"C:\Program Files\OpenSCAD\openscad.com"` na linha de comando; o `.exe` é a interface gráfica e não imprime saída no terminal. Fontes `.scad` em `/modelos`, saídas em `/stl`.
+- Vetorização de desenhos: Inkscape (instalação registrada em `docs/`).
+- Fatiador: Bambu Studio (manual nesta fase; abre STL/3MF sem impressora conectada).
+- Automação: scripts em `/scripts`, testes em `/tests`.
+- Impressora de referência: Bambu Lab A1 mini. **Ainda não adquirida.**
+
+## Fatos verificados (fonte oficial)
+- Volume de impressão do A1 mini: 180 x 180 x 180 mm (páginas oficiais de especificação técnica da Bambu Lab, consultadas em 24/09/2026).
+- Temperatura máxima do bico 300 °C e da mesa 80 °C (mesma fonte, via busca).
+- Materiais sem câmara fechada: PLA, PETG, TPU. Não recomendados: ABS, ASA, PC, PA (mesma fonte).
+- Bambu Studio CLI: `--slice`, `--load-settings`, `--load-filaments`, `--outputdir`, `--export-3mf`, `--arrange` (wiki oficial do BambuStudio no GitHub). Uso real ainda não testado.
+
+## Parâmetros provisórios (vêm do roteiro do usuário, sem fonte verificada)
+Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 graus; chanfro em vez de filete nas bordas inferiores. Validar com impressão real após a compra.
+
+## Regras de modelagem
+- Todas as dimensões como variáveis parametrizadas no topo do `.scad`, comentadas.
+- Peças maiores que 180 mm: dividir em módulos com encaixe.
+- Após gerar: renderizar PNG de pré-visualização e exportar STL; relatar dimensões finais (bounding box).
+- Regra de negócio (cálculo de preço, checagem de limites) em módulo puro, com teste unitário incluindo um caso de borda e um de erro.
+
+## Governança
+- Apresentar plano antes de qualquer ação que crie, altere ou apague arquivos.
+- Registrar cada fase concluída e cada modelo no cofre Obsidian `Cerebro Pessoal` (`C:\Users\marce\Cerebro Pessoal`), pasta `Impressão 3D/` e `Impressão 3D/Modelos/`, com link para `[[Impressão 3D com IA - MOC]]`.
+- **Não usar o cofre nem os equipamentos institucionais neste projeto.**
+- Nada que envolva a filha do usuário (desenhos, licença, produto derivado) é iniciado antes do Bloco 3 do plano (ver `[[Plano de Ação - Impressão 3D]]`). Desenhos de menor de idade ficam locais; nada é enviado a serviço externo sem decisão do responsável.
+- Somente designs próprios ou com licença comercial expressa entram em catálogo de venda; nunca reproduzir marcas ou personagens de terceiros.
+- Não citar lei, artigo ou norma sem fonte verificada. Na ausência: "Informação normativa não localizada na base de conhecimento atualizada."
+- Credenciais (impressora, APIs, chave do Obsidian) apenas em variáveis de ambiente; nunca em arquivo versionado. Chave do Obsidian: `OBSIDIAN_API_KEY_PESSOAL`.
+- Commits pequenos, no imperativo. Nunca comitar `.env`, credencial, STL/3MF grandes de terceiros ou desenho original de pessoa.
