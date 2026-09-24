@@ -80,3 +80,7 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - Uma cor = um SVG com o mesmo enquadramento; `lib/arte_extrudada.scad` empilha as camadas e o modelo gera uma parte por cor, apoiada em z = 0.
 - O Bambu Studio ignora as cores do 3MF do OpenSCAD (só lê a geometria): use um STL por cor e troque o filamento de cada peça no Bambu.
 - `.esperado.json` aceita `"camada_de_cor": true` (espessura mínima `camada_cor_min_mm`, provisória) e `"soma_de_partes": [...]` (sem interferência).
+
+## Banco de dados do ebook (`ebook/`)
+- SQLite regenerável: `python ebook/importar.py` e `python ebook/exportar.py` (ver `ebook/README.md`). O `.sqlite` e a saída não são versionados.
+- Nenhuma medição entra sem unidade, método, data, natureza e `verificado`; valor provisório nunca é "verificado". Seção com CPF ou e-mail é barrada. Todo conteúdo sai marcado como apoio de IA e aguardando revisão humana.

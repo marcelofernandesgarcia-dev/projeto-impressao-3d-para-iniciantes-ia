@@ -19,3 +19,8 @@ Thumbs.db
 .DS_Store
 __pycache__/
 node_modules/
+
+# Ebook (banco e exportação são regeneráveis)
+ebook/ebook.sqlite
+ebook/ebook.sqlite-journal
+ebook/saida/

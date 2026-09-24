@@ -1,0 +1,99 @@
+{
+  "publico": "iniciante",
+  "excluir_arquivos": [
+    "Pessoal"
+  ],
+  "capitulos": [
+    {
+      "ordem": 1,
+      "slug": "por-que-modelar-por-codigo",
+      "titulo": "Por que modelar em 3D por código",
+      "padroes": [
+        "MOC",
+        "Fluxo de trabalho",
+        "Ferramentas integradas",
+        "Plano de Ação",
+        "Vídeos de referência"
+      ]
+    },
+    {
+      "ordem": 2,
+      "slug": "preparando-o-ambiente",
+      "titulo": "Preparando o ambiente",
+      "padroes": [
+        "Fases 0 e 1",
+        "Restrições de projeto",
+        "Regra do projeto"
+      ]
+    },
+    {
+      "ordem": 3,
+      "slug": "primeiro-modelo",
+      "titulo": "Seu primeiro modelo",
+      "padroes": [
+        "Placa de teste",
+        "Letreiro PAPAI.md",
+        "Modelos/README",
+        "letreiro-papai.md"
+      ]
+    },
+    {
+      "ordem": 4,
+      "slug": "automatizando-e-verificando",
+      "titulo": "Automatizando e verificando",
+      "padroes": [
+        "Fase 3",
+        "Fase 4b",
+        "fatiamento-cli"
+      ]
+    },
+    {
+      "ordem": 5,
+      "slug": "biblioteca-de-modulos",
+      "titulo": "Uma biblioteca de módulos",
+      "padroes": [
+        "Fase 4 -",
+        "Biblioteca/",
+        "biblioteca.md"
+      ]
+    },
+    {
+      "ordem": 6,
+      "slug": "encaixes-e-folgas",
+      "titulo": "Encaixes e folgas",
+      "padroes": [
+        "Calibração de folga",
+        "Placa dividida",
+        "calibracao-folga"
+      ]
+    },
+    {
+      "ordem": 7,
+      "slug": "duas-cores-e-arte-em-camadas",
+      "titulo": "Duas cores e arte em camadas",
+      "padroes": [
+        "Letreiro PAPAI v2",
+        "Fase 4c",
+        "letreiro-papai-v2",
+        "arte-extrudada"
+      ]
+    },
+    {
+      "ordem": 8,
+      "slug": "fatiando-no-bambu-studio",
+      "titulo": "Fatiando no Bambu Studio",
+      "padroes": [
+        "Laboratório Bambu",
+        "laboratorio-bambu"
+      ]
+    },
+    {
+      "ordem": 9,
+      "slug": "licencas-e-venda",
+      "titulo": "Licenças e venda com segurança",
+      "padroes": [
+        "Licenciamento"
+      ]
+    }
+  ]
+}

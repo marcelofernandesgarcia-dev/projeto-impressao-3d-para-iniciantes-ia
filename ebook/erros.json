@@ -1,0 +1,51 @@
+[
+  {
+    "titulo": "O OpenSCAD ignorou em silêncio um parâmetro do conjunto",
+    "o_que_deu_errado": "Um conjunto de parâmetros de teste gerava a peça padrão, sem aviso, e o teste passava por engano.",
+    "causa": "As opções -p e -P do OpenSCAD só aplicam valores literais; variáveis calculadas (como uma folga derivada de outra) são ignoradas sem erro.",
+    "correcao": "Cada chave do conjunto passou a ser aplicada com -D nome=valor, e o ciclo valida que o conjunto existe.",
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "titulo": "Um processo do OpenSCAD ficou órfão depois do tempo limite",
+    "o_que_deu_errado": "Uma renderização lenta continuou rodando por mais de 7 minutos depois de o script dar timeout.",
+    "causa": "openscad.com é só um invólucro que abre o openscad.exe; o timeout do Python encerrava o invólucro, não o processo filho.",
+    "correcao": "O ciclo usa Popen e encerra a árvore inteira com taskkill /F /T, com teste que confere que não sobra processo.",
+    "fonte_arquivo": "docs/fatiamento-cli.md"
+  },
+  {
+    "titulo": "O letreiro saiu em duas peças",
+    "o_que_deu_errado": "A frase de fundo do letreiro v1 se separava em duas peças que não se uniam.",
+    "causa": "O vão entre as letras (5,5 mm) era maior que o dobro do contorno usado para fundir.",
+    "correcao": "Fundo obtido por fechamento (offset para fora e para dentro) e um teste de regressão que exige uma única peça.",
+    "fonte_arquivo": "docs/letreiro-papai.md"
+  },
+  {
+    "titulo": "A vista de cima enganou a leitura do texto",
+    "o_que_deu_errado": "Na vista plana o texto parecia dizer outra palavra e a decisão de design saiu errada.",
+    "causa": "Sem sombra e sem perspectiva, letras muito unidas perdem a forma.",
+    "correcao": "As decisões passaram a ser tomadas com vistas inclinadas e iluminadas, além da vista de cima.",
+    "fonte_arquivo": "docs/letreiro-papai.md"
+  },
+  {
+    "titulo": "O Bambu Studio abriu várias janelas",
+    "o_que_deu_errado": "Cada pedido de abertura do programa criou uma nova instância e as janelas se sobrepuseram.",
+    "causa": "O comando de abrir aplicativo lança um processo novo, sem reaproveitar o que já estava aberto.",
+    "correcao": "Reaproveitar a instância existente, importar com Ctrl+I e dar foco pelo PID; regra registrada em skill do projeto.",
+    "fonte_arquivo": ".claude/skills/acompanhamento-visual/SKILL.md"
+  },
+  {
+    "titulo": "O Bambu Studio ignorou as cores do 3MF do OpenSCAD",
+    "o_que_deu_errado": "Um 3MF colorido exportado pelo OpenSCAD entrou no Bambu Studio com um filamento só.",
+    "causa": "O Bambu só lê as cores de 3MF feitos por ele; de outros programas carrega apenas a geometria.",
+    "correcao": "Uma peça (STL) por cor; o filamento de cada peça é escolhido no Bambu, com uma placa por cor.",
+    "fonte_arquivo": "docs/arte-extrudada.md"
+  },
+  {
+    "titulo": "A camada de cima ficou flutuando",
+    "o_que_deu_errado": "A camada 2 da arte saiu 3 mm acima da mesa e a verificação apontou 112,9 mm² sem apoio.",
+    "causa": "A parte individual mantinha a posição de montagem, empilhada sobre a camada 1.",
+    "correcao": "Cada camada de cor é abaixada para z = 0 quando gerada sozinha; só a vista montada fica empilhada.",
+    "fonte_arquivo": "docs/arte-extrudada.md"
+  }
+]
