@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import malha  # noqa: E402
 import regras  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -152,9 +153,15 @@ def gerar_parte(cfg, modelo, parte, motor, conjunto, saida):
         facetas = geometria.get("facets")
     except (regras.ErroConfiguracao, KeyError, TypeError) as erro:
         raise ErroOpenScad(f"[{parte}/{motor}] o OpenSCAD não gerou geometria mensurável") from erro
+    try:
+        triangulos = malha.ler_stl_binario(stl)
+        volume = round(malha.volume_de_triangulos(triangulos), 3)
+        balanco = round(malha.area_em_balanco(triangulos, cfg["regras"]["angulo_balanco_max_graus"]), 3)
+    except malha.ErroMalha as erro:
+        raise ErroOpenScad(f"[{parte}/{motor}] STL gerado é ilegível: {erro}") from erro
     return {
         "parte": parte, "motor": motor, "arquivo": str(stl.relative_to(RAIZ) if stl.is_relative_to(RAIZ) else stl),
-        "medidas_mm": [round(m, 3) for m in medidas], "facetas": facetas,
+        "medidas_mm": [round(m, 3) for m in medidas], "volume_mm3": volume, "balanco_mm2": balanco, "facetas": facetas,
         "duracao_ms": duracao_ms, "sha256": sha256_arquivo(stl),
     }
 
@@ -176,10 +183,18 @@ def gerar_png(cfg, modelo, conjunto, motor, saida):
 def verificar(cfg, resultado, esperado):
     """Aplica as regras puras a uma parte gerada. Devolve a lista de resultados."""
     tolerancia = cfg["regras"]["tolerancia_mm"]
-    verificacoes = [("volume", regras.cabe_no_volume(resultado["medidas_mm"], cfg["impressora"]["volume_mm"]))]
+    imprimivel, medidas_esperadas = True, None
     if esperado and resultado["parte"] in esperado:
-        verificacoes.append(("medidas", regras.dimensoes_conferem(
-            resultado["medidas_mm"], esperado[resultado["parte"]], tolerancia)))
+        medidas_esperadas, imprimivel = regras.normalizar_esperado(esperado[resultado["parte"]])
+    verificacoes = []
+    if imprimivel:
+        verificacoes.append(("volume", regras.cabe_no_volume(resultado["medidas_mm"], cfg["impressora"]["volume_mm"])))
+        verificacoes.append(("balanco", regras.balanco_aceitavel(
+            resultado["balanco_mm2"], cfg["regras"]["balanco_area_tolerada_mm2"], cfg["regras"]["angulo_balanco_max_graus"])))
+    else:
+        verificacoes.append(("volume", regras.Resultado(True, "vista de conferência, não vai à impressora; volume não verificado")))
+    if medidas_esperadas is not None:
+        verificacoes.append(("medidas", regras.dimensoes_conferem(resultado["medidas_mm"], medidas_esperadas, tolerancia)))
     return verificacoes
 
 

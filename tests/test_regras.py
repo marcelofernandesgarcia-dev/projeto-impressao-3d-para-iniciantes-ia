@@ -9,7 +9,8 @@ import regras  # noqa: E402
 CFG_OK = {
     "openscad": {"executavel": "x", "motor_padrao": "manifold"},
     "impressora": {"volume_mm": [180, 180, 180]},
-    "regras": {"parede_minima_mm": 1.2, "tolerancia_mm": 0.01},
+    "regras": {"parede_minima_mm": 1.2, "tolerancia_mm": 0.01,
+               "angulo_balanco_max_graus": 45, "balanco_area_tolerada_mm2": 1.0},
 }
 
 
@@ -33,6 +34,56 @@ class TestVolume(unittest.TestCase):
 
     def test_erro_numero_de_eixos(self):
         self.assertFalse(regras.cabe_no_volume([150, 50], [180, 180, 180]).ok)
+
+
+class TestBalancoAceitavel(unittest.TestCase):
+    def test_sem_balanco_e_aceito(self):
+        self.assertTrue(regras.balanco_aceitavel(0.0, 1.0, 45).ok)
+
+    def test_borda_igual_a_tolerancia_e_aceito(self):
+        self.assertTrue(regras.balanco_aceitavel(1.0, 1.0, 45).ok)
+
+    def test_borda_um_pouco_acima_reprova(self):
+        r = regras.balanco_aceitavel(1.01, 1.0, 45)
+        self.assertFalse(r.ok)
+        self.assertIn("45", r.mensagem)
+
+    def test_erro_area_negativa_ou_ausente(self):
+        self.assertFalse(regras.balanco_aceitavel(-1, 1.0, 45).ok)
+        self.assertFalse(regras.balanco_aceitavel(None, 1.0, 45).ok)
+
+    def test_configuracao_rejeita_angulo_invalido(self):
+        cfg = {**CFG_OK, "regras": {**CFG_OK["regras"], "angulo_balanco_max_graus": 95}}
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.validar_configuracao(cfg)
+
+
+class TestNormalizarEsperado(unittest.TestCase):
+    def test_lista_e_peca_imprimivel(self):
+        self.assertEqual(regras.normalizar_esperado([150, 50, 4]), ([150, 50, 4], True))
+
+    def test_dicionario_marca_vista_de_conferencia(self):
+        self.assertEqual(regras.normalizar_esperado({"medidas": [300, 50, 8], "imprimivel": False}),
+                         ([300, 50, 8], False))
+
+    def test_borda_dicionario_sem_imprimivel_assume_verdadeiro(self):
+        self.assertEqual(regras.normalizar_esperado({"medidas": [1, 2, 3]}), ([1, 2, 3], True))
+
+    def test_erro_dicionario_sem_medidas(self):
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.normalizar_esperado({"imprimivel": False})
+
+    def test_erro_imprimivel_nao_booleano(self):
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.normalizar_esperado({"medidas": [1, 2, 3], "imprimivel": "nao"})
+
+    def test_erro_quantidade_de_medidas(self):
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.normalizar_esperado([1, 2])
+
+    def test_erro_tipo_invalido(self):
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.normalizar_esperado("150x50")
 
 
 class TestParede(unittest.TestCase):

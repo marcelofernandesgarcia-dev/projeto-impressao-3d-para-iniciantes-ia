@@ -25,6 +25,15 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 - Fatiamento por linha de comando funciona (ver `docs/fatiamento-cli.md`). Tempo e filamento vêm do `.3mf` **fatiado** (`Metadata/slice_info.config`), lido por `scripts/fatiamento.py`; o `.3mf` de projeto (Ctrl+S) não os contém.
 - Bambu Studio: nunca chamar `open_application`; ver skill `acompanhamento-visual`.
 
+## Biblioteca de módulos (Fase 4, verificado em 24/09/2026)
+- Módulos em `lib/` (texto, argola, moldura, standee, encaixe), documentados em `docs/biblioteca.md`. Reutilizar antes de escrever geometria nova; todo módulo novo entra com `assert` de parâmetros e testes de medida, volume, borda e erro em `tests/test_biblioteca.py`.
+- `lib/padroes.scad` e `config/projeto.json` guardam os mesmos valores; um teste garante a igualdade. Alterar os dois juntos.
+- `python scripts/ciclo.py` agora também mede o volume do STL (`volume_mm3`) e a área em balanço (`balanco_mm2`, faces suspensas além de 45°). Toda peça imprimível deve ter 0 mm². O Bambu Studio vem com suporte desligado: o fatiamento sozinho não prova que dispensa suporte.
+- `.esperado.json` aceita `{"medidas": [...], "imprimivel": false}` para vistas de conferência (peça montada) e componentes que não vão sozinhos à impressora (texto de cor).
+- Peça com encaixe: orientação de impressão é decisão de projeto (`imprimir = true` vira a metade B). Sem virar, a verificação de balanço reprova.
+- OpenSCAD: comparação de números decimais em `assert` falha nas bordas por erro de ponto flutuante; testar bordas com margem de 0,01 mm.
+- 111 testes, só biblioteca padrão.
+
 ## Parâmetros provisórios (vêm do roteiro do usuário, sem fonte verificada)
 Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 graus; chanfro em vez de filete nas bordas inferiores. Validar com impressão real após a compra.
 

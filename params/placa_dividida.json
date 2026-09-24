@@ -1,0 +1,23 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "n_pinos": 2
+    },
+    "aba_curta": {
+      "comprimento_aba": 6
+    },
+    "metade_grande": {
+      "comprimento_total": 400
+    },
+    "pinos_juntos": {
+      "n_pinos": 7
+    },
+    "soquete_fundo": {
+      "altura_pino": 2.9
+    },
+    "b_sem_virar": {
+      "imprimir": false
+    }
+  }
+}

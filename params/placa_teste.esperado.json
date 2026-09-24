@@ -1,5 +1,5 @@
 {
   "tudo": [150, 50, 4],
   "placa": [150, 50, 3],
-  "texto": [null, null, 1]
+  "texto": { "medidas": [null, null, 1], "imprimivel": false }
 }

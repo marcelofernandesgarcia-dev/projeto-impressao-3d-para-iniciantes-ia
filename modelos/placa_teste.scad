@@ -1,6 +1,9 @@
 // Placa de identificação paramétrica, com texto em relevo e dois furos escareados.
 // Impressora de referência: Bambu Lab A1 mini (volume 180 x 180 x 180 mm).
 // Uso: openscad.com -D parte="placa" -o stl/placa.stl modelos/placa_teste.scad
+// Usa a biblioteca própria: valores comuns em lib/padroes.scad e o texto em lib/texto.scad.
+use <../lib/texto.scad>
+include <../lib/padroes.scad>   // parede_minima, folga_furo, fonte_padrao, $fn
 
 // ---------- Parâmetros (mm, salvo indicação) ----------
 parte = "tudo";                    // "tudo", "placa" ou "texto" (texto separado permite trocar de cor por camada)
@@ -10,18 +13,15 @@ espessura = 3;                     // altura da placa em Z
 raio_canto = 5;                    // raio dos cantos arredondados
 
 texto = "TESTE";                   // texto em relevo
-fonte = "Liberation Sans:style=Bold";
-tamanho_texto = 18;                // altura nominal das letras
+fonte = fonte_padrao;
+tamanho_texto = 18;               // altura nominal das letras
 altura_relevo = 1;                 // relevo do texto acima da placa
 
 diam_parafuso = 4;                 // parafuso M4
-folga_furo = 0.3;                  // folga para impressão FDM (provisória, validar com peça real)
+                                   // folga_furo vem de lib/padroes.scad (0,3 mm, provisória)
 dist_furo_extremidade = 10;        // distância do centro do furo até a borda menor
 diam_cabeca_escareado = 7.5;       // diâmetro da cabeça na face superior (PROVISÓRIO: conferir com o parafuso real)
 angulo_escareado = 90;             // ângulo total do cone do escareado
-
-parede_minima = 1.2;               // parede mínima adotada no projeto (valor provisório)
-$fn = 64;
 
 // ---------- Derivados ----------
 diam_furo = diam_parafuso + folga_furo;
@@ -55,13 +55,12 @@ module placa() {
     }
 }
 
-module texto_relevo() {
+module texto_da_placa() {
     translate([comprimento / 2, largura / 2, espessura])
-        linear_extrude(altura_relevo)
-            text(texto, size = tamanho_texto, font = fonte, halign = "center", valign = "center");
+        texto_relevo(texto, tamanho_texto, altura_relevo, fonte);
 }
 
 // ---------- Saída ----------
 if (parte == "placa") placa();
-else if (parte == "texto") texto_relevo();
-else { placa(); texto_relevo(); }
+else if (parte == "texto") texto_da_placa();
+else { placa(); texto_da_placa(); }

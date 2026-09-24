@@ -23,6 +23,8 @@ def validar_configuracao(cfg):
         volume = cfg["impressora"]["volume_mm"]
         parede = cfg["regras"]["parede_minima_mm"]
         tolerancia = cfg["regras"]["tolerancia_mm"]
+        angulo = cfg["regras"]["angulo_balanco_max_graus"]
+        area_tolerada = cfg["regras"]["balanco_area_tolerada_mm2"]
         cfg["openscad"]["executavel"]
         cfg["openscad"]["motor_padrao"]
     except (KeyError, TypeError) as erro:
@@ -31,9 +33,33 @@ def validar_configuracao(cfg):
         raise ErroConfiguracao("volume_mm deve ter 3 valores positivos")
     if parede <= 0 or tolerancia < 0:
         raise ErroConfiguracao("parede_minima_mm deve ser positiva e tolerancia_mm não negativa")
+    if not 0 < angulo < 90 or area_tolerada < 0:
+        raise ErroConfiguracao("angulo_balanco_max_graus deve estar entre 0 e 90 e balanco_area_tolerada_mm2 não pode ser negativa")
     if cfg["openscad"]["motor_padrao"] not in ("manifold", "cgal"):
         raise ErroConfiguracao("motor_padrao deve ser 'manifold' ou 'cgal'")
     return cfg
+
+
+def normalizar_esperado(valor):
+    """Interpreta a entrada de um arquivo .esperado.json para uma parte.
+
+    Aceita a lista [x, y, z] (peça imprimível) ou {"medidas": [x, y, z], "imprimivel": false}
+    para vistas de conferência, como a peça montada, que não vão para a impressora.
+    Devolve (medidas, imprimivel).
+    """
+    if isinstance(valor, (list, tuple)):
+        medidas, imprimivel = list(valor), True
+    elif isinstance(valor, dict):
+        if "medidas" not in valor:
+            raise ErroConfiguracao("entrada esperada sem o campo 'medidas'")
+        medidas, imprimivel = list(valor["medidas"]), valor.get("imprimivel", True)
+        if not isinstance(imprimivel, bool):
+            raise ErroConfiguracao("'imprimivel' deve ser verdadeiro ou falso")
+    else:
+        raise ErroConfiguracao(f"entrada esperada inválida: {valor!r}")
+    if len(medidas) != 3:
+        raise ErroConfiguracao("medidas esperadas precisam ter 3 valores")
+    return medidas, imprimivel
 
 
 def cabe_no_volume(dimensoes, volume):
@@ -48,6 +74,16 @@ def cabe_no_volume(dimensoes, volume):
     if excedidas:
         return Resultado(False, "excede o volume de impressão: " + ", ".join(excedidas))
     return Resultado(True, "cabe no volume de impressão")
+
+
+def balanco_aceitavel(area_mm2, tolerada_mm2, angulo_graus):
+    """A área em balanço (faces suspensas mais inclinadas que o limite) está dentro do tolerado?"""
+    if area_mm2 is None or area_mm2 < 0:
+        return Resultado(False, f"área em balanço inválida: {area_mm2}")
+    if area_mm2 > tolerada_mm2:
+        return Resultado(False, f"{area_mm2:.1f} mm2 de faces suspensas além de {angulo_graus:g} graus (tolerado {tolerada_mm2:g} mm2); "
+                                "a peça provavelmente pede suporte ou outra orientação")
+    return Resultado(True, "sem faces suspensas além do limite")
 
 
 def parede_valida(parede_mm, minima_mm):
