@@ -3,7 +3,8 @@
 Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e, em etapa final, produtos derivados de desenhos autorais. Não é sistema de governo: o padrão gov.br, a Conta gov.br e o e-PING **não se aplicam**. Continuam valendo LGPD, segurança, acessibilidade (WCAG 2.1 AA em qualquer interface web) e testes.
 
 ## Stack
-- Modelagem: OpenSCAD 2021.01 (instalado via winget). No Windows, usar `"C:\Program Files\OpenSCAD\openscad.com"` na linha de comando; o `.exe` é a interface gráfica e não imprime saída no terminal. Fontes `.scad` em `/modelos`, saídas em `/stl`.
+- Modelagem: **OpenSCAD 2025.09.23 (snapshot, padrão do projeto)**, em `C:\Program Files\OpenSCAD (Nightly)\`. Usar `openscad.com` na linha de comando (o `.exe` é a interface gráfica e não imprime saída). Motor Manifold: `--backend=manifold` (o padrão é CGAL). Instalador baixado do servidor oficial com SHA-256 conferido. A versão estável 2021.01 continua instalada em `C:\Program Files\OpenSCAD\` como reserva.
+- Fontes `.scad` em `/modelos`, saídas em `/stl`.
 - Vetorização de desenhos: Inkscape (instalação registrada em `docs/`).
 - Fatiador: Bambu Studio (manual nesta fase; abre STL/3MF sem impressora conectada).
 - Automação: scripts em `/scripts`, testes em `/tests`.

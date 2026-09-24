@@ -12,10 +12,10 @@ Projeto pessoal para aprender modelagem 3D por código com OpenSCAD, automatizar
 | `docs/` | Notas de instalação e decisões |
 
 ## Como executar
-Pré-requisito: OpenSCAD 2021.01 (`winget install --id OpenSCAD.OpenSCAD -e`).
+Pré-requisito: OpenSCAD snapshot 2025.09.23 (instalador em `files.openscad.org/snapshots/`). O pacote `OpenSCAD.OpenSCAD.Nightly` do winget aponta para um arquivo removido do servidor e não instala.
 
 ```powershell
-& "C:\Program Files\OpenSCAD\openscad.com" -o stl\peca.stl modelos\peca.scad
+& "C:\Program Files\OpenSCAD (Nightly)\openscad.com" --backend=manifold -o stl\peca.stl modelos\peca.scad
 ```
 
 ## Variáveis de ambiente
