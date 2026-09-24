@@ -1,0 +1,66 @@
+// Placa de identificação paramétrica, com texto em relevo e dois furos escareados.
+// Impressora de referência: Bambu Lab A1 mini (volume 180 x 180 x 180 mm).
+// Uso: openscad.com -D parte="placa" -o stl/placa.stl modelos/placa_teste.scad
+
+// ---------- Parâmetros (mm, salvo indicação) ----------
+parte = "tudo";                    // "tudo", "placa" ou "texto" (texto separado permite trocar de cor por camada)
+comprimento = 150;                 // dimensão em X
+largura = 50;                      // dimensão em Y
+espessura = 3;                     // altura da placa em Z
+raio_canto = 5;                    // raio dos cantos arredondados
+
+texto = "TESTE";                   // texto em relevo
+fonte = "Liberation Sans:style=Bold";
+tamanho_texto = 18;                // altura nominal das letras
+altura_relevo = 1;                 // relevo do texto acima da placa
+
+diam_parafuso = 4;                 // parafuso M4
+folga_furo = 0.3;                  // folga para impressão FDM (provisória, validar com peça real)
+dist_furo_extremidade = 10;        // distância do centro do furo até a borda menor
+diam_cabeca_escareado = 7.5;       // diâmetro da cabeça na face superior (PROVISÓRIO: conferir com o parafuso real)
+angulo_escareado = 90;             // ângulo total do cone do escareado
+
+parede_minima = 1.2;               // parede mínima adotada no projeto (valor provisório)
+$fn = 64;
+
+// ---------- Derivados ----------
+diam_furo = diam_parafuso + folga_furo;
+profundidade_escareado = (diam_cabeca_escareado - diam_furo) / 2 / tan(angulo_escareado / 2);
+parede_sob_escareado = espessura - profundidade_escareado;
+
+// Falha a renderização se o escareado deixar menos que a parede mínima.
+assert(parede_sob_escareado >= parede_minima,
+       str("Parede sob o escareado (", parede_sob_escareado, " mm) menor que o mínimo (", parede_minima, " mm)"));
+assert(diam_cabeca_escareado > diam_furo, "Cabeça do escareado deve ser maior que o furo");
+assert(comprimento <= 180 && largura <= 180, "Peça excede o volume do A1 mini (180 mm); dividir em módulos");
+
+// ---------- Módulos ----------
+module furo_escareado(x, y) {
+    translate([x, y, 0]) {
+        translate([0, 0, -0.01]) cylinder(d = diam_furo, h = espessura + 0.02);
+        translate([0, 0, espessura - profundidade_escareado])
+            cylinder(d1 = diam_furo, d2 = diam_cabeca_escareado, h = profundidade_escareado + 0.01);
+    }
+}
+
+module placa() {
+    difference() {
+        linear_extrude(espessura)
+            offset(r = raio_canto)
+                translate([raio_canto, raio_canto])
+                    square([comprimento - 2 * raio_canto, largura - 2 * raio_canto]);
+        furo_escareado(dist_furo_extremidade, largura / 2);
+        furo_escareado(comprimento - dist_furo_extremidade, largura / 2);
+    }
+}
+
+module texto_relevo() {
+    translate([comprimento / 2, largura / 2, espessura])
+        linear_extrude(altura_relevo)
+            text(texto, size = tamanho_texto, font = fonte, halign = "center", valign = "center");
+}
+
+// ---------- Saída ----------
+if (parte == "placa") placa();
+else if (parte == "texto") texto_relevo();
+else { placa(); texto_relevo(); }
