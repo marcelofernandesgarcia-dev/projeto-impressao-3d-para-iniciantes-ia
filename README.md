@@ -2,6 +2,15 @@
 
 Projeto pessoal para aprender modelagem 3D por código com OpenSCAD, automatizar o ciclo (fonte `.scad` → STL e PNG → verificação de medidas) e calcular o custo de peças. Impressora de referência: Bambu Lab A1 mini (ainda não adquirida).
 
+> **REGRA DO PROJETO: USO E CUNHO PESSOAL.**
+> Este aplicativo, seus produtos e subprodutos (modelos, ferramentas de automação, banco de dados, ebook e landing page) são feitos por mim, como atividade pessoal, com o intuito de ajudar minha filha, que está próxima da maioridade. Não são atividade do órgão nem do cargo público.
+>
+> Na prática:
+> - Nenhum dado, sistema, documento, marca, tempo de serviço, conta ou e-mail institucional entra no projeto. Só contas e ferramentas pessoais.
+> - Nada no projeto se apresenta como oficial: sem brasão, nome de órgão ou identidade visual de governo.
+> - Dados da minha filha só com necessidade clara e o mínimo possível; desenhos originais nunca vão para o repositório (`originais/`).
+> - Venda de qualquer produto (por exemplo, o ebook): **decisão à parte**, com conferência das regras aplicáveis antes. Informação normativa não localizada na base de conhecimento atualizada.
+
 ## Estrutura
 | Pasta | Conteúdo |
 |---|---|

@@ -2,6 +2,15 @@
 
 Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e, em etapa final, produtos derivados de desenhos autorais. Não é sistema de governo: o padrão gov.br, a Conta gov.br e o e-PING **não se aplicam**. Continuam valendo LGPD, segurança, acessibilidade (WCAG 2.1 AA em qualquer interface web) e testes.
 
+> **REGRA DO PROJETO: USO E CUNHO PESSOAL.**
+> Este aplicativo, seus produtos e subprodutos (modelos, ferramentas de automação, banco de dados, ebook e landing page) são feitos por mim, como atividade pessoal, com o intuito de ajudar minha filha, que está próxima da maioridade. Não são atividade do órgão nem do cargo público.
+>
+> Na prática:
+> - Nenhum dado, sistema, documento, marca, tempo de serviço, conta ou e-mail institucional entra no projeto. Só contas e ferramentas pessoais.
+> - Nada no projeto se apresenta como oficial: sem brasão, nome de órgão ou identidade visual de governo.
+> - Dados da minha filha só com necessidade clara e o mínimo possível; desenhos originais nunca vão para o repositório (`originais/`).
+> - Venda de qualquer produto (por exemplo, o ebook): **decisão à parte**, com conferência das regras aplicáveis antes. Informação normativa não localizada na base de conhecimento atualizada.
+
 ## Stack
 - Modelagem: **OpenSCAD 2025.09.23 (snapshot, padrão do projeto)**, em `C:\Program Files\OpenSCAD (Nightly)\`. Usar `openscad.com` na linha de comando (o `.exe` é a interface gráfica e não imprime saída). Motor Manifold: `--backend=manifold` (o padrão é CGAL). Instalador baixado do servidor oficial com SHA-256 conferido. A versão estável 2021.01 continua instalada em `C:\Program Files\OpenSCAD\` como reserva.
 - Fontes `.scad` em `/modelos`, saídas em `/stl`.

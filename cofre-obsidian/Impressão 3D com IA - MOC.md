@@ -7,11 +7,21 @@ status: planejamento
 
 Projeto pessoal **impressao-3d-ia**: aprender modelagem 3D por código, automatizar o ciclo de criação e, no fim, dar materialidade aos desenhos originais da minha filha. Impressora alvo: Bambu Lab A1 mini (ainda não adquirida).
 
+> **REGRA DO PROJETO: USO E CUNHO PESSOAL.**
+> Este aplicativo, seus produtos e subprodutos (modelos, ferramentas de automação, banco de dados, ebook e landing page) são feitos por mim, como atividade pessoal, com o intuito de ajudar minha filha, que está próxima da maioridade. Não são atividade do órgão nem do cargo público.
+>
+> Na prática:
+> - Nenhum dado, sistema, documento, marca, tempo de serviço, conta ou e-mail institucional entra no projeto. Só contas e ferramentas pessoais.
+> - Nada no projeto se apresenta como oficial: sem brasão, nome de órgão ou identidade visual de governo.
+> - Dados da minha filha só com necessidade clara e o mínimo possível; desenhos originais nunca vão para o repositório (`originais/`).
+> - Venda de qualquer produto (por exemplo, o ebook): **decisão à parte**, com conferência das regras aplicáveis antes. Informação normativa não localizada na base de conhecimento atualizada.
+
 ## Notas do projeto
 - [[Ferramentas integradas ao Claude - Impressão 3D]]
 - [[Fluxo de trabalho - Da ideia ao G-code]]
 - [[Bambu Lab A1 mini - Restrições de projeto]]
 - [[Licenciamento e venda de modelos 3D]]
+- [[Regra do projeto - Uso pessoal]]
 - [[Plano de Ação - Impressão 3D]]
 - [[Registro - Fases 0 e 1]]
 - [[Registro - Fase 3 - Automação do ciclo]]
