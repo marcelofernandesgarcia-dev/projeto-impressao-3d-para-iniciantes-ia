@@ -32,6 +32,7 @@ parede_sob_escareado = espessura - profundidade_escareado;
 assert(parede_sob_escareado >= parede_minima,
        str("Parede sob o escareado (", parede_sob_escareado, " mm) menor que o mínimo (", parede_minima, " mm)"));
 assert(diam_cabeca_escareado > diam_furo, "Cabeça do escareado deve ser maior que o furo");
+assert(parte == "tudo" || parte == "placa" || parte == "texto", str("parte inválida: ", parte));
 assert(comprimento <= 180 && largura <= 180, "Peça excede o volume do A1 mini (180 mm); dividir em módulos");
 
 // ---------- Módulos ----------

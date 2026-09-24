@@ -1,0 +1,15 @@
+{
+  "openscad": {
+    "executavel": "C:\\Program Files\\OpenSCAD (Nightly)\\openscad.com",
+    "motor_padrao": "manifold",
+    "tempo_limite_segundos": 300
+  },
+  "impressora": {
+    "nome": "Bambu Lab A1 mini",
+    "volume_mm": [180, 180, 180]
+  },
+  "regras": {
+    "parede_minima_mm": 1.2,
+    "tolerancia_mm": 0.01
+  }
+}

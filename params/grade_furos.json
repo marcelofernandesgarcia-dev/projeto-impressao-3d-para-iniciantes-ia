@@ -1,0 +1,15 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "furos_por_lado": 20
+    },
+    "grade_pesada": {
+      "furos_por_lado": 20,
+      "$fn": 96
+    },
+    "nao_cabe": {
+      "furos_por_lado": 30
+    }
+  }
+}

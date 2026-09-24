@@ -1,0 +1,281 @@
+"""Ciclo de modelagem: .scad -> STL e PNG -> verificação -> manifesto.
+
+Uso:
+    python scripts/ciclo.py placa_teste
+    python scripts/ciclo.py placa_teste --conjunto escareado_8mm     (deve reprovar)
+    python scripts/ciclo.py grade_furos --comparar-motores
+
+Códigos de saída: 0 ok; 1 verificação reprovada; 2 configuração ou uso inválido; 3 falha do OpenSCAD.
+Somente biblioteca padrão do Python.
+"""
+
+import argparse
+import hashlib
+import json
+import logging
+import os
+import subprocess
+import sys
+import time
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import regras  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+OK, REPROVADO, ERRO_USO, ERRO_OPENSCAD = 0, 1, 2, 3
+
+log = logging.getLogger("ciclo")
+
+
+class ErroOpenScad(RuntimeError):
+    """O OpenSCAD falhou, expirou ou não gerou geometria."""
+
+
+class FormatoJson(logging.Formatter):
+    """Log estruturado: nível, mensagem, contexto e identificador de correlação."""
+
+    def __init__(self, correlacao):
+        super().__init__()
+        self.correlacao = correlacao
+
+    def format(self, registro):
+        linha = {
+            "nivel": registro.levelname,
+            "mensagem": registro.getMessage(),
+            "correlacao": self.correlacao,
+        }
+        linha.update(getattr(registro, "contexto", {}))
+        return json.dumps(linha, ensure_ascii=False)
+
+
+def configurar_log(correlacao):
+    manipulador = logging.StreamHandler(sys.stderr)
+    manipulador.setFormatter(FormatoJson(correlacao))
+    log.handlers = [manipulador]
+    log.setLevel(logging.INFO)
+
+
+def carregar_json(caminho):
+    try:
+        with open(caminho, encoding="utf-8") as arquivo:
+            return json.load(arquivo)
+    except FileNotFoundError as erro:
+        raise regras.ErroConfiguracao(f"arquivo não encontrado: {caminho}") from erro
+    except json.JSONDecodeError as erro:
+        raise regras.ErroConfiguracao(f"JSON inválido em {caminho}: {erro}") from erro
+
+
+def ambiente_openscad(executavel):
+    """Aponta o Fontconfig para a configuração que acompanha o OpenSCAD."""
+    ambiente = dict(os.environ)
+    conf = Path(executavel).parent / "fonts" / "fonts.conf"
+    if conf.exists():
+        ambiente["FONTCONFIG_FILE"] = str(conf)
+    return ambiente
+
+
+def executar_openscad(cfg, argumentos):
+    executavel = cfg["openscad"]["executavel"]
+    limite = cfg["openscad"].get("tempo_limite_segundos", 300)
+    try:
+        proc = subprocess.Popen(
+            [executavel, *argumentos],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, encoding="utf-8", errors="replace", env=ambiente_openscad(executavel),
+        )
+    except FileNotFoundError as erro:
+        raise ErroOpenScad(f"OpenSCAD não encontrado em {executavel}") from erro
+    try:
+        stdout, stderr = proc.communicate(timeout=limite)
+    except subprocess.TimeoutExpired as erro:
+        # No Windows, openscad.com é um envoltório que abre openscad.exe: matar só o pai deixa o filho
+        # rodando e segurando a saída. taskkill /T encerra a árvore inteira.
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, check=False)
+        proc.communicate()
+        raise ErroOpenScad(f"OpenSCAD excedeu {limite} s e foi interrompido") from erro
+    return proc.returncode, (stdout or "") + (stderr or "")
+
+
+def versao_openscad(cfg):
+    _, saida = executar_openscad(cfg, ["--version"])
+    return saida.strip().splitlines()[0] if saida.strip() else "desconhecida"
+
+
+def linhas_de_erro(saida):
+    return [l.strip() for l in saida.splitlines() if l.strip().startswith(("ERROR", "WARNING"))]
+
+
+def sha256_arquivo(caminho):
+    resumo = hashlib.sha256()
+    with open(caminho, "rb") as arquivo:
+        for bloco in iter(lambda: arquivo.read(1 << 20), b""):
+            resumo.update(bloco)
+    return resumo.hexdigest()
+
+
+def gerar_parte(cfg, modelo, parte, motor, conjunto, saida):
+    """Gera o STL de uma parte e devolve suas medidas, lidas do resumo JSON do OpenSCAD."""
+    nome = modelo if parte == "tudo" else f"{modelo}_{parte}"
+    if motor != cfg["openscad"]["motor_padrao"]:
+        nome += f"_{motor}"
+    stl = saida / f"{nome}.stl"
+    resumo = saida / f"{nome}.resumo.json"
+    argumentos = [
+        f"--backend={motor}", "--export-format", "binstl", "--hardwarnings",
+        "--summary", "all", "--summary-file", str(resumo),
+        "-D", f'parte="{parte}"',
+    ]
+    parametros = RAIZ / "params" / f"{modelo}.json"
+    if conjunto:
+        if not parametros.exists():
+            raise regras.ErroConfiguracao(f"conjunto '{conjunto}' pedido, mas {parametros} não existe")
+        # O OpenSCAD ignora em silêncio um conjunto inexistente e gera o modelo padrão; por isso conferimos antes.
+        existentes = carregar_json(parametros).get("parameterSets", {})
+        if conjunto not in existentes:
+            raise regras.ErroConfiguracao(
+                f"conjunto '{conjunto}' não existe em {parametros.name}; disponíveis: {', '.join(existentes) or 'nenhum'}")
+        argumentos += ["-p", str(parametros), "-P", conjunto]
+    argumentos += ["-o", str(stl), str(RAIZ / "modelos" / f"{modelo}.scad")]
+
+    inicio = time.perf_counter()
+    codigo, texto = executar_openscad(cfg, argumentos)
+    duracao_ms = round((time.perf_counter() - inicio) * 1000)
+    if codigo != 0:
+        detalhe = "; ".join(linhas_de_erro(texto)[:2]) or texto.strip()[-200:]
+        raise ErroOpenScad(f"[{parte}/{motor}] OpenSCAD retornou {codigo}: {detalhe}")
+    try:
+        geometria = carregar_json(resumo)["geometry"]
+        medidas = geometria["bounding_box"]["size"]
+        facetas = geometria.get("facets")
+    except (regras.ErroConfiguracao, KeyError, TypeError) as erro:
+        raise ErroOpenScad(f"[{parte}/{motor}] o OpenSCAD não gerou geometria mensurável") from erro
+    return {
+        "parte": parte, "motor": motor, "arquivo": str(stl.relative_to(RAIZ) if stl.is_relative_to(RAIZ) else stl),
+        "medidas_mm": [round(m, 3) for m in medidas], "facetas": facetas,
+        "duracao_ms": duracao_ms, "sha256": sha256_arquivo(stl),
+    }
+
+
+def gerar_png(cfg, modelo, conjunto, motor, saida):
+    png = saida / f"{modelo}.png"
+    argumentos = [f"--backend={motor}", "--imgsize=1280,960", "--autocenter", "--viewall",
+                  "--camera=0,0,0,55,0,25,500"]
+    parametros = RAIZ / "params" / f"{modelo}.json"
+    if conjunto and parametros.exists():
+        argumentos += ["-p", str(parametros), "-P", conjunto]
+    argumentos += ["-o", str(png), str(RAIZ / "modelos" / f"{modelo}.scad")]
+    codigo, texto = executar_openscad(cfg, argumentos)
+    if codigo != 0 or not png.exists():
+        raise ErroOpenScad(f"PNG não gerado: {'; '.join(linhas_de_erro(texto)[:2]) or codigo}")
+    return str(png)
+
+
+def verificar(cfg, resultado, esperado):
+    """Aplica as regras puras a uma parte gerada. Devolve a lista de resultados."""
+    tolerancia = cfg["regras"]["tolerancia_mm"]
+    verificacoes = [("volume", regras.cabe_no_volume(resultado["medidas_mm"], cfg["impressora"]["volume_mm"]))]
+    if esperado and resultado["parte"] in esperado:
+        verificacoes.append(("medidas", regras.dimensoes_conferem(
+            resultado["medidas_mm"], esperado[resultado["parte"]], tolerancia)))
+    return verificacoes
+
+
+def registrar_manifesto(caminho, entrada):
+    """Acrescenta a execução ao manifesto de forma atômica (escreve em temporário e substitui)."""
+    historico = []
+    if caminho.exists():
+        try:
+            historico = carregar_json(caminho)
+        except regras.ErroConfiguracao:
+            log.warning("manifesto ilegível; será recriado", extra={"contexto": {"arquivo": str(caminho)}})
+    historico.append(entrada)
+    temporario = caminho.with_suffix(".tmp")
+    temporario.write_text(json.dumps(historico, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(temporario, caminho)
+
+
+def executar(args, correlacao):
+    cfg = regras.validar_configuracao(carregar_json(args.config))
+    if not (RAIZ / "modelos" / f"{args.modelo}.scad").exists():
+        raise regras.ErroConfiguracao(f"modelo não encontrado: modelos/{args.modelo}.scad")
+
+    caminho_esperado = Path(args.esperado) if args.esperado else RAIZ / "params" / f"{args.modelo}.esperado.json"
+    esperado = carregar_json(caminho_esperado) if caminho_esperado.exists() else None
+    partes = args.partes or (list(esperado) if esperado else ["tudo"])
+    motores = ["manifold", "cgal"] if args.comparar_motores else [args.motor or cfg["openscad"]["motor_padrao"]]
+
+    saida = Path(args.saida)
+    saida.mkdir(parents=True, exist_ok=True)
+    log.info("início do ciclo", extra={"contexto": {"modelo": args.modelo, "partes": partes, "motores": motores}})
+
+    resultados, falhas = [], []
+    for motor in motores:
+        for parte in partes:
+            resultado = gerar_parte(cfg, args.modelo, parte, motor, args.conjunto, saida)
+            resultado["verificacoes"] = []
+            for nome, veredito in verificar(cfg, resultado, esperado):
+                resultado["verificacoes"].append({"regra": nome, "ok": veredito.ok, "mensagem": veredito.mensagem})
+                if not veredito.ok:
+                    falhas.append(f"[{parte}/{motor}] {veredito.mensagem}")
+            resultados.append(resultado)
+
+    if args.comparar_motores:
+        for parte in partes:
+            par = [r for r in resultados if r["parte"] == parte]
+            equivalencia = regras.motores_equivalentes(par[0]["medidas_mm"], par[1]["medidas_mm"],
+                                                       cfg["regras"]["tolerancia_mm"])
+            if not equivalencia.ok:
+                falhas.append(f"[{parte}] motores divergem: {equivalencia.mensagem}")
+
+    png = None if args.sem_png else gerar_png(cfg, args.modelo, args.conjunto, motores[0], saida)
+
+    entrada = {
+        "id": correlacao, "data_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "modelo": args.modelo, "conjunto": args.conjunto, "versao_openscad": versao_openscad(cfg),
+        "png": png, "partes": resultados, "falhas": falhas, "resultado": "reprovado" if falhas else "ok",
+    }
+    registrar_manifesto(saida / "manifesto.json", entrada)
+
+    for r in resultados:
+        x, y, z = r["medidas_mm"]
+        print(f"{r['parte']:<6} {r['motor']:<9} {x:>8g} x {y:g} x {z:g} mm  {r['facetas']} facetas  {r['duracao_ms']} ms")
+    if falhas:
+        for falha in falhas:
+            print(f"FALHA: {falha}", file=sys.stderr)
+        return REPROVADO
+    print("OK: verificações aprovadas" + (f"; PNG em {png}" if png else ""))
+    return OK
+
+
+def principal(argv=None):
+    analisador = argparse.ArgumentParser(description="Ciclo de modelagem 3D com verificação")
+    analisador.add_argument("modelo", help="nome do arquivo em modelos/ sem a extensão")
+    analisador.add_argument("--partes", nargs="+", help="partes a gerar (padrão: as do arquivo .esperado.json)")
+    analisador.add_argument("--motor", choices=["manifold", "cgal"])
+    analisador.add_argument("--comparar-motores", action="store_true")
+    analisador.add_argument("--conjunto", help="conjunto de parâmetros em params/<modelo>.json")
+    analisador.add_argument("--esperado", help="arquivo JSON com as medidas esperadas por parte")
+    analisador.add_argument("--saida", default=str(RAIZ / "stl"))
+    analisador.add_argument("--config", default=str(RAIZ / "config" / "projeto.json"))
+    analisador.add_argument("--sem-png", action="store_true")
+    args = analisador.parse_args(argv)
+
+    correlacao = uuid.uuid4().hex[:8]
+    configurar_log(correlacao)
+    try:
+        return executar(args, correlacao)
+    except regras.ErroConfiguracao as erro:
+        log.error("configuração ou uso inválido", extra={"contexto": {"detalhe": str(erro)}})
+        print(f"ERRO: {erro}", file=sys.stderr)
+        return ERRO_USO
+    except ErroOpenScad as erro:
+        log.error("falha do OpenSCAD", extra={"contexto": {"detalhe": str(erro)}})
+        print(f"ERRO: {erro}", file=sys.stderr)
+        return ERRO_OPENSCAD
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

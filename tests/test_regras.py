@@ -1,0 +1,100 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+
+import regras  # noqa: E402
+
+CFG_OK = {
+    "openscad": {"executavel": "x", "motor_padrao": "manifold"},
+    "impressora": {"volume_mm": [180, 180, 180]},
+    "regras": {"parede_minima_mm": 1.2, "tolerancia_mm": 0.01},
+}
+
+
+class TestVolume(unittest.TestCase):
+    def test_peca_dentro_do_volume(self):
+        self.assertTrue(regras.cabe_no_volume([150, 50, 4], [180, 180, 180]).ok)
+
+    def test_borda_igual_ao_limite_e_aceita(self):
+        self.assertTrue(regras.cabe_no_volume([180, 180, 180], [180, 180, 180]).ok)
+
+    def test_borda_um_centesimo_acima_reprova(self):
+        r = regras.cabe_no_volume([180.01, 50, 4], [180, 180, 180])
+        self.assertFalse(r.ok)
+        self.assertIn("X=180.01", r.mensagem)
+
+    def test_erro_dimensao_negativa(self):
+        self.assertFalse(regras.cabe_no_volume([-1, 50, 4], [180, 180, 180]).ok)
+
+    def test_erro_dimensao_ausente(self):
+        self.assertFalse(regras.cabe_no_volume([150, None, 4], [180, 180, 180]).ok)
+
+    def test_erro_numero_de_eixos(self):
+        self.assertFalse(regras.cabe_no_volume([150, 50], [180, 180, 180]).ok)
+
+
+class TestParede(unittest.TestCase):
+    def test_parede_acima_do_minimo(self):
+        self.assertTrue(regras.parede_valida(1.4, 1.2).ok)
+
+    def test_borda_igual_ao_minimo_e_aceita(self):
+        self.assertTrue(regras.parede_valida(1.2, 1.2).ok)
+
+    def test_borda_1_19_reprova(self):
+        self.assertFalse(regras.parede_valida(1.19, 1.2).ok)
+
+    def test_caso_real_do_escareado_de_8_mm(self):
+        # 3 mm de espessura menos 1,85 mm de profundidade do escareado de 8 mm
+        self.assertFalse(regras.parede_valida(3 - 1.85, 1.2).ok)
+
+    def test_erro_parede_negativa_ou_nula(self):
+        self.assertFalse(regras.parede_valida(-0.1, 1.2).ok)
+        self.assertFalse(regras.parede_valida(None, 1.2).ok)
+
+
+class TestDimensoes(unittest.TestCase):
+    def test_confere_dentro_da_tolerancia(self):
+        self.assertTrue(regras.dimensoes_conferem([150, 50, 4.005], [150, 50, 4], 0.01).ok)
+
+    def test_diverge_alem_da_tolerancia(self):
+        r = regras.dimensoes_conferem([150, 50, 4.02], [150, 50, 4], 0.01)
+        self.assertFalse(r.ok)
+        self.assertIn("Z", r.mensagem)
+
+    def test_esperado_none_nao_e_verificado(self):
+        self.assertTrue(regras.dimensoes_conferem([79.3, 17.7, 1], [None, None, 1], 0.01).ok)
+
+    def test_erro_tolerancia_negativa(self):
+        self.assertFalse(regras.dimensoes_conferem([1, 1, 1], [1, 1, 1], -0.1).ok)
+
+    def test_erro_quantidade_de_valores(self):
+        self.assertFalse(regras.dimensoes_conferem([1, 1], [1, 1, 1], 0.01).ok)
+
+    def test_motores_equivalentes(self):
+        self.assertTrue(regras.motores_equivalentes([150, 50, 4], [150, 50, 4], 0.01).ok)
+        self.assertFalse(regras.motores_equivalentes([150, 50, 4], [150, 50, 3], 0.01).ok)
+
+
+class TestConfiguracao(unittest.TestCase):
+    def test_configuracao_valida(self):
+        self.assertIs(regras.validar_configuracao(CFG_OK), CFG_OK)
+
+    def test_erro_campo_ausente(self):
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.validar_configuracao({"openscad": {}})
+
+    def test_erro_volume_invalido(self):
+        cfg = {**CFG_OK, "impressora": {"volume_mm": [180, 0, 180]}}
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.validar_configuracao(cfg)
+
+    def test_erro_motor_desconhecido(self):
+        cfg = {**CFG_OK, "openscad": {"executavel": "x", "motor_padrao": "xyz"}}
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.validar_configuracao(cfg)
+
+
+if __name__ == "__main__":
+    unittest.main()

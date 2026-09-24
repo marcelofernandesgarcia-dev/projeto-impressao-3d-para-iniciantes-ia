@@ -7,6 +7,7 @@
 # Saídas geradas (reprodutíveis a partir do .scad)
 stl/*.stl
 stl/*.png
+stl/*.json
 *.3mf
 *.gcode
 

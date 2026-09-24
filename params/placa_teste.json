@@ -1,0 +1,14 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "texto": "TESTE"
+    },
+    "escareado_8mm": {
+      "diam_cabeca_escareado": 8
+    },
+    "comprido_181": {
+      "comprimento": 181
+    }
+  }
+}

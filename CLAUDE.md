@@ -16,6 +16,15 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 - Materiais sem câmara fechada: PLA, PETG, TPU. Não recomendados: ABS, ASA, PC, PA (mesma fonte).
 - Bambu Studio CLI: `--slice`, `--load-settings`, `--load-filaments`, `--outputdir`, `--export-3mf`, `--arrange` (wiki oficial do BambuStudio no GitHub). Uso real ainda não testado.
 
+## Automação do ciclo (Fase 3, verificado em 24/09/2026)
+- Comando padrão: `python scripts/ciclo.py <modelo> [--conjunto <nome>] [--comparar-motores]`. Toda geração de STL passa por ele; ele confere volume (180 mm), medidas esperadas e registra `stl/manifesto.json`. Limites em `config/projeto.json`, nunca no código.
+- Testes: `python -m unittest discover -s tests` (44 testes, só biblioteca padrão). Rodar antes de dar qualquer mudança por concluída.
+- **Motor:** Manifold é o padrão. Medido em grade de 400 furos: Manifold 371 ms, CGAL 195 s (mesma caixa envolvente). Não usar CGAL para peças com muitos furos.
+- **Limite de tempo:** matar `openscad.com` não encerra o `openscad.exe` filho; o código usa `taskkill /T`. Não trocar por `subprocess.run(timeout=...)`.
+- **Conjunto de parâmetros inexistente:** o OpenSCAD ignora em silêncio e gera o modelo padrão; o `ciclo.py` valida antes. Manter a validação.
+- Fatiamento por linha de comando funciona (ver `docs/fatiamento-cli.md`). Tempo e filamento vêm do `.3mf` **fatiado** (`Metadata/slice_info.config`), lido por `scripts/fatiamento.py`; o `.3mf` de projeto (Ctrl+S) não os contém.
+- Bambu Studio: nunca chamar `open_application`; ver skill `acompanhamento-visual`.
+
 ## Parâmetros provisórios (vêm do roteiro do usuário, sem fonte verificada)
 Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 graus; chanfro em vez de filete nas bordas inferiores. Validar com impressão real após a compra.
 

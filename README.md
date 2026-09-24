@@ -21,8 +21,20 @@ Pré-requisito: OpenSCAD snapshot 2025.09.23 (instalador em `files.openscad.org/
 ## Variáveis de ambiente
 - `OBSIDIAN_API_KEY_PESSOAL` (nome apenas): usada pelo MCP do Obsidian. O valor nunca entra no repositório.
 
+## Ciclo de modelagem (Fase 3)
+```powershell
+python scripts\ciclo.py placa_teste --conjunto padrao          # gera STL/PNG e verifica medidas e volume
+python scripts\ciclo.py grade_furos --comparar-motores         # Manifold x CGAL
+python scripts\ciclo.py placa_teste --conjunto escareado_8mm   # reprova de propósito (parede menor que o mínimo)
+```
+Limites e caminhos em `config/projeto.json`; conjuntos de parâmetros em `params/<modelo>.json`; medidas esperadas em `params/<modelo>.esperado.json`. Códigos de saída: 0 ok, 1 reprovado, 2 configuração ou uso inválido, 3 falha do OpenSCAD. Cada execução é registrada em `stl/manifesto.json`. Fatiamento por linha de comando: `docs/fatiamento-cli.md`.
+
 ## Testes
-Ainda não há testes. Serão adicionados na Fase 3 (automação do ciclo).
+Somente biblioteca padrão do Python 3.12, sem dependências:
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Regras do projeto
 Ver `CLAUDE.md`.
