@@ -25,6 +25,12 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - Após gerar: renderizar PNG de pré-visualização e exportar STL; relatar dimensões finais (bounding box).
 - Regra de negócio (cálculo de preço, checagem de limites) em módulo puro, com teste unitário incluindo um caso de borda e um de erro.
 
+## Acompanhamento visual (diretriz do usuário, 24/09/2026)
+- O usuário quer **acompanhar visualmente todas as ações**, com os programas abertos na tela e operados pelo Claude (OpenSCAD, Bambu Studio, Inkscape, Blender, Obsidian).
+- Antes de cada etapa de modelagem, abrir o programa correspondente com o arquivo em questão e narrar o que está sendo feito; ao final, mostrar o resultado na tela (captura) e não só no terminal.
+- Toda instalação de MCP, skill ou outra solução para viabilizar isso exige **plano prévio aprovado** (finalidade, origem, licença, manutenção, permissões, risco, como remover).
+- Nunca sair, trocar credenciais ou agir na conta do Bambu Studio (a conta do usuário aparece logada); só usar o programa para o trabalho da tarefa.
+
 ## Governança
 - Apresentar plano antes de qualquer ação que crie, altere ou apague arquivos.
 - Registrar cada fase concluída e cada modelo no cofre Obsidian `Cerebro Pessoal` (`C:\Users\marce\Cerebro Pessoal`), pasta `Impressão 3D/` e `Impressão 3D/Modelos/`, com link para `[[Impressão 3D com IA - MOC]]`.
