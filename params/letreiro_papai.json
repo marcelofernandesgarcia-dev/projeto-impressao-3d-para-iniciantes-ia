@@ -1,0 +1,24 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "palavra": "PAPAI"
+    },
+    "sem_fundo": {
+      "usar_fundo": false
+    },
+    "sem_fechamento": {
+      "fecha": 0
+    },
+    "grande_demais": {
+      "tamanho_palavra": 60,
+      "x_frase": 175
+    },
+    "arredondamento_excessivo": {
+      "arredondamento": 2
+    },
+    "contorno_zero": {
+      "contorno": 0
+    }
+  }
+}

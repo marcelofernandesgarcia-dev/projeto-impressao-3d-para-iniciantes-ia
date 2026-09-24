@@ -6,12 +6,16 @@
 // Base em z = 0; letras alinhadas pela linha de base (valign = "baseline").
 include <padroes.scad>
 
-module texto_unido(texto = "ORE", tamanho = 10, altura = 2, fonte = fonte_padrao, espacamento = 0.8) {
+// Versão 2D (para combinar vários textos antes de extrudar). Origem na linha de base, à esquerda.
+module texto_unido_2d(texto = "ORE", tamanho = 10, fonte = fonte_padrao, espacamento = 0.8) {
     assert(len(texto) > 0, "texto vazio");
     assert(tamanho > 0, "tamanho do texto deve ser positivo");
-    assert(altura > 0, "altura deve ser positiva");
     assert(espacamento >= 0.3 && espacamento <= 1.5,
            str("espaçamento ", espacamento, " fora do intervalo útil (0,3 a 1,5); abaixo de 1 aproxima as letras"));
-    linear_extrude(altura)
-        text(texto, size = tamanho, font = fonte, spacing = espacamento, halign = "left", valign = "baseline");
+    text(texto, size = tamanho, font = fonte, spacing = espacamento, halign = "left", valign = "baseline");
+}
+
+module texto_unido(texto = "ORE", tamanho = 10, altura = 2, fonte = fonte_padrao, espacamento = 0.8) {
+    assert(altura > 0, "altura deve ser positiva");
+    linear_extrude(altura) texto_unido_2d(texto, tamanho, fonte, espacamento);
 }
