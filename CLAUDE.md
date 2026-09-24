@@ -61,3 +61,8 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - Não citar lei, artigo ou norma sem fonte verificada. Na ausência: "Informação normativa não localizada na base de conhecimento atualizada."
 - Credenciais (impressora, APIs, chave do Obsidian) apenas em variáveis de ambiente; nunca em arquivo versionado. Chave do Obsidian: `OBSIDIAN_API_KEY_PESSOAL`.
 - Commits pequenos, no imperativo. Nunca comitar `.env`, credencial, STL/3MF grandes de terceiros ou desenho original de pessoa.
+
+## Conjuntos de parâmetros e estabilidade (letreiro v2)
+- `ciclo.py` aplica cada conjunto de `params/<modelo>.json` com `-D chave=valor` (nunca `-p/-P`, que ignora variáveis não literais em silêncio).
+- `.esperado.json` aceita `"em_pe": true`: o ciclo calcula centro de massa e ângulo de tombamento e reprova abaixo de `angulo_tombamento_min_graus` (15°, provisório).
+- Fontes Impact e Segoe Script são da Microsoft: conferir licença antes de comercializar.

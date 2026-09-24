@@ -95,6 +95,44 @@ class TestTempoLimite(unittest.TestCase):
         self.assertEqual(pids_openscad() - antes, set(), "sobrou processo openscad.exe")
 
 
+class TestValorScad(unittest.TestCase):
+    def test_tipos_basicos(self):
+        self.assertEqual(ciclo.valor_scad(True), "true")
+        self.assertEqual(ciclo.valor_scad(False), "false")
+        self.assertEqual(ciclo.valor_scad(3), "3")
+        self.assertEqual(ciclo.valor_scad(0.15), "0.15")
+        self.assertEqual(ciclo.valor_scad(-0.35), "-0.35")
+
+    def test_texto_escapa_aspas_e_barras(self):
+        self.assertEqual(ciclo.valor_scad("PAPAI"), '"PAPAI"')
+        self.assertEqual(ciclo.valor_scad('a"b'), '"a\\"b"')
+        self.assertEqual(ciclo.valor_scad("c:\\x"), '"c:\\\\x"')
+
+    def test_listas_inclusive_aninhadas_e_vazias(self):
+        self.assertEqual(ciclo.valor_scad([]), "[]")
+        self.assertEqual(ciclo.valor_scad([[4, 12], [1.5, "a"]]), '[[4,12],[1.5,"a"]]')
+
+    def test_erro_tipo_nao_suportado(self):
+        with self.assertRaises(ciclo.regras.ErroConfiguracao):
+            ciclo.valor_scad({"a": 1})
+        with self.assertRaises(ciclo.regras.ErroConfiguracao):
+            ciclo.valor_scad(None)
+
+    def test_definicoes_do_conjunto_geram_um_D_por_parametro(self):
+        args = ciclo.definicoes_do_conjunto("letreiro_papai_v2", "fino_demais")
+        self.assertEqual(args.count("-D"), 3)
+        self.assertIn("altura_palavra=8", args)
+        self.assertIn("profundidade_encaixe=3", args)
+
+    def test_erro_conjunto_inexistente(self):
+        with self.assertRaises(ciclo.regras.ErroConfiguracao):
+            ciclo.definicoes_do_conjunto("letreiro_papai_v2", "nao_existe_zzz")
+
+    def test_erro_modelo_sem_arquivo_de_parametros(self):
+        with self.assertRaises(ciclo.regras.ErroConfiguracao):
+            ciclo.definicoes_do_conjunto("modelo_sem_params_zzz", "padrao")
+
+
 class TestUso(unittest.TestCase):
     def test_erro_modelo_inexistente(self):
         codigo, _ = rodar("nao_existe")

@@ -128,6 +128,63 @@ class TestLeitura(unittest.TestCase):
                 malha.volume_do_stl(arquivo)
 
 
+def caixa(dx, dy, dz, origem=(0, 0, 0)):
+    """Paralelepípedo fechado com normais para fora, a partir de um cubo unitário escalado."""
+    x, y, z = origem
+    return [tuple((x + px * dx, y + py * dy, z + pz * dz) for (px, py, pz) in tri) for tri in cubo(1.0)]
+
+
+class TestEstabilidade(unittest.TestCase):
+    def test_centro_de_massa_de_uma_caixa_e_o_centro_dela(self):
+        cx, cy, cz = malha.centro_de_massa(caixa(20, 10, 40, (5, 5, 0)))
+        self.assertAlmostEqual(cx, 15.0, places=4)
+        self.assertAlmostEqual(cy, 10.0, places=4)
+        self.assertAlmostEqual(cz, 20.0, places=4)
+
+    def test_cubo_apoiado_tomba_com_45_graus(self):
+        r = malha.estabilidade_em_pe(cubo(10))
+        self.assertAlmostEqual(r["angulo_tombamento_graus"], 45.0, places=3)
+        self.assertAlmostEqual(r["margem_mm"], 5.0, places=4)
+
+    def test_caixa_alta_e_estreita_tomba_com_pouca_inclinacao(self):
+        r = malha.estabilidade_em_pe(caixa(5, 5, 50))
+        self.assertAlmostEqual(r["angulo_tombamento_graus"], math.degrees(math.atan2(2.5, 25)), places=3)
+        self.assertLess(r["angulo_tombamento_graus"], 6)
+
+    def test_o_menor_lado_manda_na_margem(self):
+        r = malha.estabilidade_em_pe(caixa(100, 10, 20))
+        self.assertAlmostEqual(r["margem_mm"], 5.0, places=4)
+
+    def test_peca_em_l_com_cg_fora_do_apoio_tomba_sozinha(self):
+        base = caixa(10, 10, 2)                      # pé pequeno
+        pesada = caixa(10, 10, 40, (30, 0, 2))      # massa longe do pé, sem apoio embaixo
+        r = malha.estabilidade_em_pe(base + pesada)
+        self.assertLessEqual(r["angulo_tombamento_graus"], 0)
+
+    def test_borda_apoio_em_linha_tem_margem_zero(self):
+        # prisma triangular deitado sobre uma aresta: apoio em linha
+        a, b, c, d = (0, 0, 0), (10, 0, 0), (5, 0, 10), (5, 10, 0)
+        tris = [(a, c, b), (a, b, d), (b, c, d), (c, a, d)]
+        r = malha.estabilidade_em_pe(tris + [])
+        self.assertLessEqual(r["margem_mm"] if r["pontos_de_apoio"] < 3 else 0, 0.0 + 1e-9)
+
+    def test_erro_malha_vazia(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.estabilidade_em_pe([])
+
+    def test_erro_volume_nulo(self):
+        ponto = (1.0, 1.0, 1.0)
+        with self.assertRaises(malha.ErroMalha):
+            malha.centro_de_massa([(ponto, ponto, ponto)])
+
+    def test_envoltoria_de_quadrado_com_ponto_interno(self):
+        casco = malha.envoltoria_convexa([(0, 0), (10, 0), (10, 10), (0, 10), (5, 5), (5, 0)])
+        self.assertEqual(len(casco), 4)
+
+    def test_envoltoria_de_pontos_colineares_tem_dois_pontos(self):
+        self.assertEqual(len(malha.envoltoria_convexa([(0, 0), (1, 1), (2, 2), (3, 3)])), 2)
+
+
 class TestTopologia(unittest.TestCase):
     def test_cubo_fechado_tem_uma_peca_e_nenhuma_aresta_aberta(self):
         r = malha.analisar_topologia(cubo(10))

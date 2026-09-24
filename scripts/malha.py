@@ -53,6 +53,73 @@ def area_em_balanco(triangulos, angulo_max_graus, z_base=0.0, tolerancia_z=0.01)
     return total
 
 
+# ---------- Estabilidade em pé ----------
+
+def centro_de_massa(triangulos):
+    """Centroide do sólido (densidade uniforme), pela soma dos tetraedros com a origem. Malha fechada."""
+    total = cx = cy = cz = 0.0
+    for (ax, ay, az), (bx, by, bz), (ex, ey, ez) in triangulos:
+        v = (ax * (by * ez - bz * ey) - ay * (bx * ez - bz * ex) + az * (bx * ey - by * ex)) / 6.0
+        total += v
+        cx += v * (ax + bx + ex) / 4.0
+        cy += v * (ay + by + ey) / 4.0
+        cz += v * (az + bz + ez) / 4.0
+    if abs(total) < 1e-9:
+        raise ErroMalha("volume nulo: não há como calcular o centro de massa")
+    return (cx / total, cy / total, cz / total)
+
+
+def envoltoria_convexa(pontos):
+    """Envoltória convexa 2D (cadeia monótona), em sentido anti-horário, sem pontos colineares."""
+    unicos = sorted(set(pontos))
+    if len(unicos) <= 2:
+        return unicos
+
+    def giro(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    baixo, cima = [], []
+    for p in unicos:
+        while len(baixo) >= 2 and giro(baixo[-2], baixo[-1], p) <= 0:
+            baixo.pop()
+        baixo.append(p)
+    for p in reversed(unicos):
+        while len(cima) >= 2 and giro(cima[-2], cima[-1], p) <= 0:
+            cima.pop()
+        cima.append(p)
+    return baixo[:-1] + cima[:-1]
+
+
+def estabilidade_em_pe(triangulos, tolerancia_z=0.05):
+    """Estabilidade de uma peça apoiada nos pontos mais baixos (a peça deve estar modelada em pé).
+
+    Devolve o centro de massa, a altura dele acima do apoio, a margem (menor distância do centro de
+    massa, projetado na mesa, até a borda da base de apoio; negativa se cair fora) e o ângulo de
+    tombamento = atan(margem / altura do centro de massa). Ângulo <= 0 significa que tomba sozinha.
+    A base de apoio é a envoltória convexa dos vértices em z <= z mínimo + tolerância.
+    """
+    (_, _, z0), _ = caixa_envolvente(triangulos)
+    apoio = {(x, y) for tri in triangulos for (x, y, z) in tri if z <= z0 + tolerancia_z}
+    casco = envoltoria_convexa(list(apoio))
+    cx, cy, cz = centro_de_massa(triangulos)
+    altura = cz - z0
+    if altura <= 0:
+        raise ErroMalha("centro de massa não está acima do apoio: malha invertida ou aberta")
+    if len(casco) < 3:
+        margem = 0.0            # apoio em ponto ou linha: não segura a peça em pé
+    else:
+        margem = min(
+            ((b[0] - a[0]) * (cy - a[1]) - (b[1] - a[1]) * (cx - a[0])) / math.hypot(b[0] - a[0], b[1] - a[1])
+            for a, b in zip(casco, casco[1:] + casco[:1]))
+    return {
+        "centro_de_massa": (cx, cy, cz),
+        "altura_cm_mm": altura,
+        "pontos_de_apoio": len(apoio),
+        "margem_mm": margem,
+        "angulo_tombamento_graus": math.degrees(math.atan2(margem, altura)),
+    }
+
+
 # ---------- Topologia ----------
 
 def analisar_topologia(triangulos):

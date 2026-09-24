@@ -1,0 +1,30 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "palavra": "PAPAI"
+    },
+    "sem_floreio_nem_fechamento": {
+      "floreio": false,
+      "regioes_de_fechamento": []
+    },
+    "fino_demais": {
+      "altura_palavra": 8,
+      "profundidade_encaixe": 3,
+      "altura_frase": 5
+    },
+    "interferente": {
+      "folga_lado": -0.35
+    },
+    "fundo_do_bolso_fino": {
+      "profundidade_encaixe": 19.5,
+      "altura_frase": 25
+    },
+    "encaixe_maior_que_a_frase": {
+      "profundidade_encaixe": 12
+    },
+    "floreio_fino": {
+      "floreio_altura": 0.8
+    }
+  }
+}

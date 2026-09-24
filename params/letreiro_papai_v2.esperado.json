@@ -1,0 +1,6 @@
+{
+  "palavra": { "medidas": [null, null, 20], "componentes": 1 },
+  "frase": { "medidas": [null, null, 10], "componentes": 1 },
+  "montado": { "medidas": [null, null, 25], "imprimivel": false },
+  "em_pe": { "medidas": [null, null, null], "imprimivel": false, "em_pe": true }
+}

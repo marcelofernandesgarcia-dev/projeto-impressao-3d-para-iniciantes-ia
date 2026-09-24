@@ -33,6 +33,9 @@ def validar_configuracao(cfg):
         raise ErroConfiguracao("volume_mm deve ter 3 valores positivos")
     if parede <= 0 or tolerancia < 0:
         raise ErroConfiguracao("parede_minima_mm deve ser positiva e tolerancia_mm não negativa")
+    tombamento = cfg["regras"].get("angulo_tombamento_min_graus")
+    if tombamento is not None and not 0 < tombamento < 90:
+        raise ErroConfiguracao("angulo_tombamento_min_graus deve estar entre 0 e 90")
     if not 0 < angulo < 90 or area_tolerada < 0:
         raise ErroConfiguracao("angulo_balanco_max_graus deve estar entre 0 e 90 e balanco_area_tolerada_mm2 não pode ser negativa")
     if cfg["openscad"]["motor_padrao"] not in ("manifold", "cgal"):
@@ -60,6 +63,27 @@ def normalizar_esperado(valor):
     if len(medidas) != 3:
         raise ErroConfiguracao("medidas esperadas precisam ter 3 valores")
     return medidas, imprimivel
+
+
+def estabilidade_aceitavel(angulo_graus, minimo_graus):
+    """A peça em pé resiste a um tombamento de pelo menos `minimo_graus`? Igualdade é aceita."""
+    if angulo_graus is None or minimo_graus is None or minimo_graus <= 0:
+        return Resultado(False, f"dados de estabilidade inválidos: ângulo {angulo_graus}, mínimo {minimo_graus}")
+    if angulo_graus <= 0:
+        return Resultado(False, "a peça tomba sozinha em pé: o centro de massa cai fora da base de apoio")
+    if angulo_graus < minimo_graus:
+        return Resultado(False, f"pouco estável em pé: tomba com {angulo_graus:.1f} graus de inclinação (mínimo {minimo_graus:g}); "
+                                "aumente a espessura ou a base")
+    return Resultado(True, f"estável em pé (tomba só com {angulo_graus:.1f} graus)")
+
+
+def em_pe_esperado(valor):
+    """A parte deve ser verificada como peça em pé? (campo "em_pe": true no .esperado.json)"""
+    if isinstance(valor, dict) and "em_pe" in valor:
+        if not isinstance(valor["em_pe"], bool):
+            raise ErroConfiguracao("'em_pe' deve ser verdadeiro ou falso")
+        return valor["em_pe"]
+    return False
 
 
 def componentes_esperados(valor):

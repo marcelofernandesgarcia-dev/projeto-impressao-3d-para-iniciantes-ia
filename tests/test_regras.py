@@ -58,6 +58,43 @@ class TestBalancoAceitavel(unittest.TestCase):
             regras.validar_configuracao(cfg)
 
 
+class TestEstabilidadeRegra(unittest.TestCase):
+    def test_estavel(self):
+        self.assertTrue(regras.estabilidade_aceitavel(34.0, 15).ok)
+
+    def test_borda_igual_ao_minimo_e_aceita(self):
+        self.assertTrue(regras.estabilidade_aceitavel(15.0, 15).ok)
+
+    def test_borda_um_pouco_abaixo_reprova(self):
+        r = regras.estabilidade_aceitavel(14.9, 15)
+        self.assertFalse(r.ok)
+        self.assertIn("pouco estável", r.mensagem)
+
+    def test_angulo_zero_ou_negativo_tomba_sozinha(self):
+        for ruim in (0, -3):
+            r = regras.estabilidade_aceitavel(ruim, 15)
+            self.assertFalse(r.ok)
+            self.assertIn("tomba sozinha", r.mensagem)
+
+    def test_erro_dados_invalidos(self):
+        self.assertFalse(regras.estabilidade_aceitavel(None, 15).ok)
+        self.assertFalse(regras.estabilidade_aceitavel(20, 0).ok)
+
+    def test_em_pe_esperado(self):
+        self.assertTrue(regras.em_pe_esperado({"medidas": [1, 2, 3], "em_pe": True}))
+        self.assertFalse(regras.em_pe_esperado({"medidas": [1, 2, 3]}))
+        self.assertFalse(regras.em_pe_esperado([1, 2, 3]))
+
+    def test_erro_em_pe_nao_booleano(self):
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.em_pe_esperado({"medidas": [1, 2, 3], "em_pe": "sim"})
+
+    def test_configuracao_rejeita_angulo_de_tombamento_invalido(self):
+        cfg = {**CFG_OK, "regras": {**CFG_OK["regras"], "angulo_tombamento_min_graus": 95}}
+        with self.assertRaises(regras.ErroConfiguracao):
+            regras.validar_configuracao(cfg)
+
+
 class TestNormalizarEsperado(unittest.TestCase):
     def test_lista_e_peca_imprimivel(self):
         self.assertEqual(regras.normalizar_esperado([150, 50, 4]), ([150, 50, 4], True))

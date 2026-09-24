@@ -33,6 +33,7 @@ Confere malha fechada, peças separadas, medidas, volume, balanço e unidade sus
 - `modelos/placa_teste.scad`: texto em relevo e furos escareados. Refatorada para usar `lib/`; STL idêntico byte a byte ao anterior.
 - `modelos/exemplo_biblioteca.scad`: `parte` = `chaveiro`, `suporte` ou `moldura`.
 - `modelos/letreiro_papai.scad`: primeiro letreiro ("PAPAI é fo#a!"), com fundo por fechamento; ver `docs/letreiro-papai.md`.
+- `modelos/letreiro_papai_v2.scad`: letreiro em duas cores (palavra + frase que se encaixa), em pé, com verificação de estabilidade; ver `docs/letreiro-papai-v2.md`.
 - `modelos/calibracao_folga.scad`: placas de soquetes e de pinos para calibrar a folga (ver `docs/calibracao-folga.md`).
 - `modelos/letreiro_exemplo.scad`: palavra com letras fundidas (`texto_unido`); reprova se as letras não se fundirem.
 - `modelos/placa_dividida.scad`: placa de 300 mm em duas metades (A com pinos, B com soquetes) por meia-junta; `parte` = `A`, `B` ou `montado`. **B é virada 180° para imprimir** (`imprimir = true`), assim a aba fica na mesa e os soquetes abrem para cima.

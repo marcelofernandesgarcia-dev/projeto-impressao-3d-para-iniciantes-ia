@@ -18,6 +18,7 @@
     "folga_encaixe_mm": 0.3,
     "angulo_balanco_max_graus": 45,
     "balanco_area_tolerada_mm2": 1.0,
+    "angulo_tombamento_min_graus": 15,
     "tolerancia_mm": 0.01
   }
 }

@@ -117,7 +117,39 @@ def sha256_arquivo(caminho):
     return resumo.hexdigest()
 
 
-def gerar_parte(cfg, modelo, parte, motor, conjunto, saida):
+def valor_scad(valor):
+    """Converte um valor JSON em literal OpenSCAD para usar em -D (bool, número, texto, lista)."""
+    if isinstance(valor, bool):
+        return "true" if valor else "false"
+    if isinstance(valor, (int, float)):
+        return repr(valor)
+    if isinstance(valor, str):
+        return '"' + valor.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    if isinstance(valor, (list, tuple)):
+        return "[" + ",".join(valor_scad(v) for v in valor) + "]"
+    raise regras.ErroConfiguracao(f"valor não suportado em conjunto de parâmetros: {valor!r}")
+
+
+def definicoes_do_conjunto(modelo, conjunto):
+    """Argumentos -D de um conjunto de params/<modelo>.json.
+
+    Não usa -p/-P do OpenSCAD: ele só aplica variáveis com valor literal e IGNORA EM SILÊNCIO as demais
+    (por exemplo `folga_lado = folga_encaixe / 2`). Com -D todo valor do conjunto é aplicado ao modelo.
+    """
+    parametros = RAIZ / "params" / f"{modelo}.json"
+    if not parametros.exists():
+        raise regras.ErroConfiguracao(f"conjunto '{conjunto}' pedido, mas {parametros} não existe")
+    existentes = carregar_json(parametros).get("parameterSets", {})
+    if conjunto not in existentes:
+        raise regras.ErroConfiguracao(
+            f"conjunto '{conjunto}' não existe em {parametros.name}; disponíveis: {', '.join(existentes) or 'nenhum'}")
+    argumentos = []
+    for nome, valor in existentes[conjunto].items():
+        argumentos += ["-D", f"{nome}={valor_scad(valor)}"]
+    return argumentos
+
+
+def gerar_parte(cfg, modelo, parte, motor, conjunto, saida, calcular_estabilidade=False):
     """Gera o STL de uma parte e devolve suas medidas, lidas do resumo JSON do OpenSCAD."""
     nome = modelo if parte == "tudo" else f"{modelo}_{parte}"
     if motor != cfg["openscad"]["motor_padrao"]:
@@ -127,18 +159,10 @@ def gerar_parte(cfg, modelo, parte, motor, conjunto, saida):
     argumentos = [
         f"--backend={motor}", "--export-format", "binstl", "--hardwarnings",
         "--summary", "all", "--summary-file", str(resumo),
-        "-D", f'parte="{parte}"',
     ]
-    parametros = RAIZ / "params" / f"{modelo}.json"
     if conjunto:
-        if not parametros.exists():
-            raise regras.ErroConfiguracao(f"conjunto '{conjunto}' pedido, mas {parametros} não existe")
-        # O OpenSCAD ignora em silêncio um conjunto inexistente e gera o modelo padrão; por isso conferimos antes.
-        existentes = carregar_json(parametros).get("parameterSets", {})
-        if conjunto not in existentes:
-            raise regras.ErroConfiguracao(
-                f"conjunto '{conjunto}' não existe em {parametros.name}; disponíveis: {', '.join(existentes) or 'nenhum'}")
-        argumentos += ["-p", str(parametros), "-P", conjunto]
+        argumentos += definicoes_do_conjunto(modelo, conjunto)
+    argumentos += ["-D", f'parte="{parte}"']          # por último: a parte pedida sempre vale
     argumentos += ["-o", str(stl), str(RAIZ / "modelos" / f"{modelo}.scad")]
 
     inicio = time.perf_counter()
@@ -158,24 +182,29 @@ def gerar_parte(cfg, modelo, parte, motor, conjunto, saida):
         volume = round(malha.volume_de_triangulos(triangulos), 3)
         balanco = round(malha.area_em_balanco(triangulos, cfg["regras"]["angulo_balanco_max_graus"]), 3)
         topologia = malha.analisar_topologia(triangulos)
+        estabilidade = malha.estabilidade_em_pe(triangulos) if calcular_estabilidade else None
     except malha.ErroMalha as erro:
         raise ErroOpenScad(f"[{parte}/{motor}] STL gerado é ilegível: {erro}") from erro
-    return {
+    resultado = {
         "parte": parte, "motor": motor, "arquivo": str(stl.relative_to(RAIZ) if stl.is_relative_to(RAIZ) else stl),
         "medidas_mm": [round(m, 3) for m in medidas], "volume_mm3": volume, "balanco_mm2": balanco, "componentes": topologia["componentes"],
         "arestas_abertas": topologia["arestas_abertas"], "arestas_nao_manifold": topologia["arestas_nao_manifold"],
         "facetas": facetas,
         "duracao_ms": duracao_ms, "sha256": sha256_arquivo(stl),
     }
+    if estabilidade is not None:
+        resultado["angulo_tombamento_graus"] = round(estabilidade["angulo_tombamento_graus"], 2)
+        resultado["margem_apoio_mm"] = round(estabilidade["margem_mm"], 2)
+        resultado["altura_centro_massa_mm"] = round(estabilidade["altura_cm_mm"], 2)
+    return resultado
 
 
 def gerar_png(cfg, modelo, conjunto, motor, saida):
     png = saida / f"{modelo}.png"
     argumentos = [f"--backend={motor}", "--imgsize=1280,960", "--autocenter", "--viewall",
                   "--camera=0,0,0,55,0,25,500"]
-    parametros = RAIZ / "params" / f"{modelo}.json"
-    if conjunto and parametros.exists():
-        argumentos += ["-p", str(parametros), "-P", conjunto]
+    if conjunto:
+        argumentos += definicoes_do_conjunto(modelo, conjunto)
     argumentos += ["-o", str(png), str(RAIZ / "modelos" / f"{modelo}.scad")]
     codigo, texto = executar_openscad(cfg, argumentos)
     if codigo != 0 or not png.exists():
@@ -191,6 +220,9 @@ def verificar(cfg, resultado, esperado):
         medidas_esperadas, imprimivel = regras.normalizar_esperado(esperado[resultado["parte"]])
         componentes = regras.componentes_esperados(esperado[resultado["parte"]])
     verificacoes = []
+    if "angulo_tombamento_graus" in resultado:
+        verificacoes.append(("estabilidade", regras.estabilidade_aceitavel(
+            resultado["angulo_tombamento_graus"], cfg["regras"]["angulo_tombamento_min_graus"])))
     if componentes is not None:
         verificacoes.append(("pecas", regras.componentes_conferem(resultado["componentes"], componentes)))
     if imprimivel:
@@ -236,7 +268,8 @@ def executar(args, correlacao):
     resultados, falhas = [], []
     for motor in motores:
         for parte in partes:
-            resultado = gerar_parte(cfg, args.modelo, parte, motor, args.conjunto, saida)
+            em_pe = bool(esperado) and parte in esperado and regras.em_pe_esperado(esperado[parte])
+            resultado = gerar_parte(cfg, args.modelo, parte, motor, args.conjunto, saida, calcular_estabilidade=em_pe)
             resultado["verificacoes"] = []
             for nome, veredito in verificar(cfg, resultado, esperado):
                 resultado["verificacoes"].append({"regra": nome, "ok": veredito.ok, "mensagem": veredito.mensagem})
