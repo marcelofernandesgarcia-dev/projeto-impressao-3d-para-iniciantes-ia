@@ -47,3 +47,6 @@ O autor enviou imagens geradas por IA como inspiração: letras em bronze com ac
 - Licença da fonte Segoe Script (só a variante cursiva).
 - Folga de encaixe e limite de tombamento a validar numa peça impressa.
 - Estilo de fonte, não o traço do desenho à mão (vetorização = Bloco 3).
+
+## Avaliação do autor (24/09/2026)
+O resultado **não ficou como o autor esperava**, mas o teste foi considerado **válido**. O que exatamente diferiu da expectativa ainda será informado pelo autor; a próxima iteração parte disso e das referências de IA (base redonda, argola, coração translúcido).

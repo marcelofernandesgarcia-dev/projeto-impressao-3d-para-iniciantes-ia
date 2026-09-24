@@ -14,3 +14,6 @@ Detalhes e tabelas: `docs/letreiro-familia.md`. Segue a [[Regra do projeto - Uso
 - **Testes:** 312 passam.
 
 Ver [[Letreiro PAPAI v2]], [[Registro - Fase 4c - Arte em camadas de cor]], [[Impressão 3D com IA - MOC]].
+
+## Avaliação do autor (24/09/2026)
+O resultado **não ficou como o autor esperava**, mas o teste foi considerado **válido**. O que exatamente diferiu da expectativa ainda será informado pelo autor; a próxima iteração parte disso e das referências de IA (base redonda, argola, coração translúcido).
