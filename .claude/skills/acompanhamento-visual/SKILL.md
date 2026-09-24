@@ -18,6 +18,20 @@ O usuário quer ver cada ação na tela, com os programas abertos e operados por
 5. **Capturar** o resultado na tela ao final e resumir medidas e verificações.
 6. **Registrar** a etapa no Obsidian (`Cerebro Pessoal`, `Impressão 3D/`).
 
+## Layout das telas (definido pelo usuário em 24/09/2026; manter, o usuário acompanha sem tocar no PC)
+| Monitor (nome no conector) | Conteúdo |
+|---|---|
+| Notebook (`LEN153WUXGA`, 1536x960) | OpenSCAD e Inkscape. **Nunca deixar outra janela sobreposta.** |
+| AOC da direita (`FHD LCD`, 1280x720) | **Uma única** janela do Bambu Studio, maximizada |
+| AOC do meio (`24B1W1G5`, 1920x1080) | Janela do Claude do usuário: **não mover, redimensionar nem cobrir** |
+
+Regras:
+- **Nunca usar `open_application` para o Bambu Studio**: cada chamada abre uma nova instância (a causa das janelas duplicadas). Abrir o programa no máximo uma vez (`Start-Process`) e, depois, importar arquivos com Ctrl+I na janela existente.
+- Antes de abrir qualquer programa, listar as instâncias (`Get-Process bambu-studio,openscad`) e reaproveitar a existente. Conferir posição e monitor por `EnumWindows`/`GetWindowRect`.
+- Para dar foco a uma janela sem abrir outra: `(New-Object -ComObject WScript.Shell).AppActivate(<PID>)`.
+- O conector só captura um monitor por vez (`switch_display`); confirmar em qual monitor a janela está antes de clicar.
+- Fechar janela extra: `CloseMainWindow()` e responder ao aviso de salvar; nunca encerrar à força.
+
 ## Limites
 - Terminais e editores de código só aceitam clique pelo conector; para comandos use as ferramentas de shell, não digitação na tela.
 - Nunca sair, trocar credenciais ou agir na conta do Bambu Studio.
