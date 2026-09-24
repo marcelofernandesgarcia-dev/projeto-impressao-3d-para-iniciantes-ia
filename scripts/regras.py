@@ -129,6 +129,27 @@ def sem_interferencia(volume_montado, volumes_partes, tolerancia_relativa=1e-4):
     return Resultado(True, "partes sem interferência (volume montado = soma das partes)")
 
 
+def resolver_conjunto(nome, versionados, locais):
+    """Parâmetros de um conjunto, juntando o arquivo versionado e o local (fora do Git).
+
+    Um conjunto local pode ter a chave "_base" com o nome de um conjunto versionado: herda os valores dele e os
+    sobrescreve. Assim os dados pessoais (por exemplo, nomes de familiares) ficam só no arquivo local.
+    Levanta ErroConfiguracao se o conjunto ou a base não existirem.
+    """
+    if nome in locais:
+        conjunto = dict(locais[nome])
+        base = conjunto.pop("_base", None)
+        if base is None:
+            return conjunto
+        if base not in versionados:
+            raise ErroConfiguracao(f"conjunto local '{nome}' usa a base '{base}', que não existe entre os versionados")
+        return {**versionados[base], **conjunto}
+    if nome in versionados:
+        return dict(versionados[nome])
+    disponiveis = sorted({*versionados, *locais})
+    raise ErroConfiguracao(f"conjunto '{nome}' não existe; disponíveis: {', '.join(disponiveis) or 'nenhum'}")
+
+
 def componentes_esperados(valor):
     """Número de peças separadas esperado para uma parte, ou None se o arquivo não declara."""
     if isinstance(valor, dict) and "componentes" in valor:

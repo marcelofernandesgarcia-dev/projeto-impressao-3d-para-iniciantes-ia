@@ -84,3 +84,8 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 ## Banco de dados do ebook (`ebook/`)
 - SQLite regenerável: `python ebook/importar.py` e `python ebook/exportar.py` (ver `ebook/README.md`). O `.sqlite` e a saída não são versionados.
 - Nenhuma medição entra sem unidade, método, data, natureza e `verificado`; valor provisório nunca é "verificado". Seção com CPF ou e-mail é barrada. Todo conteúdo sai marcado como apoio de IA e aguardando revisão humana.
+
+## Letreiro FAMÍLIA e parâmetros locais
+- `params/<modelo>.local.json` (fora do Git) guarda dados pessoais, como os nomes de familiares. Um conjunto local pode herdar de um versionado com `"_base"`; nos arquivos versionados só há marcadores (NOME1 a NOME4).
+- No `letreiro_familia`, a faixa de linha de base sob a palavra e sob cada nome une as letras; o acento do Í é desenhado à parte, preso ao I. Palavra mais funda (44 mm) que o coração para o letreiro parar em pé (ângulo de tombamento mínimo 15°, provisório).
+- Imagens de IA enviadas pelo usuário são só referência: não guardar no repositório nem copiar.

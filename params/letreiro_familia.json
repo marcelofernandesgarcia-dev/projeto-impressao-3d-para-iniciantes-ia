@@ -1,0 +1,45 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "palavra": "FAMILIA"
+    },
+    "A_bloco": {
+      "palavra": "FAMILIA"
+    },
+    "A_cursiva": {
+      "fonte_nomes": "Segoe Script:style=Bold",
+      "espacamento_nomes": 0.85
+    },
+    "B_bloco": {
+      "coracao_x": 92,
+      "nomes_x": 97
+    },
+    "B_cursiva": {
+      "coracao_x": 92,
+      "nomes_x": 97,
+      "fonte_nomes": "Segoe Script:style=Bold",
+      "espacamento_nomes": 0.85
+    },
+    "C_uma_linha": {
+      "coracao_x": 130,
+      "coracao_largura": 40,
+      "nomes_x": 160,
+      "nomes_y": 4,
+      "nomes_dx": 45,
+      "entrelinha_nomes": 0
+    },
+    "fundo_do_bolso_fino": {
+      "profundidade_encaixe": 11.5
+    },
+    "barra_fina": {
+      "largura_barra": 0.8
+    },
+    "folga_negativa": {
+      "folga_lado": -0.2
+    },
+    "quatro_nomes_e_meio": {
+      "nomes": ["A", "B", "C"]
+    }
+  }
+}

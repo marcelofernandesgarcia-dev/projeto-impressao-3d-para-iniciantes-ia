@@ -1,18 +1,212 @@
 [
-  {"descricao": "Letreiro PAPAI v2, palavra: largura", "valor": 114.878, "unidade": "mm", "natureza": "medido_no_modelo", "metodo": "resumo de geometria do OpenSCAD 2025.09 (caixa envolvente do STL)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2, palavra: altura (base em pé)", "valor": 48.307, "unidade": "mm", "natureza": "medido_no_modelo", "metodo": "resumo de geometria do OpenSCAD 2025.09 (caixa envolvente do STL)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2, frase: largura", "valor": 103.446, "unidade": "mm", "natureza": "medido_no_modelo", "metodo": "resumo de geometria do OpenSCAD 2025.09 (caixa envolvente do STL)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2 em pé: ângulo de tombamento", "valor": 20.4, "unidade": "graus", "natureza": "calculado", "metodo": "centro de massa e envoltória convexa da base, lidos do STL (scripts/malha.py)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2: peso estimado da palavra", "valor": 39.69, "unidade": "g", "natureza": "estimado_pelo_fatiador", "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2: tempo estimado de impressão da palavra", "valor": 69, "unidade": "min", "natureza": "estimado_pelo_fatiador", "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic (1h09)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2: peso estimado da frase", "valor": 10.01, "unidade": "g", "natureza": "estimado_pelo_fatiador", "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Letreiro PAPAI v2: tempo estimado de impressão da frase", "valor": 24.17, "unidade": "min", "natureza": "estimado_pelo_fatiador", "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic (24 min 10 s)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/letreiro-papai-v2.md"},
-  {"descricao": "Arte exemplo: peso estimado da estrela", "valor": 1.26, "unidade": "g", "natureza": "estimado_pelo_fatiador", "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/arte-extrudada.md"},
-  {"descricao": "Arte exemplo: peso estimado do círculo", "valor": 0.33, "unidade": "g", "natureza": "estimado_pelo_fatiador", "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/arte-extrudada.md"},
-  {"descricao": "Malha booleana do Bambu Studio: volume da união bloco + cilindro", "valor": 19136.5, "unidade": "mm3", "natureza": "medido_no_modelo", "metodo": "painel de informações do objeto no Bambu Studio; esperado 19.136 por cálculo", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/laboratorio-bambu.md"},
-  {"descricao": "Compensação de furo XY +0,2: aumento do raio do furo", "valor": 0.2, "unidade": "mm", "natureza": "medido_no_gcode", "metodo": "caminho da parede no G-code fatiado (18 pontos por camada), z = 2,0 mm", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/laboratorio-bambu.md"},
-  {"descricao": "Compensação de contorno XY +0,3 por objeto: aumento da largura do bloco", "valor": 0.6, "unidade": "mm", "natureza": "medido_no_gcode", "metodo": "caminho da parede externa no G-code fatiado, z = 2,0 mm (0,3 por lado)", "data": "2026-09-24", "verificado": true, "fonte_arquivo": "docs/laboratorio-bambu.md"},
-  {"descricao": "Folga de encaixe diametral (0,15 por lado)", "valor": 0.3, "unidade": "mm", "natureza": "valor_provisorio", "metodo": "valor de referência de vídeos; calibração com peça impressa ainda não feita", "data": "2026-09-24", "verificado": false, "fonte_arquivo": "docs/calibracao-folga.md"},
-  {"descricao": "Espessura mínima de camada de cor", "valor": 0.8, "unidade": "mm", "natureza": "valor_provisorio", "metodo": "4 camadas de 0,2 mm; sem impressão real", "data": "2026-09-24", "verificado": false, "fonte_arquivo": "docs/arte-extrudada.md"},
-  {"descricao": "Ângulo mínimo de tombamento em pé", "valor": 15, "unidade": "graus", "natureza": "valor_provisorio", "metodo": "limite adotado sem teste em peça real", "data": "2026-09-24", "verificado": false, "fonte_arquivo": "docs/letreiro-papai-v2.md"}
+  {
+    "descricao": "Letreiro PAPAI v2, palavra: largura",
+    "valor": 114.878,
+    "unidade": "mm",
+    "natureza": "medido_no_modelo",
+    "metodo": "resumo de geometria do OpenSCAD 2025.09 (caixa envolvente do STL)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2, palavra: altura (base em pé)",
+    "valor": 48.307,
+    "unidade": "mm",
+    "natureza": "medido_no_modelo",
+    "metodo": "resumo de geometria do OpenSCAD 2025.09 (caixa envolvente do STL)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2, frase: largura",
+    "valor": 103.446,
+    "unidade": "mm",
+    "natureza": "medido_no_modelo",
+    "metodo": "resumo de geometria do OpenSCAD 2025.09 (caixa envolvente do STL)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2 em pé: ângulo de tombamento",
+    "valor": 20.4,
+    "unidade": "graus",
+    "natureza": "calculado",
+    "metodo": "centro de massa e envoltória convexa da base, lidos do STL (scripts/malha.py)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2: peso estimado da palavra",
+    "valor": 39.69,
+    "unidade": "g",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2: tempo estimado de impressão da palavra",
+    "valor": 69,
+    "unidade": "min",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic (1h09)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2: peso estimado da frase",
+    "valor": 10.01,
+    "unidade": "g",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro PAPAI v2: tempo estimado de impressão da frase",
+    "valor": 24.17,
+    "unidade": "min",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic (24 min 10 s)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Arte exemplo: peso estimado da estrela",
+    "valor": 1.26,
+    "unidade": "g",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/arte-extrudada.md"
+  },
+  {
+    "descricao": "Arte exemplo: peso estimado do círculo",
+    "valor": 0.33,
+    "unidade": "g",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/arte-extrudada.md"
+  },
+  {
+    "descricao": "Malha booleana do Bambu Studio: volume da união bloco + cilindro",
+    "valor": 19136.5,
+    "unidade": "mm3",
+    "natureza": "medido_no_modelo",
+    "metodo": "painel de informações do objeto no Bambu Studio; esperado 19.136 por cálculo",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/laboratorio-bambu.md"
+  },
+  {
+    "descricao": "Compensação de furo XY +0,2: aumento do raio do furo",
+    "valor": 0.2,
+    "unidade": "mm",
+    "natureza": "medido_no_gcode",
+    "metodo": "caminho da parede no G-code fatiado (18 pontos por camada), z = 2,0 mm",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/laboratorio-bambu.md"
+  },
+  {
+    "descricao": "Compensação de contorno XY +0,3 por objeto: aumento da largura do bloco",
+    "valor": 0.6,
+    "unidade": "mm",
+    "natureza": "medido_no_gcode",
+    "metodo": "caminho da parede externa no G-code fatiado, z = 2,0 mm (0,3 por lado)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/laboratorio-bambu.md"
+  },
+  {
+    "descricao": "Folga de encaixe diametral (0,15 por lado)",
+    "valor": 0.3,
+    "unidade": "mm",
+    "natureza": "valor_provisorio",
+    "metodo": "valor de referência de vídeos; calibração com peça impressa ainda não feita",
+    "data": "2026-09-24",
+    "verificado": false,
+    "fonte_arquivo": "docs/calibracao-folga.md"
+  },
+  {
+    "descricao": "Espessura mínima de camada de cor",
+    "valor": 0.8,
+    "unidade": "mm",
+    "natureza": "valor_provisorio",
+    "metodo": "4 camadas de 0,2 mm; sem impressão real",
+    "data": "2026-09-24",
+    "verificado": false,
+    "fonte_arquivo": "docs/arte-extrudada.md"
+  },
+  {
+    "descricao": "Ângulo mínimo de tombamento em pé",
+    "valor": 15,
+    "unidade": "graus",
+    "natureza": "valor_provisorio",
+    "metodo": "limite adotado sem teste em peça real",
+    "data": "2026-09-24",
+    "verificado": false,
+    "fonte_arquivo": "docs/letreiro-papai-v2.md"
+  },
+  {
+    "descricao": "Letreiro FAMÍLIA (variante A, letra de forma): peso estimado da escrita preta",
+    "valor": 69.31,
+    "unidade": "g",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-familia.md"
+  },
+  {
+    "descricao": "Letreiro FAMÍLIA (variante A, letra de forma): tempo estimado de impressão da escrita preta",
+    "valor": 157,
+    "unidade": "min",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic (2h37)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-familia.md"
+  },
+  {
+    "descricao": "Letreiro FAMÍLIA (variante A, letra de forma): peso estimado do coração vermelho",
+    "valor": 40.13,
+    "unidade": "g",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-familia.md"
+  },
+  {
+    "descricao": "Letreiro FAMÍLIA (variante A, letra de forma): tempo estimado de impressão do coração",
+    "valor": 60,
+    "unidade": "min",
+    "natureza": "estimado_pelo_fatiador",
+    "metodo": "Bambu Studio 02.08.04.57, perfil 0.20mm Standard @BBL A1M, PLA Basic (1h00)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-familia.md"
+  },
+  {
+    "descricao": "Letreiro FAMÍLIA em pé (variante A): ângulo de tombamento",
+    "valor": 19.05,
+    "unidade": "graus",
+    "natureza": "calculado",
+    "metodo": "centro de massa e envoltória convexa da base, lidos do STL (scripts/malha.py)",
+    "data": "2026-09-24",
+    "verificado": true,
+    "fonte_arquivo": "docs/letreiro-familia.md"
+  }
 ]

@@ -1,0 +1,39 @@
+{
+  "coracao": {
+    "medidas": [
+      null,
+      null,
+      12
+    ],
+    "componentes": 1
+  },
+  "escrita": {
+    "medidas": [
+      null,
+      null,
+      44
+    ],
+    "componentes": 1
+  },
+  "montado": {
+    "medidas": [
+      null,
+      null,
+      52
+    ],
+    "imprimivel": false,
+    "soma_de_partes": [
+      "coracao",
+      "escrita"
+    ]
+  },
+  "em_pe": {
+    "medidas": [
+      null,
+      null,
+      null
+    ],
+    "imprimivel": false,
+    "em_pe": true
+  }
+}

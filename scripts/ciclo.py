@@ -137,14 +137,14 @@ def definicoes_do_conjunto(modelo, conjunto):
     (por exemplo `folga_lado = folga_encaixe / 2`). Com -D todo valor do conjunto é aplicado ao modelo.
     """
     parametros = RAIZ / "params" / f"{modelo}.json"
-    if not parametros.exists():
+    local = RAIZ / "params" / f"{modelo}.local.json"          # fora do Git: dados pessoais (ex.: nomes de familiares)
+    if not parametros.exists() and not local.exists():
         raise regras.ErroConfiguracao(f"conjunto '{conjunto}' pedido, mas {parametros} não existe")
-    existentes = carregar_json(parametros).get("parameterSets", {})
-    if conjunto not in existentes:
-        raise regras.ErroConfiguracao(
-            f"conjunto '{conjunto}' não existe em {parametros.name}; disponíveis: {', '.join(existentes) or 'nenhum'}")
+    versionados = carregar_json(parametros).get("parameterSets", {}) if parametros.exists() else {}
+    locais = carregar_json(local).get("parameterSets", {}) if local.exists() else {}
+    valores = regras.resolver_conjunto(conjunto, versionados, locais)
     argumentos = []
-    for nome, valor in existentes[conjunto].items():
+    for nome, valor in valores.items():
         argumentos += ["-D", f"{nome}={valor_scad(valor)}"]
     return argumentos
 

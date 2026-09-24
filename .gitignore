@@ -24,3 +24,6 @@ node_modules/
 ebook/ebook.sqlite
 ebook/ebook.sqlite-journal
 ebook/saida/
+
+# Parâmetros com dados pessoais (nomes de familiares): nunca versionar
+params/*.local.json
