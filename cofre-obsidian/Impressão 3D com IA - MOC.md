@@ -18,6 +18,7 @@ Projeto pessoal **impressao-3d-ia**: aprender modelagem 3D por código, automati
 - [[Registro - Fase 4 - Biblioteca de módulos]] (módulos: [[Texto em relevo]], [[Argola de chaveiro]], [[Moldura]], [[Base de standee]], [[Encaixe pino e soquete]])
 - [[Registro - Fase 4b - Calibração e análise de STL]] (módulo [[Texto unido]])
 - [[Registro - Laboratório Bambu Studio]]
+- [[Registro - Fase 4c - Arte em camadas de cor]]
 - Estudo: [[Vídeos de referência - 24-09-2026]]
 - Modelos: [[Placa de teste]], [[Placa dividida]], [[Calibração de folga]], [[Letreiro PAPAI]], [[Letreiro PAPAI v2]]
 - Modelos concluídos: pasta `Modelos/` (uma nota por modelo)

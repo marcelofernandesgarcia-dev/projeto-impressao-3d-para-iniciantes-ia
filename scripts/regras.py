@@ -36,6 +36,9 @@ def validar_configuracao(cfg):
     tombamento = cfg["regras"].get("angulo_tombamento_min_graus")
     if tombamento is not None and not 0 < tombamento < 90:
         raise ErroConfiguracao("angulo_tombamento_min_graus deve estar entre 0 e 90")
+    camada_cor = cfg["regras"].get("camada_cor_min_mm")
+    if camada_cor is not None and camada_cor <= 0:
+        raise ErroConfiguracao("camada_cor_min_mm deve ser positiva")
     if not 0 < angulo < 90 or area_tolerada < 0:
         raise ErroConfiguracao("angulo_balanco_max_graus deve estar entre 0 e 90 e balanco_area_tolerada_mm2 não pode ser negativa")
     if cfg["openscad"]["motor_padrao"] not in ("manifold", "cgal"):
@@ -84,6 +87,46 @@ def em_pe_esperado(valor):
             raise ErroConfiguracao("'em_pe' deve ser verdadeiro ou falso")
         return valor["em_pe"]
     return False
+
+
+def camada_de_cor_esperada(valor):
+    """A parte é uma camada de cor de arte extrudada? (campo "camada_de_cor": true no .esperado.json)"""
+    if isinstance(valor, dict) and "camada_de_cor" in valor:
+        if not isinstance(valor["camada_de_cor"], bool):
+            raise ErroConfiguracao("'camada_de_cor' deve ser verdadeiro ou falso")
+        return valor["camada_de_cor"]
+    return False
+
+
+def camada_de_cor_aceitavel(espessura_mm, minimo_mm):
+    """A camada de cor tem espessura para ser impressa e vista? Igualdade ao mínimo é aceita."""
+    if espessura_mm is None or minimo_mm is None or minimo_mm <= 0:
+        return Resultado(False, f"dados de camada inválidos: espessura {espessura_mm}, mínimo {minimo_mm}")
+    if espessura_mm < minimo_mm:
+        return Resultado(False, f"camada de cor com {espessura_mm:g} mm, abaixo do mínimo de {minimo_mm:g} mm; "
+                                "aumente a espessura ou a cor some na peça")
+    return Resultado(True, f"camada de cor com {espessura_mm:g} mm (mínimo {minimo_mm:g})")
+
+
+def soma_de_partes_esperada(valor):
+    """Lista de partes cujos volumes devem somar o volume desta (campo "soma_de_partes"), ou None."""
+    if isinstance(valor, dict) and "soma_de_partes" in valor:
+        partes = valor["soma_de_partes"]
+        if not isinstance(partes, list) or len(partes) < 2 or not all(isinstance(p, str) for p in partes):
+            raise ErroConfiguracao("'soma_de_partes' deve ser uma lista com pelo menos 2 nomes de parte")
+        return partes
+    return None
+
+
+def sem_interferencia(volume_montado, volumes_partes, tolerancia_relativa=1e-4):
+    """O volume da peça montada é a soma dos volumes das partes? Menor que a soma = as partes se sobrepõem."""
+    soma = sum(volumes_partes)
+    if soma <= 0 or volume_montado is None or tolerancia_relativa < 0:
+        return Resultado(False, f"volumes inválidos: montado {volume_montado}, partes {volumes_partes}")
+    razao = volume_montado / soma
+    if abs(razao - 1) > tolerancia_relativa:
+        return Resultado(False, f"as partes interferem entre si: montado tem {volume_montado:g} mm3 e as partes somam {soma:g} mm3")
+    return Resultado(True, "partes sem interferência (volume montado = soma das partes)")
 
 
 def componentes_esperados(valor):

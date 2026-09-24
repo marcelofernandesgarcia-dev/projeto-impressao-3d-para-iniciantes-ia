@@ -223,6 +223,9 @@ def verificar(cfg, resultado, esperado):
     if "angulo_tombamento_graus" in resultado:
         verificacoes.append(("estabilidade", regras.estabilidade_aceitavel(
             resultado["angulo_tombamento_graus"], cfg["regras"]["angulo_tombamento_min_graus"])))
+    if esperado and resultado["parte"] in esperado and regras.camada_de_cor_esperada(esperado[resultado["parte"]]):
+        verificacoes.append(("camada de cor", regras.camada_de_cor_aceitavel(
+            resultado["medidas_mm"][2], cfg["regras"]["camada_cor_min_mm"])))
     if componentes is not None:
         verificacoes.append(("pecas", regras.componentes_conferem(resultado["componentes"], componentes)))
     if imprimivel:
@@ -276,6 +279,19 @@ def executar(args, correlacao):
                 if not veredito.ok:
                     falhas.append(f"[{parte}/{motor}] {veredito.mensagem}")
             resultados.append(resultado)
+
+    for parte in partes:
+        somadas = regras.soma_de_partes_esperada(esperado[parte]) if esperado and parte in esperado else None
+        if somadas:
+            por_nome = {r["parte"]: r for r in resultados if r["motor"] == motores[0]}
+            faltando = [n for n in somadas + [parte] if n not in por_nome]
+            if faltando:
+                falhas.append(f"[{parte}] para conferir a interferência faltam as partes: {', '.join(faltando)}")
+            else:
+                veredito = regras.sem_interferencia(por_nome[parte]["volume_mm3"], [por_nome[n]["volume_mm3"] for n in somadas])
+                por_nome[parte]["verificacoes"].append({"regra": "interferência", "ok": veredito.ok, "mensagem": veredito.mensagem})
+                if not veredito.ok:
+                    falhas.append(f"[{parte}] {veredito.mensagem}")
 
     if args.comparar_motores:
         for parte in partes:

@@ -1,0 +1,5 @@
+{
+  "cor_1": {"medidas": [36, 34, 3], "componentes": 1, "camada_de_cor": true},
+  "cor_2": {"medidas": [12, 12, 2], "componentes": 1, "camada_de_cor": true},
+  "montado": {"medidas": [36, 34, 5], "imprimivel": false, "componentes": 1, "soma_de_partes": ["cor_1", "cor_2"]}
+}

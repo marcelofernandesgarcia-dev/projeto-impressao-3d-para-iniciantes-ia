@@ -66,3 +66,8 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - `ciclo.py` aplica cada conjunto de `params/<modelo>.json` com `-D chave=valor` (nunca `-p/-P`, que ignora variáveis não literais em silêncio).
 - `.esperado.json` aceita `"em_pe": true`: o ciclo calcula centro de massa e ângulo de tombamento e reprova abaixo de `angulo_tombamento_min_graus` (15°, provisório).
 - Fontes Impact e Segoe Script são da Microsoft: conferir licença antes de comercializar.
+
+## Arte em camadas de cor (Fase 4c)
+- Uma cor = um SVG com o mesmo enquadramento; `lib/arte_extrudada.scad` empilha as camadas e o modelo gera uma parte por cor, apoiada em z = 0.
+- O Bambu Studio ignora as cores do 3MF do OpenSCAD (só lê a geometria): use um STL por cor e troque o filamento de cada peça no Bambu.
+- `.esperado.json` aceita `"camada_de_cor": true` (espessura mínima `camada_cor_min_mm`, provisória) e `"soma_de_partes": [...]` (sem interferência).

@@ -1,0 +1,14 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "altura_cor_1": 3
+    },
+    "camada_fina_demais": {
+      "altura_cor_2": 0.4
+    },
+    "camada_inexistente": {
+      "svg_cor_2": "../assets/svg/nao_existe.svg"
+    }
+  }
+}
