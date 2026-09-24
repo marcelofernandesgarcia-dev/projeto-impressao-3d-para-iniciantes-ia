@@ -15,9 +15,25 @@ Uso: `use <../lib/argola.scad>` e `include <../lib/padroes.scad>` no modelo.
 
 Cada módulo valida seus parâmetros com `assert` (a renderização falha com mensagem clara): parede mínima, folgas não negativas, encaixe do chanfro, dimensões positivas, etc.
 
+### Fase 4b (24/09/2026)
+| Módulo | Arquivo | Assinatura (padrões) | Observação |
+|---|---|---|---|
+| `texto_unido` | `texto_unido.scad` | `(texto="ORE", tamanho=10, altura=2, fonte, espacamento=0.8)` | Letras fundidas em uma peça (técnica de letreiro multipartes). `espacamento < 1` aproxima as letras. Medido com Liberation Sans Bold, tamanho 10: funde com <= 0,85 ("ORE", "TESTE") e <= 0,8 ("amor"); com 0,9 ou mais continuam soltas. Confira sempre com `componentes: 1` no `.esperado.json`. |
+
+**Regra de folga:** folga no modelo (geometria) **ou** compensação do fatiador, nunca as duas (a folga dobra). Detalhes e procedimento de calibração em `docs/calibracao-folga.md`.
+
+**Analisador de STL externo** (`scripts/analisar_stl.py`), para arquivos de IA ou de terceiros:
+```powershell
+python scripts\analisar_stl.py modelo.stl
+python scripts\analisar_stl.py modelo.stl --medida z=122 --saida modelo_122.stl
+```
+Confere malha fechada, peças separadas, medidas, volume, balanço e unidade suspeita; com `--medida` reescala uniformemente (medida real de um paquímetro) e assenta na mesa. Aceita STL binário e ASCII; 3MF ainda não. Códigos: 0 sem erros (pode haver avisos), 1 erros, 2 uso inválido.
+
 ## Modelos que usam a biblioteca
 - `modelos/placa_teste.scad`: texto em relevo e furos escareados. Refatorada para usar `lib/`; STL idêntico byte a byte ao anterior.
 - `modelos/exemplo_biblioteca.scad`: `parte` = `chaveiro`, `suporte` ou `moldura`.
+- `modelos/calibracao_folga.scad`: placas de soquetes e de pinos para calibrar a folga (ver `docs/calibracao-folga.md`).
+- `modelos/letreiro_exemplo.scad`: palavra com letras fundidas (`texto_unido`); reprova se as letras não se fundirem.
 - `modelos/placa_dividida.scad`: placa de 300 mm em duas metades (A com pinos, B com soquetes) por meia-junta; `parte` = `A`, `B` ou `montado`. **B é virada 180° para imprimir** (`imprimir = true`), assim a aba fica na mesa e os soquetes abrem para cima.
 
 ## Verificações automáticas (`python -m unittest discover -s tests`)

@@ -157,11 +157,14 @@ def gerar_parte(cfg, modelo, parte, motor, conjunto, saida):
         triangulos = malha.ler_stl_binario(stl)
         volume = round(malha.volume_de_triangulos(triangulos), 3)
         balanco = round(malha.area_em_balanco(triangulos, cfg["regras"]["angulo_balanco_max_graus"]), 3)
+        topologia = malha.analisar_topologia(triangulos)
     except malha.ErroMalha as erro:
         raise ErroOpenScad(f"[{parte}/{motor}] STL gerado é ilegível: {erro}") from erro
     return {
         "parte": parte, "motor": motor, "arquivo": str(stl.relative_to(RAIZ) if stl.is_relative_to(RAIZ) else stl),
-        "medidas_mm": [round(m, 3) for m in medidas], "volume_mm3": volume, "balanco_mm2": balanco, "facetas": facetas,
+        "medidas_mm": [round(m, 3) for m in medidas], "volume_mm3": volume, "balanco_mm2": balanco, "componentes": topologia["componentes"],
+        "arestas_abertas": topologia["arestas_abertas"], "arestas_nao_manifold": topologia["arestas_nao_manifold"],
+        "facetas": facetas,
         "duracao_ms": duracao_ms, "sha256": sha256_arquivo(stl),
     }
 
@@ -183,11 +186,15 @@ def gerar_png(cfg, modelo, conjunto, motor, saida):
 def verificar(cfg, resultado, esperado):
     """Aplica as regras puras a uma parte gerada. Devolve a lista de resultados."""
     tolerancia = cfg["regras"]["tolerancia_mm"]
-    imprimivel, medidas_esperadas = True, None
+    imprimivel, medidas_esperadas, componentes = True, None, None
     if esperado and resultado["parte"] in esperado:
         medidas_esperadas, imprimivel = regras.normalizar_esperado(esperado[resultado["parte"]])
+        componentes = regras.componentes_esperados(esperado[resultado["parte"]])
     verificacoes = []
+    if componentes is not None:
+        verificacoes.append(("pecas", regras.componentes_conferem(resultado["componentes"], componentes)))
     if imprimivel:
+        verificacoes.append(("malha", regras.malha_fechada(resultado)))
         verificacoes.append(("volume", regras.cabe_no_volume(resultado["medidas_mm"], cfg["impressora"]["volume_mm"])))
         verificacoes.append(("balanco", regras.balanco_aceitavel(
             resultado["balanco_mm2"], cfg["regras"]["balanco_area_tolerada_mm2"], cfg["regras"]["angulo_balanco_max_graus"])))

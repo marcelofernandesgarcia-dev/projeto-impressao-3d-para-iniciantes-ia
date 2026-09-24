@@ -32,7 +32,10 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 - `.esperado.json` aceita `{"medidas": [...], "imprimivel": false}` para vistas de conferência (peça montada) e componentes que não vão sozinhos à impressora (texto de cor).
 - Peça com encaixe: orientação de impressão é decisão de projeto (`imprimir = true` vira a metade B). Sem virar, a verificação de balanço reprova.
 - OpenSCAD: comparação de números decimais em `assert` falha nas bordas por erro de ponto flutuante; testar bordas com margem de 0,01 mm.
-- 111 testes, só biblioteca padrão.
+- **Folga:** no modelo (geometria) **ou** compensação do fatiador (`xy_hole_compensation`/`xy_contour_compensation`), nunca as duas; a folga dobra. Hoje o projeto usa a geométrica (0,3 mm diametral = 0,15 mm por lado, provisória, coerente com faixas de vídeos, não com fabricante). Calibração preparada em `docs/calibracao-folga.md`, ainda não executada (sem impressora).
+- STL de IA ou de terceiros: rodar `python scripts/analisar_stl.py` antes de fatiar; reescalar por medida real (`--medida z=122`), pois a escala do modelo vem errada. Nunca enviar desenho de menor de idade a plano gratuito de serviço externo (o resultado pode ficar público em CC BY 4.0); decisão do usuário em 24/09/2026.
+- O ciclo agora confere também malha fechada (toda peça imprimível) e `componentes` (peças separadas) quando declarado no `.esperado.json`; texto que deve ser uma peça só usa `componentes: 1`.
+- 160+ testes, só biblioteca padrão.
 
 ## Parâmetros provisórios (vêm do roteiro do usuário, sem fonte verificada)
 Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 graus; chanfro em vez de filete nas bordas inferiores. Validar com impressão real após a compra.

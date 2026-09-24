@@ -1,0 +1,14 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "espacamento": 0.8
+    },
+    "letras_soltas": {
+      "espacamento": 1.0
+    },
+    "espacamento_invalido": {
+      "espacamento": 0.1
+    }
+  }
+}

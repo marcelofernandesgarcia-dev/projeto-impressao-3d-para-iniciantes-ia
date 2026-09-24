@@ -62,6 +62,31 @@ def normalizar_esperado(valor):
     return medidas, imprimivel
 
 
+def componentes_esperados(valor):
+    """Número de peças separadas esperado para uma parte, ou None se o arquivo não declara."""
+    if isinstance(valor, dict) and "componentes" in valor:
+        n = valor["componentes"]
+        if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+            raise ErroConfiguracao(f"'componentes' deve ser um inteiro maior ou igual a 1, recebido {n!r}")
+        return n
+    return None
+
+
+def componentes_conferem(obtido, esperado):
+    if obtido != esperado:
+        return Resultado(False, f"{obtido} peça(s) separada(s), esperado {esperado}"
+                                + ("; as letras não se fundiram (reduza o espaçamento)" if esperado == 1 and obtido > 1 else ""))
+    return Resultado(True, f"{obtido} peça(s), como esperado")
+
+
+def malha_fechada(topologia):
+    """A malha é um sólido fechado? (sem arestas abertas nem arestas em mais de 2 faces)"""
+    if topologia["arestas_abertas"] or topologia["arestas_nao_manifold"]:
+        return Resultado(False, f"malha não fechada: {topologia['arestas_abertas']} arestas abertas e "
+                                f"{topologia['arestas_nao_manifold']} não-manifold")
+    return Resultado(True, "malha fechada")
+
+
 def cabe_no_volume(dimensoes, volume):
     """A peça (x, y, z) cabe no volume de impressão? Igualdade ao limite é aceita."""
     if len(dimensoes) != 3 or any(d is None or d < 0 for d in dimensoes):
@@ -84,6 +109,33 @@ def balanco_aceitavel(area_mm2, tolerada_mm2, angulo_graus):
         return Resultado(False, f"{area_mm2:.1f} mm2 de faces suspensas além de {angulo_graus:g} graus (tolerado {tolerada_mm2:g} mm2); "
                                 "a peça provavelmente pede suporte ou outra orientação")
     return Resultado(True, "sem faces suspensas além do limite")
+
+
+def avaliar_analise(topologia, dimensoes_mm, volume_impressora, balanco_mm2, balanco_tolerado_mm2,
+                    angulo_graus, aviso_unidade=None):
+    """Classifica o resultado da análise de um STL externo em erros (bloqueiam) e avisos (informam).
+
+    Erros: sem triângulos, malha aberta, arestas em mais de 2 faces, peça maior que o volume.
+    Avisos: várias peças separadas, faces suspensas além do limite, unidade suspeita.
+    """
+    erros, avisos = [], []
+    if topologia["triangulos_validos"] == 0:
+        erros.append("a malha não tem triângulos válidos")
+    if topologia["arestas_abertas"] > 0:
+        erros.append(f"malha aberta: {topologia['arestas_abertas']} arestas sem par (não é um sólido fechado; repare antes de fatiar)")
+    if topologia["arestas_nao_manifold"] > 0:
+        erros.append(f"{topologia['arestas_nao_manifold']} arestas compartilhadas por mais de 2 faces (geometria não-manifold)")
+    cabe = cabe_no_volume(dimensoes_mm, volume_impressora)
+    if not cabe.ok:
+        erros.append(cabe.mensagem)
+    if topologia["componentes"] > 1:
+        avisos.append(f"{topologia['componentes']} peças separadas no mesmo arquivo (pode ser intencional; confira)")
+    balanco = balanco_aceitavel(balanco_mm2, balanco_tolerado_mm2, angulo_graus)
+    if not balanco.ok:
+        avisos.append(balanco.mensagem)
+    if aviso_unidade:
+        avisos.append(aviso_unidade)
+    return {"ok": not erros, "erros": erros, "avisos": avisos}
 
 
 def parede_valida(parede_mm, minima_mm):

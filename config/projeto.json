@@ -4,6 +4,10 @@
     "motor_padrao": "manifold",
     "tempo_limite_segundos": 300
   },
+  "analise": {
+    "tamanho_minimo_plausivel_mm": 5,
+    "tamanho_maximo_plausivel_mm": 1000
+  },
   "impressora": {
     "nome": "Bambu Lab A1 mini",
     "volume_mm": [180, 180, 180]

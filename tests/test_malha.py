@@ -128,5 +128,140 @@ class TestLeitura(unittest.TestCase):
                 malha.volume_do_stl(arquivo)
 
 
+class TestTopologia(unittest.TestCase):
+    def test_cubo_fechado_tem_uma_peca_e_nenhuma_aresta_aberta(self):
+        r = malha.analisar_topologia(cubo(10))
+        self.assertEqual((r["arestas_abertas"], r["arestas_nao_manifold"], r["componentes"]), (0, 0, 1))
+        self.assertEqual(r["triangulos_validos"], 12)
+
+    def test_dois_cubos_separados_sao_duas_pecas(self):
+        r = malha.analisar_topologia(cubo(10) + cubo(10, (50, 0, 0)))
+        self.assertEqual(r["componentes"], 2)
+        self.assertEqual(r["arestas_abertas"], 0)
+
+    def test_cubos_que_se_tocam_por_uma_face_compartilham_vertices_e_viram_uma_peca(self):
+        r = malha.analisar_topologia(cubo(10) + cubo(10, (10, 0, 0)))
+        self.assertEqual(r["componentes"], 1)
+
+    def test_borda_um_triangulo_a_menos_deixa_tres_arestas_abertas(self):
+        r = malha.analisar_topologia(cubo(10)[:-1])
+        self.assertEqual(r["arestas_abertas"], 3)
+
+    def test_vertices_duplicados_no_stl_sao_soldados(self):
+        # cada triângulo do cubo já traz vértices próprios (12 x 3); a soldagem deve reconstruir 8 vértices
+        r = malha.analisar_topologia(cubo(10))
+        self.assertEqual(r["arestas_abertas"], 0)
+
+    def test_triangulo_degenerado_e_ignorado(self):
+        ponto = (1.0, 1.0, 1.0)
+        r = malha.analisar_topologia(cubo(10) + [(ponto, ponto, ponto)])
+        self.assertEqual(r["triangulos_validos"], 12)
+
+    def test_face_repetida_gera_aresta_nao_manifold(self):
+        r = malha.analisar_topologia(cubo(10) + [cubo(10)[0]])
+        self.assertGreater(r["arestas_nao_manifold"], 0)
+
+    def test_erro_malha_vazia_nao_tem_pecas(self):
+        r = malha.analisar_topologia([])
+        self.assertEqual((r["componentes"], r["triangulos_validos"]), (0, 0))
+
+
+class TestEscala(unittest.TestCase):
+    def test_dimensoes_do_cubo(self):
+        self.assertEqual([round(d, 6) for d in malha.dimensoes(cubo(10))], [10, 10, 10])
+
+    def test_fator_leva_a_altura_para_a_medida_real(self):
+        self.assertAlmostEqual(malha.fator_de_escala([1.0, 0.5, 2.0], "z", 122), 61.0)
+
+    def test_escalar_muda_todas_as_dimensoes_proporcionalmente(self):
+        escalado = malha.escalar(cubo(10), 2.5)
+        self.assertEqual([round(d, 6) for d in malha.dimensoes(escalado)], [25, 25, 25])
+        self.assertAlmostEqual(malha.volume_de_triangulos(escalado), 1000 * 2.5 ** 3, places=2)
+
+    def test_assentar_na_mesa_zera_o_ponto_mais_baixo(self):
+        (_, _, z0), _ = malha.caixa_envolvente(malha.assentar_na_mesa(cubo(10, (0, 0, 7))))
+        self.assertAlmostEqual(z0, 0.0, places=6)
+
+    def test_erro_eixo_invalido(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.fator_de_escala([1, 1, 1], "w", 10)
+
+    def test_erro_medida_real_nao_positiva(self):
+        for ruim in (0, -5, None):
+            with self.assertRaises(malha.ErroMalha):
+                malha.fator_de_escala([1, 1, 1], "x", ruim)
+
+    def test_erro_eixo_sem_extensao(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.fator_de_escala([1, 0, 1], "y", 10)
+
+    def test_erro_fator_nao_positivo(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.escalar(cubo(10), 0)
+
+    def test_erro_caixa_de_malha_vazia(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.caixa_envolvente([])
+
+
+class TestUnidadeSuspeita(unittest.TestCase):
+    def test_peca_de_1_unidade_e_suspeita(self):
+        self.assertIn("metros", malha.unidade_suspeita([1.0, 0.5, 0.8], 5, 1000))
+
+    def test_borda_exatamente_no_minimo_e_aceita(self):
+        self.assertIsNone(malha.unidade_suspeita([5.0, 1, 1], 5, 1000))
+
+    def test_borda_exatamente_no_maximo_e_aceita(self):
+        self.assertIsNone(malha.unidade_suspeita([1000.0, 1, 1], 5, 1000))
+
+    def test_peca_acima_do_maximo_e_suspeita(self):
+        self.assertIsNotNone(malha.unidade_suspeita([1000.1, 1, 1], 5, 1000))
+
+    def test_peca_normal_nao_e_suspeita(self):
+        self.assertIsNone(malha.unidade_suspeita([150, 50, 4], 5, 1000))
+
+    def test_erro_limites_invalidos(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.unidade_suspeita([10, 10, 10], 100, 10)
+
+
+class TestLerStl(unittest.TestCase):
+    def test_ida_e_volta_binaria_preserva_volume(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "c.stl"
+            malha.gravar_stl_binario(cubo(12), arquivo)
+            self.assertAlmostEqual(malha.volume_de_triangulos(malha.ler_stl(arquivo)), 1728.0, places=2)
+
+    def test_le_stl_ascii(self):
+        texto = "solid x\n"
+        for a, b, c in cubo(10):
+            texto += "facet normal 0 0 0\nouter loop\n" + "".join(f"vertex {x} {y} {z}\n" for x, y, z in (a, b, c)) + "endloop\nendfacet\n"
+        texto += "endsolid x\n"
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "a.stl"
+            arquivo.write_text(texto, encoding="ascii")
+            tris = malha.ler_stl(arquivo)
+        self.assertEqual(len(tris), 12)
+        self.assertAlmostEqual(malha.volume_de_triangulos(tris), 1000.0, places=3)
+
+    def test_erro_arquivo_que_nao_e_stl(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "x.stl"
+            arquivo.write_text("isto nao e um stl" * 20, encoding="ascii")
+            with self.assertRaises(malha.ErroMalha):
+                malha.ler_stl(arquivo)
+
+    def test_erro_ascii_com_vertices_incompletos(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "x.stl"
+            arquivo.write_text("solid x\nvertex 0 0 0\nvertex 1 0 0\nendsolid\n", encoding="ascii")
+            with self.assertRaises(malha.ErroMalha):
+                malha.ler_stl(arquivo)
+
+    def test_erro_arquivo_inexistente(self):
+        with self.assertRaises(malha.ErroMalha):
+            malha.ler_stl("C:/nao/existe.stl")
+
+
 if __name__ == "__main__":
     unittest.main()
