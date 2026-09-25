@@ -18,6 +18,7 @@
     },
     "B_cursiva": {
       "coracao_x": 92,
+      "coracao_largura": 88,
       "nomes_x": 97,
       "fonte_nomes": "Segoe Script:style=Bold",
       "espacamento_nomes": 0.85
