@@ -16,8 +16,8 @@ Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `pyth
 - [ ] Material das peças de calor e sol: PETG com teste de exposição ou outra forma de imprimir ASA (quem responde: usuário; bloqueia: viabilidade do suporte; desde 2026-09-24)
 - [ ] Validar o suporte de celular v2 olhando a peça apresentada nos programas (quem responde: usuário; bloqueia: qualquer avanço de maturidade do suporte; desde 2026-09-24)
 - [ ] Letreiro FAMÍLIA v2: largura máxima na mesa e se o vermelho é comum ou translúcido (quem responde: usuário; bloqueia: parâmetros de tamanho e o efeito de coração translúcido; desde 2026-09-25)
-- [ ] Bambu Studio: responder ao diálogo "Restaurar" do projeto v2 não salvo, aberto no notebook (quem responde: usuário; bloqueia: novo projeto no Bambu; desde 2026-09-25)
-- [ ] Definir cópia de segurança do cofre local (por exemplo, no OneDrive) (quem responde: usuário; desde 2026-09-25)
+- [x] Bambu Studio: responder ao diálogo "Restaurar" do projeto v2 não salvo, aberto no notebook (quem responde: usuário; bloqueia: novo projeto no Bambu; desde 2026-09-25; resolvida em 2026-09-25)
+- [x] Definir cópia de segurança do cofre local (por exemplo, no OneDrive) (quem responde: usuário; desde 2026-09-25; resolvida em 2026-09-25)
 
 ## Do assistente
 - [x] Plano do cofre: V2 a V7 (script, regras de sessão, enxugar o CLAUDE.md do projeto, anti-alucinação, referências completas, métricas) (quem responde: assistente; desde 2026-09-25; resolvida em 2026-09-25)
@@ -28,4 +28,6 @@ Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `pyth
 ## Técnicas e de licença
 - [ ] Licença da fonte Segoe Script antes de qualquer venda (variantes cursivas) (quem responde: usuário; desde 2026-09-24)
 - [ ] Folga de encaixe, tombamento mínimo e camada de cor mínima seguem provisórios até haver peça impressa (bloqueia: validar valores; desde 2026-09-24)
-- [ ] Conector do Obsidian sem conexão (ECONNREFUSED); os arquivos são gravados direto no cofre (desde 2026-09-25)
+- [x] Conector do Obsidian sem conexão (ECONNREFUSED); os arquivos são gravados direto no cofre (desde 2026-09-25; resolvida em 2026-09-25)
+- [ ] Conector do Obsidian: atualizar a chave na configuração do MCP (guia, passo 4) e reabrir a conversa; rodar python scripts/verificar_obsidian.py (quem responde: usuario; bloqueia: ferramentas do Obsidian na conversa (não é dependência: o cofre é gravado direto); desde 2026-09-25)
+- [ ] Backup automático do cofre: instalar Google Drive para computador e confirmar a unidade; depois o assistente cria a tarefa agendada (quem responde: usuario; bloqueia: backup sem intervenção; desde 2026-09-25)

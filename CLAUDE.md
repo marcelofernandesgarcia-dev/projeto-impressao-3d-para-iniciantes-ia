@@ -16,6 +16,7 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 - **Consulta:** buscar antes de ler. `python scripts/cofre.py buscar termo1 termo2` devolve trechos com número de linha; abrir a nota inteira só se preciso. Referência técnica (fatos verificados, ciclo, biblioteca, arte em camadas, ebook, FAMÍLIA, skills): nota `Guia técnico do projeto (movido do CLAUDE.md)`.
 - **Registro:** ao terminar cada unidade de trabalho, `python scripts/cofre.py checkpoint "o que foi feito"`; decisão do usuário: `decisao`; pendência: `pendencia`. Referência do usuário (imagem, desenho, ideia): arquivar na hora.
 - **Fim de fase:** atualizar o Estado atual, rodar `python scripts/cofre.py verificar` (deve dar 0 erros) e `python scripts/sincronizar_cofre.py`, e recomendar conversa nova. Conversa longa custa mais tokens e favorece erro.
+- **Backup:** ao fechar uma fase, `python scripts/backup_cofre.py criar` (zip com imagens e manifesto, verificado) e, se possível, enviar ao Drive (guia `Guia - Backup e conector do Obsidian`); conector do Obsidian: `python scripts/verificar_obsidian.py`.
 - **Medição:** ao fechar uma fase, `python scripts/medir_sessao.py --sessao ID --registrar` (tokens, maior contexto, compactações, carga fixa; só números, só a sessão informada).
 - **Saída longa de comando:** resumir (`tail`, contagem, script); nunca colar inteira no chat.
 - **Depois de compactação do contexto:** reler o Estado atual e as Pendências; o resumo automático **não** é fonte para números.
