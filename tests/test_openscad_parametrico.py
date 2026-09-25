@@ -105,15 +105,15 @@ class TestPiloto(unittest.TestCase):
         esperado = json.loads((RAIZ / "params" / "suporte_celular_moto.esperado.json").read_text(encoding="utf-8"))
         largura_berco = 82.8 + 2 * 1 + 2 * 2.4  # capa robusta + folga por lado + paredes
         self.assertAlmostEqual(esperado["berco"]["medidas"][0], largura_berco, places=6)
-        raio = (45 + 1) / 2
+        raio = (22 + 1) / 2
         corda = 2 * (raio ** 2 - (raio - 9) ** 2) ** 0.5
         self.assertAlmostEqual(esperado["apoio"]["medidas"][1], corda + 16, places=1)
         self.assertEqual(esperado["tudo"]["componentes"], 2)
 
     def test_ranhura_do_guidao_livre_do_apoio(self):
-        raio = (45 + 1) / 2
+        raio = (22 + 1) / 2
         corda = 2 * (raio ** 2 - (raio - 9) ** 2) ** 0.5
-        borda_ranhura = raio + 6 - 3.5 / 2
+        borda_ranhura = raio + 10 - 3.5 / 2
         self.assertGreater(borda_ranhura, (corda + 16) / 2)
 
 

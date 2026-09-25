@@ -1,7 +1,7 @@
 // Berço de celular para moto + apoio no guidão (caso-piloto da skill openscad-parametrico).
 // Celular: Samsung Galaxy A57 com capa ROBUSTA (167,5 x 82,8 x 12,9 mm), medidas INFORMADAS PELO USUÁRIO em 24/09/2026
 // (a tabela da capa é estimativa; sem capa: 161,5 x 76,8 x 6,9 mm; a câmera pode somar 1,5 a 2,5 mm). Conferir no aparelho.
-// Guidão: 45 mm de diâmetro e cinta de 25 mm, informados pelo usuário; suporte AO LADO da manopla. Conferir com paquímetro.
+// Guidão: 22 mm de diâmetro (ajustado em teste; antes 45 mm) e cinta de 25 mm, informados pelo usuário; suporte AO LADO da manopla. Conferir com paquímetro.
 // Fixação: a cinta do guidão passa pelas duas ranhuras centrais, contorna o guidão por trás e fecha sobre a placa,
 // entre o celular e a placa (o celular apoia sobre a cinta: limitação a resolver). A cinta do celular usa as ranhuras das pontas.
 // Não verificado: impressão real, vibração, calor, sol e segurança de uso em moto. Peça de teste.
@@ -25,13 +25,13 @@ folga_celular = 1;            // mm por lado, PROVISÓRIO: sem teste de encaixe 
 raio_celular = 8;             // mm, raio dos cantos da maquete
 
 /* [Guidão e cinta: informados; conferir] */
-diam_guidao = 45;             // mm, informado pelo usuário
+diam_guidao = 22;             // mm, ajustado pelo usuário em 24/09/2026 (teste; antes 45 mm)
 folga_guidao = 1;             // mm no diâmetro do canal, PROVISÓRIO
 largura_cinta = 25;           // mm, informado pelo usuário
 folga_cinta = 2;              // mm no comprimento da ranhura, PROVISÓRIO
 ranhura_larg = 3.5;           // mm, espessura da cinta com folga, PROVISÓRIO
 ranhura_celular_y = [12, 118];// mm, posição Y das ranhuras da cinta do celular, PROVISÓRIO
-margem_ranhura_guidao = 6;    // mm entre o canal e a ranhura da cinta do guidão, PROVISÓRIO
+margem_ranhura_guidao = 10;   // mm entre o canal e a ranhura da cinta do guidão, PROVISÓRIO
 
 /* [Apoio no guidão] */
 apoio_largura = 60;           // mm, dimensão em X do apoio

@@ -12,9 +12,9 @@ Criada em 24/09/2026 em `.claude/skills/openscad-parametrico/`, após aprovaçã
 
 **Testado aqui (OpenSCAD 2025.09):** última definição de variável vale (com aviso); transformação mais interna age primeiro; `$preview` é falso na exportação; objeto com `%` não vai ao STL.
 
-**Piloto:** `modelos/suporte_celular_moto.scad` (berço + apoio no guidão). Decisões do usuário (24/09/2026): celular **Galaxy A57 com capa robusta** (167,5 x 82,8 x 12,9 mm), guidão de **45 mm**, cinta de **25 mm**, suporte **ao lado da manopla**. Todas as medidas são informadas, não conferidas no aparelho; a tabela das capas é estimativa.
-Peças: berço (89,6 x 130 x 9 mm, ranhuras das pontas para a cinta do celular e duas centrais para a cinta do guidão) e apoio (60 x 52,5 x 14 mm, canal em arco de 46 mm impresso para cima, sem suporte). Ciclo aprova berço, apoio e a mesa com os dois (2 componentes). Variantes `sem_capa`, `capa_fina`, `capa_media` em `params/`.
-**Limitações:** a cinta do guidão fecha entre o celular e a placa (o celular apoia sobre ela); paredes de 6 mm não cobrem a espessura da capa robusta (retenção depende da cinta do celular); guidão de 45 mm é mais grosso que o usual (não verificado); sem impressão real; vibração, calor, sol e segurança em moto não verificados.
+**Piloto:** `modelos/suporte_celular_moto.scad` (berço + apoio no guidão). Decisões do usuário (24/09/2026): celular **Galaxy A57 com capa robusta** (167,5 x 82,8 x 12,9 mm), guidão de **22 mm** (ajustado em teste pelo usuário; antes 45 mm), cinta de **25 mm**, suporte **ao lado da manopla**. Todas as medidas são informadas, não conferidas no aparelho; a tabela das capas é estimativa.
+Peças: berço (89,6 x 130 x 9 mm, ranhuras das pontas para a cinta do celular e duas centrais para a cinta do guidão) e apoio (60 x 38,45 x 14 mm, canal em arco de 23 mm impresso para cima, sem suporte). Ciclo aprova berço, apoio e a mesa com os dois (2 componentes). Variantes `sem_capa`, `capa_fina`, `capa_media` em `params/`.
+**Limitações:** a cinta do guidão fecha entre o celular e a placa (o celular apoia sobre ela); paredes de 6 mm não cobrem a espessura da capa robusta (retenção depende da cinta do celular); diâmetro do guidão a conferir com paquímetro; sem impressão real; vibração, calor, sol e segurança em moto não verificados.
 
 **Estado:** 339 testes passam (14 novos). Pendências: conferir o celular no aparelho e definir a fixação e a capa usada; validar hipóteses por impressão; refazer o FAMÍLIA com as duas skills.
 

@@ -98,4 +98,4 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - Use ao criar, depurar ou verificar um `.scad`: especificação verificável (`novo_modelo.py` cria modelo, params e `.esperado.json` a partir do esqueleto), ordem de construção, maquete do componente real (`%`, só na parte "conferencia", nunca na peça impressa), `lint_scad.py`, ciclo do projeto.
 - Motor padrão: OpenSCAD 2025.09 (Manifold). PythonSCAD é só opção (testado em 24/09/2026, sem ganho comprovado).
 - Só entra em `idiomas-testados.md` o que foi executado aqui; o que veio de vídeo fica em `hipoteses-a-validar.md`. Medidas de componente sem fonte são marcadas como provisórias.
-- Caso-piloto: `modelos/suporte_celular_moto.scad` (berço + apoio no guidão; Galaxy A57 com capa robusta, guidão 45 mm, cinta 25 mm, informados e não conferidos; sem impressão real).
+- Caso-piloto: `modelos/suporte_celular_moto.scad` (berço + apoio no guidão; Galaxy A57 com capa robusta, guidão 22 mm (teste), cinta 25 mm, informados e não conferidos; sem impressão real).
