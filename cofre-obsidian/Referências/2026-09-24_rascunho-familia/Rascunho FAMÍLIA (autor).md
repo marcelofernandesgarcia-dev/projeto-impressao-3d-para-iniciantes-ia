@@ -29,6 +29,26 @@ Página de caderno com formulário impresso ao fundo. Três desenhos, de cima pa
 ## O que esta referência ensina
 A composição pedida está na variação 2: palavra larga como base e coração à direita, saindo da linha de base, com os nomes dentro. Proporções relativas (palavra, coração, nomes) ainda **não medidas**: fase V6 do plano; descrição feita pelo assistente, a confirmar pelo autor.
 
+## Proporções estimadas (variação 2)
+Extraídas em 25/09/2026 da foto arquivada (318 x 467 px), lendo as coordenadas numa ampliação quadriculada de 20 em 20 px. **Estimativa: a foto não tem escala, tem perspectiva leve e o traço é à mão; o erro não foi quantificado.** Unidade H = altura das letras da palavra (cerca de 30 px na foto: linha de base em y = 209, topo em y = 179).
+
+| Elemento | Medida na foto (px) | Em unidades de H |
+|---|---|---|
+| Palavra FAMILIA, largura | x de 50 a 230 = 180 | 6,0 H (letras largas: cada letra cerca de 0,86 H de largura) |
+| Contorno do coração (balão), largura | x de 172 a 318 (a borda da foto corta a curva) = 146 ou mais | 4,9 H ou mais |
+| Contorno do coração, altura | y de 135 a 222 = 87 | 2,9 H |
+| Começa a que altura da palavra | x = 172, a 122 px do início da palavra | 68% da largura da palavra (na altura da letra L) |
+| Sobe acima do topo das letras | y de 135 a 179 = 44 | 1,5 H |
+| Bloco de nomes, largura | x de 262 a 316 = 54 | 1,8 H |
+| Bloco de nomes, altura (4 linhas) | y de 158 a 207 = 49 (cerca de 12 px por linha) | 1,6 H (0,4 H por linha) |
+| Nomes começam depois do fim da palavra | x = 262 contra 230 = 32 | 1,1 H |
+| Base dos nomes | alinhada com a linha de base da palavra (y = 207 contra 209) | 0 |
+| Largura total (palavra e nomes) | de 50 a 316 = 266 | 8,9 H |
+
+**Leitura:** a palavra é larga e baixa; o coração é largo e raso, nasce no meio da palavra (a cerca de dois terços) e passa por cima do final dela; os nomes ficam à direita, com a base na linha da palavra.
+
+**Comparação com a v1 (medida no ciclo, variante A_bloco):** o coração da v1 tem 116 x 106 mm (largura e altura quase iguais, 4,1 H de altura com H = 26 mm) contra o balão largo e raso do rascunho (2,9 H de altura e no mínimo 4,9 H de largura). A palavra da v1 usa letra estreita (Liberation Sans Narrow Bold), enquanto o rascunho tem letras largas (cerca de 0,86 H de largura por letra). Isso explica "posição e proporção".
+
 ## Arquivos e integridade
 | Arquivo | Tamanho | sha256 |
 |---|---|---|

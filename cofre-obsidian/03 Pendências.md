@@ -21,7 +21,7 @@ Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `pyth
 
 ## Do assistente
 - [x] Plano do cofre: V2 a V7 (script, regras de sessão, enxugar o CLAUDE.md do projeto, anti-alucinação, referências completas, métricas) (quem responde: assistente; desde 2026-09-25; resolvida em 2026-09-25)
-- [ ] Extrair a proporção entre palavra, coração e nomes do rascunho FAMÍLIA arquivado (quem responde: assistente; bloqueia: FAMÍLIA v2; desde 2026-09-25)
+- [x] Extrair a proporção entre palavra, coração e nomes do rascunho FAMÍLIA arquivado (quem responde: assistente; bloqueia: FAMÍLIA v2; desde 2026-09-25; resolvida em 2026-09-25)
 
 - [x] Plano do cofre: V3 a V7 (regras de sessão, enxugar o CLAUDE.md do projeto, anti-alucinação, referências completas, métricas) (quem responde: assistente; desde 2026-09-25; resolvida em 2026-09-25)
 
