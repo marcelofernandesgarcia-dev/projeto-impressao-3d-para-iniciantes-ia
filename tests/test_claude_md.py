@@ -18,12 +18,13 @@ class TestClaudeMd(unittest.TestCase):
                              f"CLAUDE.md com {tamanho} B (teto {TETO_BYTES}): mova detalhe técnico para o cofre (nota Guia técnico)")
 
     def test_regras_essenciais_presentes(self):
-        for trecho in ("uso e cunho pessoal", "## Protocolo de sessão: cofre primeiro", "## Proibido alucinar",
+        for trecho in ("## Protocolo de sessão: cofre primeiro", "## Proibido alucinar",
                        "A memória do modelo não vale como fonte", "cofre.py estado", "cofre.py buscar", "cofre.py checkpoint",
                        "Informação não localizada no cofre nem nos arquivos do projeto", "## Regra de validação",
-                       "## Referências do usuário", "Informação normativa não localizada", "Plano antes da ação"):
+                       "## Referências do usuário", "Informação normativa não localizada", "Apresentar plano antes de qualquer ação"):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, TEXTO)
+        self.assertIn("uso e cunho pessoal", TEXTO.lower())
 
     def test_referencia_tecnica_foi_para_o_cofre_sem_perda(self):
         guia = RAIZ / "cofre-obsidian" / "Guia técnico do projeto (movido do CLAUDE.md).md"
