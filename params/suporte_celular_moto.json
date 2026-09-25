@@ -2,9 +2,20 @@
   "fileFormatVersion": "1",
   "parameterSets": {
     "padrao": {},
-    "celular_grande": {
-      "cel_largura": 80,
-      "cel_altura": 170
+    "a57_capa_fina": {
+      "cel_altura": 164,
+      "cel_largura": 79,
+      "cel_espessura": 9.3
+    },
+    "a57_capa_media": {
+      "cel_altura": 165.5,
+      "cel_largura": 80.8,
+      "cel_espessura": 10.9
+    },
+    "a57_capa_robusta": {
+      "cel_altura": 167.5,
+      "cel_largura": 82.8,
+      "cel_espessura": 12.9
     },
     "conferencia": {
       "parte": "conferencia"

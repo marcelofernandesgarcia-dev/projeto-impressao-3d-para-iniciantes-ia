@@ -1,6 +1,6 @@
 // Berço de celular para moto (caso-piloto da skill openscad-parametrico).
-// ATENÇÃO: as medidas do celular abaixo são PROVISÓRIAS (marcadores, não de um aparelho real).
-// Trocar pelas medidas do aparelho (largura, altura, espessura) antes de imprimir.
+// Medidas do celular: Samsung Galaxy A57 sem capa, INFORMADAS PELO USUÁRIO em 24/09/2026 (161,5 x 76,8 x 6,9 mm).
+// Origem não conferida com paquímetro no aparelho: conferir antes de imprimir. Variantes com capa em params/ (estimativas).
 // A fixação na moto (guidão) NÃO está projetada: a placa tem furos e ranhuras de cinta apenas como ponto de partida.
 // Não verificado: vibração, calor, sol e segurança de uso em moto. Peça de teste, sem impressão real.
 // Impressora de referência: Bambu Lab A1 mini (180 x 180 x 180 mm). Impressão: placa deitada, paredes para cima.
@@ -14,10 +14,10 @@ espessura_placa = 3;          // mm, placa de fundo
 parede = 2.4;                 // mm, paredes laterais e batente inferior (mínimo do projeto: 1,2 mm)
 altura_parede = 6;            // mm, altura das paredes acima da placa
 
-/* [Celular: PROVISÓRIO] */
-cel_largura = 75;             // mm, PROVISÓRIO: marcador, medir o aparelho real
-cel_altura = 160;             // mm, PROVISÓRIO: marcador, medir o aparelho real
-cel_espessura = 9;            // mm, PROVISÓRIO: marcador, medir o aparelho real
+/* [Celular: Galaxy A57 sem capa, informado; conferir no aparelho] */
+cel_largura = 76.8;           // mm, informado pelo usuário, conferir no aparelho
+cel_altura = 161.5;           // mm, informado pelo usuário, conferir no aparelho
+cel_espessura = 6.9;          // mm, informado pelo usuário (sem a saliência da câmera), conferir
 folga_celular = 1;            // mm por lado, PROVISÓRIO: sem teste de encaixe impresso
 raio_celular = 8;             // mm, raio dos cantos da maquete
 

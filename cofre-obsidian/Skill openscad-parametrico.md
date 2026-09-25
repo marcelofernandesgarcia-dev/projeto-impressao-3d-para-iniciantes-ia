@@ -12,8 +12,8 @@ Criada em 24/09/2026 em `.claude/skills/openscad-parametrico/`, após aprovaçã
 
 **Testado aqui (OpenSCAD 2025.09):** última definição de variável vale (com aviso); transformação mais interna age primeiro; `$preview` é falso na exportação; objeto com `%` não vai ao STL.
 
-**Piloto:** `modelos/suporte_celular_moto.scad`. Medidas do celular são **marcadores provisórios**; fixação na moto **não projetada**; sem impressão real; vibração, calor e segurança não verificados. Ciclo aprova 81,8 x 110 x 9 mm; o conjunto `celular_grande` reprova as medidas esperadas (comportamento correto).
+**Piloto:** `modelos/suporte_celular_moto.scad`. Medidas do **Samsung Galaxy A57 sem capa (161,5 x 76,8 x 6,9 mm), informadas pelo usuário em 24/09/2026**; origem não conferida com paquímetro. Variantes com capa fina, média e robusta (estimativas informadas) em `params/suporte_celular_moto.json`, com esperados em `params/esperado_capas/`. Ciclo aprova 83,6 (sem capa), 85,8, 87,6 e 89,6 mm de largura x 110 x 9 mm. Fixação na moto **não projetada**; furos M5 e ranhuras de cinta são pontos de partida provisórios; sem impressão real; vibração, calor e segurança não verificados. A câmera pode acrescentar 1,5 a 2,5 mm de espessura (informado).
 
-**Estado:** 338 testes passam (13 novos). Pendências: medir o celular real e definir a fixação; validar hipóteses por impressão; refazer o FAMÍLIA com as duas skills.
+**Estado:** 338 testes passam (13 novos). Pendências: conferir o celular no aparelho e definir a fixação e a capa usada; validar hipóteses por impressão; refazer o FAMÍLIA com as duas skills.
 
 Ver [[Impressão 3D com IA - MOC]].

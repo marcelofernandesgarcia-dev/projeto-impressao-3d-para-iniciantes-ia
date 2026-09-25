@@ -102,7 +102,7 @@ class TestPiloto(unittest.TestCase):
 
     def test_esperado_coerente_com_parametros(self):
         esperado = json.loads((RAIZ / "params" / "suporte_celular_moto.esperado.json").read_text(encoding="utf-8"))
-        largura = 75 + 2 * 1 + 2 * 2.4  # cel_largura + folga por lado + paredes
+        largura = 76.8 + 2 * 1 + 2 * 2.4  # cel_largura + folga por lado + paredes
         self.assertAlmostEqual(esperado["tudo"]["medidas"][0], largura, places=6)
 
 

@@ -1,6 +1,10 @@
 {
   "tudo": {
-    "medidas": [81.8, 110, 9],
+    "medidas": [
+      83.6,
+      110,
+      9
+    ],
     "imprimivel": true,
     "componentes": 1,
     "em_pe": true
