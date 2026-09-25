@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 13:49: Sessão remota encerrada: relatório de uso gerado (tokens e arquivos locais) e enviado ao usuário; sincronizar_cofre.py e backup_cofre.py não executados aqui por exigirem o cofre local (C:\Users\marce\Cerebro Pessoal), a rodar na próxima sessão local
 - 2026-09-25 12:59: Atualizado Estado atual: seções Onde estamos e Próximo passo ainda citavam o suporte de celular v2 como ativo/aguardando validação; corrigido para refletir a descontinuação já registrada em Decisões e Pendências
 - 2026-09-25 12:56: Consolidada pendência do conector do Obsidian e backup automático na main, confirmando (verificar_obsidian.py rodado em sessão remota) que só é resolvível em sessão local; PR #1 fechado sem merge por conter outras mudanças fora de escopo (letreiro FAMÍLIA, licença de fonte)
 - 2026-09-25 12:40: Descontinuado o suporte de celular para moto v2 por decisão do usuário; pendências relacionadas ao produto marcadas como resolvidas (registro na cópia versionada cofre-obsidian/, a reconciliar com o cofre local)
