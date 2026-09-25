@@ -7,11 +7,11 @@ description: Roteiro fixo para o usuário acompanhar na tela cada etapa de model
 
 O usuário quer ver cada ação na tela, com os programas abertos e operados por você. Esta skill só descreve o ritual. Não instala nada.
 
-## Regra de validação (definida pelo usuário em 24/09/2026; vale para todo produto)
-**Depois da análise do produto** (ciclo, requisitos e verificação espacial), **pergunte ao usuário se a peça deve ser apresentada nos sistemas (OpenSCAD e Bambu Studio) para ele validar. Só abra, importe ou fatie depois de um "sim" explícito.** Na pergunta, resuma em poucas linhas o resultado da análise (o que passou, o que reprovou, o que está pendente e o nível de maturidade). Sem resposta, não apresente. Se o usuário pedir explicitamente para abrir nos programas na mesma mensagem, esse pedido já é o "sim". Registre a resposta (sim, não, ajustar antes) na nota do modelo no cofre. Não vale como validação da peça: a validação é do usuário, com a peça apresentada, e só ela pode subir a maturidade além do que a análise provou.
+## Regra de apresentação (definida pelo usuário; a de 25/09/2026 substitui a de 24/09/2026)
+**Use sempre os sistemas.** A cada criação ou alteração de um modelo, abra ou atualize o modelo no OpenSCAD e importe o resultado no Bambu Studio, para o usuário acompanhar. **Não pergunte antes**: o pedido de 25/09/2026 ("Utilize sempre os sistemas, quero acompanhar a criação e alterações") vale como "sim" permanente. Depois do ciclo, resuma o resultado da análise (o que passou, o que reprovou, o que está pendente e a maturidade). A validação da peça continua sendo do usuário e só ela sobe a maturidade além do que a análise provou. Registre na nota do modelo no cofre o que foi apresentado.
 
 ## Ritual (repetir em toda etapa)
-0. **Só siga para os passos abaixo se a regra de validação acima foi cumprida** (pergunta feita e "sim" recebido, ou pedido explícito).
+0. Aplicar a regra de apresentação acima (sempre usar os sistemas, sem perguntar).
 1. **Anunciar** em uma frase o que será feito e em qual programa.
 2. **Pedir acesso** ao programa (`request_access` do conector computer-use) se ainda não houver aprovação na sessão. Programas: OpenSCAD, Bambu Studio, Inkscape, Blender, Obsidian.
 3. **Abrir** o programa já com o arquivo da etapa, sem interação manual:

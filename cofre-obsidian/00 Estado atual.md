@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 17:12: Letreiro FAMILIA v2 (disco e haste) aberto no OpenSCAD (2 janelas no notebook) e montado do disco importado no Bambu Studio (janela unica na AOC da direita); regra passa a ser usar sempre os programas sem perguntar
 - 2026-09-25 17:05: Letreiro FAMILIA v2 criado em dois produtos (luz de disco e luz de haste): base redonda, escrita, coracao translucido e tampa; ciclo aprovado com medidas das luzes em hipotese; 11 testes novos; nao apresentado nos programas (aguarda pergunta e medidas do usuario)
 - 2026-09-25 12:59: Atualizado Estado atual: seções Onde estamos e Próximo passo ainda citavam o suporte de celular v2 como ativo/aguardando validação; corrigido para refletir a descontinuação já registrada em Decisões e Pendências
 - 2026-09-25 12:56: Consolidada pendência do conector do Obsidian e backup automático na main, confirmando (verificar_obsidian.py rodado em sessão remota) que só é resolvível em sessão local; PR #1 fechado sem merge por conter outras mudanças fora de escopo (letreiro FAMÍLIA, licença de fonte)
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 08:43: Backup do cofre criado e enviado ao Drive (976385 B conferidos); causa do conector do Obsidian achada (chave da configuracao recusada com 401); scripts/backup_cofre.py e scripts/verificar_obsidian.py com testes; guia no cofre
 - 2026-09-25 07:13: V7 e fechamento do plano: scripts/medir_sessao.py, Metricas de sessao com linha de base (carga fixa 37007 B para 30465 B); plano V0 a V7 concluido
 - 2026-09-25 07:11: V6: scripts/referencias.py (listar, capturar, registrar, verificar), meta.json com origem_da_ideia e referencias exigidos pelo ciclo, tabela referencia no ebook e etapa 0 na skill ideia-para-peca-3d
-- 2026-09-25 07:06: V3 a V5: protocolo de sessao e regra anti-alucinacao no CLAUDE.md (17302 B para 9257 B), Guia tecnico movido para o cofre sem perda, Regra - Proibido alucinar e 22 fatos verificaveis em 5 notas
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.

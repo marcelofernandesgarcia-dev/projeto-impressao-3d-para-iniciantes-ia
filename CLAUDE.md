@@ -57,11 +57,11 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 - Credenciais (impressora, APIs, chave do Obsidian) apenas em variáveis de ambiente; nunca em arquivo versionado. Chave do Obsidian: `OBSIDIAN_API_KEY_PESSOAL`.
 - Commits pequenos, no imperativo. Nunca comitar `.env`, credencial, STL/3MF grandes de terceiros ou desenho original de pessoa.
 
-## Regra de validação: perguntar antes de apresentar nos programas (usuário, 24/09/2026)
-- **Depois de analisar um produto** (ciclo, requisitos, verificação espacial), **pergunte ao usuário se a peça deve ser apresentada nos sistemas (OpenSCAD e Bambu Studio) para ele validar. Só abra, importe ou fatie depois de um "sim" explícito.**
-- A pergunta traz o resumo da análise: o que passou, o que reprovou, o que está pendente e a maturidade (M0 a M5). Um pedido explícito do usuário para abrir nos programas, na própria mensagem, já vale como "sim".
-- Registre a resposta na nota do modelo no cofre. A validação é do usuário; a análise do assistente não a substitui e não sobe a maturidade além do provado.
-- Onde está: skill `acompanhamento-visual` (regra de validação e passo 0 do ritual) e skill `uso-e-viabilidade-3d` (portão G6b).
+## Regra de validação: usar sempre os programas (usuário, 25/09/2026; substitui a de 24/09/2026)
+- **A cada criação ou alteração de um modelo, abra ou atualize o modelo no OpenSCAD e importe no Bambu Studio, para o usuário acompanhar. Não pergunte antes** ("Utilize sempre os sistemas, quero acompanhar a criação e alterações").
+- Depois da análise (ciclo, requisitos, verificação espacial), resuma: o que passou, o que reprovou, o que está pendente e a maturidade (M0 a M5). A validação da peça é do usuário; a análise do assistente não a substitui e não sobe a maturidade além do provado.
+- Registre na nota do modelo no cofre o que foi apresentado.
+- Onde está: skill `acompanhamento-visual` (regra de apresentação e passo 0 do ritual) e skill `uso-e-viabilidade-3d` (portão G6b).
 
 ## Referências do usuário: arquivar no cofre (usuário, 25/09/2026)
 - Todo rascunho, desenho, ideia ou imagem enviado no chat é arquivado **na hora** em `Cerebro Pessoal/Impressão 3D/Referências/<data>_<nome>/`, com nota de metadados (autor, data, origem, direitos, privacidade, modelos relacionados, sha256) e linha no `00 Índice de referências`. A imagem colada no chat não vira arquivo: só existe no registro local da sessão (`~/.claude/projects/.../<sessão>.jsonl`), de onde se recupera; ler apenas o registro da sessão do projeto 3D.

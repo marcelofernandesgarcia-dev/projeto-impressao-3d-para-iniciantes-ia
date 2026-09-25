@@ -5,6 +5,9 @@ tipo: regra
 status: ativo
 resumo: Regra do usuário de 24/09/2026: depois de analisar um produto, perguntar se a peça deve ser apresentada no OpenSCAD e no Bambu Studio para ele validar; só com sim explícito.
 ---
+
+> **Atualização de 25/09/2026 (usuário):** "Utilize sempre os sistemas, quero acompanhar a criação e alterações." A partir daqui o assistente **abre ou atualiza o modelo no OpenSCAD e importa no Bambu Studio a cada criação ou alteração, sem perguntar antes**. O texto abaixo é o histórico da regra de 24/09/2026 e não vale mais no ponto de perguntar.
+
 # Regra: validar antes de apresentar nos programas
 
 Definida pelo usuário em 24/09/2026, logo após a [[Suporte de celular para moto v2]]. Segue a [[Regra do projeto - Uso pessoal]].
