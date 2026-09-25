@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 12:30: Consolidados os 4 itens do Obsidian/backup em 03 Pendências numa única pendência
 - 2026-09-25 12:28: Suporte de celular para moto v2 descontinuado por decisão do usuário (era teste); resolvidas as 5 pendências relacionadas em 03 Pendências e atualizado 00 Estado atual e a observação em params/suporte_celular_moto_v2.meta.json; não tratar mais sobre esse suporte
 - 2026-09-25 12:26: Pesquisada a licença da Segoe Script (fonte oficial Microsoft Learn): imprimir/fabricar e vender com a fonte parece permitido, restrição é sobre redistribuir o arquivo da fonte; registrado como decisão do assistente com fonte, pendência marcada resolvida (decisão final de venda continua à parte, por regra do projeto)
 - 2026-09-25 12:24: Letreiro FAMÍLIA v2: mesmo ajuste do B_bloco aplicado ao B_cursiva (coracao_largura 116 para 88mm), por simetria e mesma aritmética (180 - coracao_x 92); ainda sem render/verificação
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 08:52: Encerramento: conector do Obsidian reconfigurado pelo usuario (falta reabrir o Claude e rodar scripts/verificar_obsidian.py); backup no Drive feito; proximo passo: extrair a proporcao do rascunho FAMILIA e refazer o letreiro (v2), em conversa nova
 - 2026-09-25 08:43: Backup do cofre criado e enviado ao Drive (976385 B conferidos); causa do conector do Obsidian achada (chave da configuracao recusada com 401); scripts/backup_cofre.py e scripts/verificar_obsidian.py com testes; guia no cofre
 - 2026-09-25 07:13: V7 e fechamento do plano: scripts/medir_sessao.py, Metricas de sessao com linha de base (carga fixa 37007 B para 30465 B); plano V0 a V7 concluido
-- 2026-09-25 07:11: V6: scripts/referencias.py (listar, capturar, registrar, verificar), meta.json com origem_da_ideia e referencias exigidos pelo ciclo, tabela referencia no ebook e etapa 0 na skill ideia-para-peca-3d
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
