@@ -44,3 +44,4 @@ Projeto pessoal **impressao-3d-ia**: aprender modelagem 3D por código, automati
 - Foco inicial: aprendizado, automação e testes. Tudo que envolve a filha fica para a última etapa.
 - Modelo: [[Suporte de celular para moto v2]] (M2, C3, rascunho)
 - Regra: [[Regra - Validar antes de apresentar nos programas]]
+- Plano: [[Plano - Cofre como memória do projeto]] (proposto, aguardando aprovação)
