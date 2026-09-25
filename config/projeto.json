@@ -60,7 +60,7 @@
     }
   },
   "espacial": {
-    "tolerancia_interseccao_mm3": 1.0,
+    "tolerancia_interseccao_mm3": 0.01,
     "passo_maximo_mm": 1.0,
     "passo_maximo_graus": 1.0,
     "observacao": "Valores de calculo PROVISORIOS. O passo maximo deve ficar abaixo da metade da menor parede da peca, senao o componente atravessa a parede sem ser visto."

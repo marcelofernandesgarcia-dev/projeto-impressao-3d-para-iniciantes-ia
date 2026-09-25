@@ -301,6 +301,65 @@ class TestMedicoesReais(unittest.TestCase):
 
 
 @unittest.skipUnless(TEM_OPENSCAD, "OpenSCAD não instalado")
+class TestToleranciaDeContatoFino(unittest.TestCase):
+    """Lição de 24/09/2026: com tolerância de 1 mm3 um contato fino ao longo de 100 mm passava despercebido."""
+
+    def test_contato_fino_e_percebido_com_a_tolerancia_do_projeto(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta = Path(tmp)
+            stl = pasta / "barra.stl"
+            (pasta / "barra.scad").write_text("cube([100,10,10]);", encoding="utf-8")
+            codigo, texto = ciclo.executar_openscad(CFG, ["--backend=manifold", "--export-format", "binstl",
+                                                          "-o", str(stl), str(pasta / "barra.scad")])
+            self.assertEqual(codigo, 0, texto)
+            cena = espacial.cena_interseccao(stl, stl, ["translate([99.995,0,0])"])   # encosta só na ponta: 0,005 mm x 10 x 10 = 0,5 mm3
+            grosseiro = espacial.Motor(lambda a: ciclo.executar_openscad(CFG, a), 1.0, pasta=pasta / "g")
+            do_projeto = espacial.Motor(lambda a: ciclo.executar_openscad(CFG, a), CFG["espacial"]["tolerancia_interseccao_mm3"],
+                                        pasta=pasta / "p")
+            (pasta / "g").mkdir()
+            (pasta / "p").mkdir()
+            self.assertFalse(grosseiro.toca(cena))     # a tolerância de 1 mm3 não vê
+            self.assertTrue(do_projeto.toca(cena))     # a do projeto vê
+
+    def test_tolerancia_do_projeto_e_pequena(self):
+        self.assertLessEqual(CFG["espacial"]["tolerancia_interseccao_mm3"], 0.05)
+
+
+@unittest.skipUnless(TEM_OPENSCAD, "OpenSCAD não instalado")
+class TestCicloDoSuporteV2(unittest.TestCase):
+    def test_v2_prende_o_celular_e_os_requisitos_automaticos_passam(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                codigo = ciclo.principal(["suporte_celular_moto_v2", "--sem-png", "--saida", pasta])
+            manifesto = json.loads((Path(pasta) / "manifesto.json").read_text(encoding="utf-8"))[-1]
+        self.assertEqual(codigo, ciclo.OK, manifesto["falhas"])
+        estados = {r["id"]: r["estado"] for r in manifesto["requisitos"]}
+        for automatico in ("R1", "R3", "R4", "R6", "R7", "R8", "R11"):
+            self.assertEqual(estados[automatico], "verificado", automatico)
+        for pendente in ("R2", "R5", "R9", "R10"):
+            self.assertEqual(estados[pendente], "pendente", pendente)
+        self.assertEqual((manifesto["meta"]["maturidade"], manifesto["meta"]["criticidade"]), ("M2", "C3"))
+        medidas = {p["parte"]: p["medidas_mm"] for p in manifesto["partes"]}
+        self.assertLessEqual(medidas["berco"][1], 180)          # cabe na mesa da A1 mini
+        self.assertEqual(medidas["berco"][0], 89.6)
+
+    def test_v2_sem_a_trava_o_celular_sai_pela_extremidade(self):
+        # Sem o parafuso instalado, o berço deixa o celular sair por +Y (é o caminho de inserção): a verificação
+        # precisa perceber isso, senão a trava seria decorativa.
+        with tempfile.TemporaryDirectory() as pasta:
+            saida = Path(pasta)
+            argumentos = ["--backend=manifold", "--export-format", "binstl"]
+            for parte in ("berco", "maquete_celular"):
+                codigo, texto = ciclo.executar_openscad(CFG, [*argumentos, "-D", f'parte="{parte}"', "-o", str(saida / f"{parte}.stl"),
+                                                              str(ciclo.RAIZ / "modelos" / "suporte_celular_moto_v2.scad")])
+                self.assertEqual(codigo, 0, texto)
+            (saida / "cenas").mkdir()
+            motor = espacial.Motor(lambda a: ciclo.executar_openscad(CFG, a), CFG["espacial"]["tolerancia_interseccao_mm3"], pasta=saida / "cenas")
+            livre = espacial.distancia_livre(motor, saida / "berco.stl", saida / "maquete_celular.stl", "+Y", 30, 1.0)
+            self.assertIsNone(livre)
+
+
+@unittest.skipUnless(TEM_OPENSCAD, "OpenSCAD não instalado")
 class TestCicloDoSuporte(unittest.TestCase):
     def test_suporte_atual_reprova_em_retencao_e_o_resto_confere(self):
         with tempfile.TemporaryDirectory() as pasta:

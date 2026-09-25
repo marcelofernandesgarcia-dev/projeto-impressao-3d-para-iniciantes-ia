@@ -99,7 +99,8 @@ class TestLint(unittest.TestCase):
         self.assertNotIn("L6", codigos("largura = 10; // mm"))
 
     def test_esqueleto_e_piloto_sem_avisos(self):
-        for caminho in [SKILL / "esqueleto" / "modelo.scad", RAIZ / "modelos" / "suporte_celular_moto.scad"]:
+        for caminho in [SKILL / "esqueleto" / "modelo.scad", RAIZ / "modelos" / "suporte_celular_moto.scad",
+                        RAIZ / "modelos" / "suporte_celular_moto_v2.scad"]:
             with self.subTest(caminho=caminho.name):
                 self.assertEqual(lint.analisar(caminho.read_text(encoding="utf-8")), [])
 

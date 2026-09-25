@@ -42,3 +42,4 @@ Projeto pessoal **impressao-3d-ia**: aprender modelagem 3D por código, automati
 - 24/09/2026: cofre pessoal separado (`Cerebro Pessoal`), fora do OneDrive institucional.
 - Recorte das diretrizes: mantidos LGPD, segurança, acessibilidade e testes; dispensado o padrão gov.br (projeto privado).
 - Foco inicial: aprendizado, automação e testes. Tudo que envolve a filha fica para a última etapa.
+- Modelo: [[Suporte de celular para moto v2]] (M2, C3, rascunho)

@@ -153,13 +153,14 @@ class TestVinculos(unittest.TestCase):
         for ref in ("nao_existe.largura", "c.nao_existe"):
             self.assertFalse(componentes.conferir_vinculos({"x": ref}, "x = 1;", self.CAT)[0][1].ok)
 
-    def test_modelo_real_confere_com_o_catalogo(self):
-        resultados, avisos = componentes.verificar_modelo("suporte_celular_moto", FAIXAS)
-        self.assertTrue(resultados)
-        for nome, v in resultados:
-            with self.subTest(item=nome):
-                self.assertTrue(v.ok, v.mensagem)
-        self.assertTrue(avisos)   # há dimensões estimadas e zonas pendentes: o usuário precisa ver
+    def test_modelos_reais_conferem_com_o_catalogo(self):
+        for modelo in ("suporte_celular_moto", "suporte_celular_moto_v2"):
+            resultados, avisos = componentes.verificar_modelo(modelo, FAIXAS)
+            self.assertTrue(resultados)
+            for nome, v in resultados:
+                with self.subTest(modelo=modelo, item=nome):
+                    self.assertTrue(v.ok, v.mensagem)
+            self.assertTrue(avisos)   # há dimensões estimadas e zonas pendentes: o usuário precisa ver
 
     def test_modelo_sem_vinculos_nao_reprova(self):
         self.assertEqual(componentes.verificar_modelo("placa_teste", FAIXAS), ([], []))

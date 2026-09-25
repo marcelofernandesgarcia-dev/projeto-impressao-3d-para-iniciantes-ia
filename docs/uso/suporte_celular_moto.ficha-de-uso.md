@@ -47,3 +47,6 @@ Ver `params/suporte_celular_moto.requisitos.json` (R1 a R9). Verificação espac
 3. Temperatura máxima esperada e tempo aceitável para instalar e retirar (com luva?).
 4. Material (PETG com teste de exposição, ou outra forma de imprimir ASA).
 5. Desenho da trava do caminho de inserção e das garras (o berço atual não prende o celular).
+
+## Atualização: versão 2 (24/09/2026)
+Garras, trava por parafuso M4 e canal da cinta; ver `modelos/suporte_celular_moto_v2.scad`, `params/suporte_celular_moto_v2.requisitos.json` e a nota do cofre `Modelos/Suporte de celular para moto v2.md`. A v1 permanece como registro do rascunho reprovado. Pendências 1 a 4 acima continuam; a pendência 5 (trava e garras) foi atendida no desenho, sem impressão.
