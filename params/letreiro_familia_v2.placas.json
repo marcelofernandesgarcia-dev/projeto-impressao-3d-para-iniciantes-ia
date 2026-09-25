@@ -1,0 +1,12 @@
+{
+  "observacao": "Placas do Bambu Studio por cor (impressora de uma cor: cada cor sai numa impressão). Decisão do usuário em 25/09/2026.",
+  "cama_mm": 180,
+  "placas": [
+    {"nome": "A1 Preto - base", "cor": "preto", "pecas": [{"modelo": "letreiro_familia_v2_disco", "parte": "base"}]},
+    {"nome": "A2 Preto - escrita e tampa", "cor": "preto", "pecas": [{"modelo": "letreiro_familia_v2_disco", "parte": "escrita"}, {"modelo": "letreiro_familia_v2_disco", "parte": "tampa"}]},
+    {"nome": "A3 Vermelho translucido - coracao", "cor": "vermelho translucido", "pecas": [{"modelo": "letreiro_familia_v2_disco", "parte": "coracao"}]},
+    {"nome": "B1 Preto - base", "cor": "preto", "pecas": [{"modelo": "letreiro_familia_v2_haste", "parte": "base"}]},
+    {"nome": "B2 Preto - escrita e tampa", "cor": "preto", "pecas": [{"modelo": "letreiro_familia_v2_haste", "parte": "escrita"}, {"modelo": "letreiro_familia_v2_haste", "parte": "tampa"}]},
+    {"nome": "B3 Vermelho translucido - coracao", "cor": "vermelho translucido", "pecas": [{"modelo": "letreiro_familia_v2_haste", "parte": "coracao"}]}
+  ]
+}
