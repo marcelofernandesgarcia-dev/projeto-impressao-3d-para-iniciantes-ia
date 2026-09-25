@@ -47,5 +47,47 @@
     "causa": "A parte individual mantinha a posição de montagem, empilhada sobre a camada 1.",
     "correcao": "Cada camada de cor é abaixada para z = 0 quando gerada sozinha; só a vista montada fica empilhada.",
     "fonte_arquivo": "docs/arte-extrudada.md"
+  },
+  {
+    "titulo": "Suporte de celular sem nada que prenda o aparelho",
+    "o_que_deu_errado": "O berço tinha placa e paredes baixas; o celular saía livremente pela frente e pela extremidade aberta.",
+    "causa": "A função (reter) não foi escrita como requisito nem modelada; o ciclo só verificava fabricação.",
+    "correcao": "Requisito de retenção verificável e teste por varredura do componente em 6 direções (medido: livre em +Z e +Y). Ver F3.",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Cinta do guidão passava sob o celular",
+    "o_que_deu_errado": "O caminho da cinta saía pelas ranhuras para a face onde o celular apoia, deixando o aparelho sobre a cinta.",
+    "causa": "O percurso de componentes auxiliares (cinta) não foi modelado na cena.",
+    "correcao": "Modelar o percurso da cinta como maquete e verificar que não cruza o celular; canal raso na placa para a cinta.",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Parede de 6 mm para uma capa de 12,9 mm",
+    "o_que_deu_errado": "As paredes cobriam menos da metade da espessura do celular com a capa robusta.",
+    "causa": "A peça foi checada sozinha, sem comparar cada dimensão com o componente real.",
+    "correcao": "Catálogo de componentes e verificação dimensão a dimensão (F2 e F3); altura de parede e garras derivadas da espessura.",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Dados de entrada implausíveis aceitos: guidão de 450 mm e cinta de 250 mm",
+    "o_que_deu_errado": "Duas medidas com zero a mais foram informadas; só o bom senso do assistente pediu confirmação.",
+    "causa": "Não havia checagem de plausibilidade nem confirmação de unidade.",
+    "correcao": "Catálogo de componentes com faixas plausíveis parametrizadas; valor fora da faixa exige confirmação explícita (F2).",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Modelo chamado de piloto aprovado sem a função provada",
+    "o_que_deu_errado": "O suporte foi apresentado como aprovado no ciclo, e o usuário concluiu, com razão, que não serviria.",
+    "causa": "O ciclo aprova fabricação e não havia rótulo de maturidade.",
+    "correcao": "Escada de maturidade M0 a M5 e criticidade C0 a C3 por modelo (params/<modelo>.meta.json); o ciclo reprova o rótulo de produto abaixo do mínimo (F0).",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Verificação de retenção devolveu 'tudo livre' por erro silencioso",
+    "o_que_deu_errado": "Na primeira rodada do teste de varredura todas as direções saíram livres, até para baixo, onde há a placa.",
+    "causa": "O include relativo do modelo quebrou fora da pasta do projeto e o OpenSCAD não gera arquivo quando a cena falha; ausência de arquivo foi lida como 'sem colisão'.",
+    "correcao": "Cena vazia por erro do OpenSCAD é falha da verificação, nunca aprovação; sentinelas: componente parado dá volume zero e o sentido da placa deve bater.",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
   }
 ]

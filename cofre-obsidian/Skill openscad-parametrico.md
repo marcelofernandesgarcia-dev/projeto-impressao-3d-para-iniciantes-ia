@@ -21,3 +21,5 @@ Peças: berço (89,6 x 130 x 9 mm, ranhuras das pontas para a cinta do celular e
 **Estado:** 339 testes passam (14 novos). Pendências: conferir o celular no aparelho e definir a fixação e a capa usada; validar hipóteses por impressão; refazer o FAMÍLIA com as duas skills.
 
 Ver [[Impressão 3D com IA - MOC]].
+
+**Atualização (F0 a F3):** o piloto agora tem `meta.json` (M2, C3), requisitos R1 a R9, catálogo de componentes e verificação espacial. O ciclo **reprova o suporte atual em R1** (o celular sai por +Z e por levantar o lado -Y), o que é o comportamento correto até o redesenho. Ver [[Registro - F0 a F3 - Uso e viabilidade]] e [[Skill uso-e-viabilidade-3d]].

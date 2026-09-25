@@ -1,0 +1,15 @@
+{
+  "nome": "galaxy_a57_sem_capa",
+  "categoria": "celular",
+  "descricao": "Samsung Galaxy A57 sem capa. Medidas oficiais informadas pelo usuário em 24/09/2026 (não conferidas com paquímetro no aparelho).",
+  "dimensoes": {
+    "altura": {"valor": 161.5, "unidade": "mm", "natureza": "informado", "fonte": "medidas oficiais informadas pelo usuário", "data": "2026-09-24", "confirmado": false},
+    "largura": {"valor": 76.8, "unidade": "mm", "natureza": "informado", "fonte": "medidas oficiais informadas pelo usuário", "data": "2026-09-24", "confirmado": false},
+    "espessura": {"valor": 6.9, "unidade": "mm", "natureza": "informado", "fonte": "medidas oficiais informadas pelo usuário; sem a saliência da câmera", "data": "2026-09-24", "confirmado": false}
+  },
+  "zonas_livres": {
+    "camera": {"estado": "pendente", "motivo": "posição não informada pelo usuário"},
+    "porta_usb": {"estado": "pendente", "motivo": "posição não informada pelo usuário"},
+    "botoes_laterais": {"estado": "pendente", "motivo": "posição não informada pelo usuário"}
+  }
+}

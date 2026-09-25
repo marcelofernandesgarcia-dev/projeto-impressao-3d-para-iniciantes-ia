@@ -1,0 +1,9 @@
+{
+  "suporte_celular_moto": {
+    "cel_altura": "galaxy_a57_capa_robusta.altura",
+    "cel_largura": "galaxy_a57_capa_robusta.largura",
+    "cel_espessura": "galaxy_a57_capa_robusta.espessura",
+    "diam_guidao": "guidao_moto.diametro",
+    "largura_cinta": "cinta_velcro.largura"
+  }
+}

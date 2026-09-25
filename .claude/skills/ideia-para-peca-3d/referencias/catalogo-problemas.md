@@ -18,3 +18,9 @@ Cada linha é um problema já vivido neste projeto. **Acrescente** um item sempr
 | Peça grande demais para a mesa | Todas as partes em uma linha | Empilhar, reduzir a escala ou dividir em peças; o ciclo reprova acima de 180 mm | `C_uma_linha` |
 | Detalhe menor que o bico | Traço fino demais | Traço e parede mínimos (1,2 mm; 0,8 mm na camada de cor); nada abaixo do diâmetro do bico de 0,4 mm | vídeo 2 |
 | Referência de IA com texto errado ou impossível de imprimir | Geradores de imagem erram letras, acentos e nomes | Texto sempre por fonte; a imagem só dá o estilo e a composição | Gemini |
+| Suporte não prende o celular | Função de reter não foi requisito nem foi modelada | Requisito verificável e varredura do componente em 6 direções; garras com balanço a 45° | `suporte_celular_moto` |
+| Cinta do guidão passa sob o celular | Percurso de componente auxiliar não foi modelado | Maquete da cinta na cena; canal raso na placa | `suporte_celular_moto` |
+| Parede curta para a capa | Peça checada sem o componente real | Catálogo de componentes e comparação dimensão a dimensão | `suporte_celular_moto` |
+| Medida implausível aceita (450 mm, 250 mm) | Sem faixa plausível nem confirmação de unidade | Faixas parametrizadas e confirmação explícita fora da faixa | `suporte_celular_moto` |
+| Rascunho apresentado como aprovado | Sem rótulo de maturidade | `params/<modelo>.meta.json` (M0 a M5, C0 a C3); o ciclo barra o rótulo de produto | `suporte_celular_moto` |
+| Verificação espacial 'livre em tudo' por erro silencioso | Cena falhou e a falta de arquivo foi lida como sem colisão | Cena vazia é falha; sentinelas de sentido conhecido | varredura de retenção |

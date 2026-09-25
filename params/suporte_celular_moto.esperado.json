@@ -1,5 +1,48 @@
 {
-  "berco": {"medidas": [89.6, 130, 9], "imprimivel": true, "componentes": 1, "em_pe": true},
-  "apoio": {"medidas": [60, 38.45, 14], "imprimivel": true, "componentes": 1, "em_pe": true},
-  "tudo": {"medidas": [155.6, 130, 14], "imprimivel": true, "componentes": 2, "em_pe": true}
+  "berco": {
+    "medidas": [
+      89.6,
+      130,
+      9
+    ],
+    "imprimivel": true,
+    "componentes": 1,
+    "em_pe": true
+  },
+  "apoio": {
+    "medidas": [
+      60,
+      38.45,
+      14
+    ],
+    "imprimivel": true,
+    "componentes": 1,
+    "em_pe": true
+  },
+  "tudo": {
+    "medidas": [
+      155.6,
+      130,
+      14
+    ],
+    "imprimivel": true,
+    "componentes": 2,
+    "em_pe": true
+  },
+  "maquete_celular": {
+    "medidas": [
+      82.8,
+      167.5,
+      12.9
+    ],
+    "imprimivel": false
+  },
+  "maquete_guidao": {
+    "medidas": [
+      109.6,
+      22,
+      22
+    ],
+    "imprimivel": false
+  }
 }

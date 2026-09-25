@@ -1,0 +1,18 @@
+{
+  "nome": "galaxy_a57_capa_robusta",
+  "categoria": "celular",
+  "descricao": "Samsung Galaxy A57 com capa anti-impacto robusta (bordas reforçadas). Medidas informadas pelo usuário em 24/09/2026; as da capa são estimativas de uma tabela de origem desconhecida.",
+  "dimensoes": {
+    "altura": {"valor": 167.5, "unidade": "mm", "natureza": "estimado", "fonte": "tabela de estimativas com capa robusta informada pelo usuário", "data": "2026-09-24", "confirmado": false},
+    "largura": {"valor": 82.8, "unidade": "mm", "natureza": "estimado", "fonte": "tabela de estimativas com capa robusta informada pelo usuário", "data": "2026-09-24", "confirmado": false},
+    "espessura": {"valor": 12.9, "unidade": "mm", "natureza": "estimado", "fonte": "tabela de estimativas com capa robusta informada pelo usuário; sem a saliência da câmera", "data": "2026-09-24", "confirmado": false},
+    "camera_extra_espessura_min": {"valor": 1.5, "unidade": "mm", "natureza": "estimado", "fonte": "observação da mesma tabela: a câmera pode somar 1,5 a 2,5 mm", "data": "2026-09-24", "confirmado": false},
+    "camera_extra_espessura_max": {"valor": 2.5, "unidade": "mm", "natureza": "estimado", "fonte": "observação da mesma tabela: a câmera pode somar 1,5 a 2,5 mm", "data": "2026-09-24", "confirmado": false}
+  },
+  "zonas_livres": {
+    "camera": {"estado": "pendente", "motivo": "posição não informada pelo usuário; enviar medida ou foto"},
+    "porta_usb": {"estado": "pendente", "motivo": "posição não informada pelo usuário; enviar medida ou foto"},
+    "botoes_laterais": {"estado": "pendente", "motivo": "posição não informada pelo usuário; enviar medida ou foto"},
+    "tela": {"estado": "pendente", "motivo": "definir a área visível da tela e a borda que a peça pode cobrir"}
+  }
+}

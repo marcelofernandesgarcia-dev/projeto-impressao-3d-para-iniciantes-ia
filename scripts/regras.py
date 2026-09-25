@@ -43,6 +43,13 @@ def validar_configuracao(cfg):
         raise ErroConfiguracao("angulo_balanco_max_graus deve estar entre 0 e 90 e balanco_area_tolerada_mm2 não pode ser negativa")
     if cfg["openscad"]["motor_padrao"] not in ("manifold", "cgal"):
         raise ErroConfiguracao("motor_padrao deve ser 'manifold' ou 'cgal'")
+    if "maturidade" in cfg:
+        validar_tabela_produto_minimo(cfg["maturidade"].get("produto_minimo"))
+    if "espacial" in cfg:
+        for chave in ("tolerancia_interseccao_mm3", "passo_maximo_mm", "passo_maximo_graus"):
+            valor = cfg["espacial"].get(chave)
+            if isinstance(valor, bool) or not isinstance(valor, (int, float)) or valor <= 0:
+                raise ErroConfiguracao(f"espacial.{chave} deve ser um número positivo")
     return cfg
 
 
@@ -254,3 +261,65 @@ def dimensoes_conferem(medidas, esperadas, tolerancia):
 def motores_equivalentes(dim_a, dim_b, tolerancia):
     """Dois motores devem gerar a mesma caixa envolvente dentro da tolerância."""
     return dimensoes_conferem(dim_a, dim_b, tolerancia)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Maturidade e criticidade da peça (fase F0 do estudo de uso e viabilidade, 24/09/2026)
+# A escada M0 a M5 e os níveis C0 a C3 são proposta do projeto, não de norma. Os níveis mínimos para chamar uma
+# peça de "produto" ficam em config/projeto.json (maturidade.produto_minimo), nunca aqui.
+# ---------------------------------------------------------------------------------------------------------------
+
+MATURIDADES = {
+    "M0": "ideia",
+    "M1": "conceito",
+    "M2": "rascunho geométrico",
+    "M3": "conceito verificado",
+    "M4": "protótipo testado",
+    "M5": "validado em uso",
+}
+CRITICIDADES = ("C0", "C1", "C2", "C3")
+APRESENTACOES = ("rascunho", "conceito", "prototipo", "produto")
+
+
+def validar_tabela_produto_minimo(tabela):
+    """Confere que a tabela de config diz, para cada criticidade, o nível mínimo para chamar de produto."""
+    if not isinstance(tabela, dict) or set(tabela) != set(CRITICIDADES):
+        raise ErroConfiguracao(f"maturidade.produto_minimo deve ter exatamente as chaves {', '.join(CRITICIDADES)}")
+    for criticidade, nivel in tabela.items():
+        if nivel not in MATURIDADES:
+            raise ErroConfiguracao(f"maturidade.produto_minimo.{criticidade}: nível inválido {nivel!r}")
+    return tabela
+
+
+def normalizar_meta(valor):
+    """Interpreta params/<modelo>.meta.json: {"maturidade": "M2", "criticidade": "C1", "apresentado_como": "rascunho"}.
+
+    'apresentado_como' é opcional (padrão: 'rascunho'). Devolve um dicionário novo, sem alterar a entrada.
+    """
+    if not isinstance(valor, dict):
+        raise ErroConfiguracao(f"meta inválida: {valor!r}")
+    faltando = [c for c in ("maturidade", "criticidade") if c not in valor]
+    if faltando:
+        raise ErroConfiguracao(f"meta sem os campos: {', '.join(faltando)}")
+    if valor["maturidade"] not in MATURIDADES:
+        raise ErroConfiguracao(f"maturidade inválida {valor['maturidade']!r}; use {', '.join(MATURIDADES)}")
+    if valor["criticidade"] not in CRITICIDADES:
+        raise ErroConfiguracao(f"criticidade inválida {valor['criticidade']!r}; use {', '.join(CRITICIDADES)}")
+    apresentado = valor.get("apresentado_como", "rascunho")
+    if apresentado not in APRESENTACOES:
+        raise ErroConfiguracao(f"apresentado_como inválido {apresentado!r}; use {', '.join(APRESENTACOES)}")
+    return {**valor, "apresentado_como": apresentado}
+
+
+def rotulo_permitido(meta, produto_minimo):
+    """A peça pode ser apresentada como 'produto'? Só se a maturidade atingir o mínimo da sua criticidade."""
+    meta = normalizar_meta(meta)
+    rotulo = f"{meta['maturidade']} ({MATURIDADES[meta['maturidade']]}), criticidade {meta['criticidade']}"
+    if meta["apresentado_como"] != "produto":
+        return Resultado(True, rotulo)
+    exigido = produto_minimo[meta["criticidade"]]
+    if int(meta["maturidade"][1]) < int(exigido[1]):
+        return Resultado(False, f"apresentada como produto com maturidade {meta['maturidade']}; para criticidade "
+                                f"{meta['criticidade']} o mínimo é {exigido} ({MATURIDADES[exigido]}). Use 'rascunho', "
+                                "'conceito' ou 'prototipo' até cumprir esse nível")
+    return Resultado(True, rotulo)

@@ -249,7 +249,7 @@ class TestImportador(unittest.TestCase):
         for _ in range(2):
             importar.importar_curados(self.con, banco.PASTA, self.resumo)
         self.assertEqual(self.con.execute("SELECT count(*) FROM medicao").fetchone()[0], len(importar.carregar_json(banco.PASTA / "medicoes.json")))
-        self.assertEqual(self.con.execute("SELECT count(*) FROM erro_e_correcao").fetchone()[0], 7)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM erro_e_correcao").fetchone()[0], len(importar.carregar_json(banco.PASTA / "erros.json")))
         provisorias = self.con.execute("SELECT count(*) FROM medicao WHERE natureza = 'valor_provisorio' AND verificado = 1").fetchone()[0]
         self.assertEqual(provisorias, 0)
 

@@ -1,0 +1,8 @@
+{
+  "nome": "cinta_velcro",
+  "categoria": "cinta",
+  "descricao": "Cinta de velcro que prende o suporte ao guidão e o celular ao berço. Largura informada pelo usuário; a espessura ainda não foi informada.",
+  "dimensoes": {
+    "largura": {"valor": 25, "unidade": "mm", "natureza": "informado", "fonte": "informado pelo usuário em 24/09/2026 (a primeira resposta, 250 mm, foi corrigida para 25 mm)", "data": "2026-09-24", "confirmado": true, "confirmacao": "usuário, 24/09/2026"}
+  }
+}

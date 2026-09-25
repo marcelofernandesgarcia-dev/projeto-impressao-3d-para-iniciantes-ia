@@ -30,7 +30,7 @@ Projeto pessoal **impressao-3d-ia**: aprender modelagem 3D por código, automati
 - [[Registro - Laboratório Bambu Studio]]
 - [[Registro - Fase 4c - Arte em camadas de cor]]
 - [[Registro - Banco de dados do ebook]]
-- Estudo: [[Vídeos de referência - 24-09-2026]], [[Estudo de quatro vídeos e plano da skill - 24-09-2026]], [[Estudo de OpenSCAD e plano da skill - 24-09-2026]], [[Skill ideia-para-peca-3d]], [[Skill openscad-parametrico]], [[Estudo de uso e viabilidade - 24-09-2026]]
+- Estudo: [[Vídeos de referência - 24-09-2026]], [[Estudo de quatro vídeos e plano da skill - 24-09-2026]], [[Estudo de OpenSCAD e plano da skill - 24-09-2026]], [[Skill ideia-para-peca-3d]], [[Skill openscad-parametrico]], [[Estudo de uso e viabilidade - 24-09-2026]], [[Skill uso-e-viabilidade-3d]], [[Registro - F0 a F3 - Uso e viabilidade]]
 - Modelos: [[Placa de teste]], [[Placa dividida]], [[Calibração de folga]], [[Letreiro PAPAI]], [[Letreiro PAPAI v2]], [[Letreiro FAMÍLIA]]
 - Modelos concluídos: pasta `Modelos/` (uma nota por modelo)
 

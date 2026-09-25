@@ -6,12 +6,13 @@
 // entre o celular e a placa (o celular apoia sobre a cinta: limitação a resolver). A cinta do celular usa as ranhuras das pontas.
 // Não verificado: impressão real, vibração, calor, sol e segurança de uso em moto. Peça de teste.
 // Impressora de referência: Bambu Lab A1 mini (180 x 180 x 180 mm). Impressão: berço deitado (paredes para cima);
-// apoio com o canal para cima (sem suporte). Partes: "berco", "apoio", "tudo" (as duas na mesa), "conferencia" (montado, só para olhar).
+// apoio com o canal para cima (sem suporte). Partes: "berco", "apoio", "tudo" (as duas na mesa), "conferencia" (montado, só para olhar),
+// "maquete_celular" e "maquete_guidao" (os componentes reais, sem %, para a verificação espacial; nunca vão à impressora).
 // Uso: openscad.com -D parte="berco" -o stl/suporte_celular_moto.stl modelos/suporte_celular_moto.scad
 include <../lib/padroes.scad>   // parede_minima, $fn
 
 /* [Peça] */
-parte = "berco";              // "berco", "apoio", "tudo" ou "conferencia"
+parte = "berco";              // "berco", "apoio", "tudo", "conferencia", "maquete_celular" ou "maquete_guidao"
 comprimento_berco = 130;      // mm, dimensão em Y do berço (o celular é maior que o berço)
 espessura_placa = 3;          // mm, placa de fundo
 parede = 2.4;                 // mm, paredes laterais e batente inferior (mínimo do projeto: 1,2 mm)
@@ -50,7 +51,8 @@ apoio_comprimento = corda_canal + 2 * apoio_margem;                // mm, dimens
 deslocamento_ranhura_guidao = raio_canal + margem_ranhura_guidao;  // mm a partir do centro do berço
 centro_canal_z = apoio_altura + raio_canal - apoio_profundidade_canal;   // mm, no referencial do apoio deitado
 
-assert(parte == "berco" || parte == "apoio" || parte == "tudo" || parte == "conferencia", str("parte inválida: ", parte));
+assert(parte == "berco" || parte == "apoio" || parte == "tudo" || parte == "conferencia"
+       || parte == "maquete_celular" || parte == "maquete_guidao", str("parte inválida: ", parte));
 assert(parede >= parede_minima, str("parede ", parede, " mm menor que o mínimo ", parede_minima, " mm"));
 assert(largura_total + 6 + apoio_largura <= 180 && comprimento_berco <= 180, "Berço e apoio juntos excedem o volume do A1 mini");
 assert(ranhura_comp < largura_interna, "Ranhura da cinta maior que o vão interno");
@@ -109,4 +111,6 @@ module apoio_montado() {   // face plana contra as costas da placa, canal para b
 if (parte == "berco") berco();
 else if (parte == "apoio") apoio();
 else if (parte == "tudo") { berco(); translate([largura_total + 6, 0, 0]) apoio(); }
+else if (parte == "maquete_celular") maquete_celular();
+else if (parte == "maquete_guidao") maquete_guidao();
 else { berco(); apoio_montado(); %maquete_celular(); %maquete_guidao(); }

@@ -22,8 +22,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import componentes  # noqa: E402
+import espacial  # noqa: E402
 import malha  # noqa: E402
 import regras  # noqa: E402
+import requisitos as requisitos_mod  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 OK, REPROVADO, ERRO_USO, ERRO_OPENSCAD = 0, 1, 2, 3
@@ -240,6 +243,51 @@ def verificar(cfg, resultado, esperado):
     return verificacoes
 
 
+def carregar_meta(modelo):
+    """Maturidade e criticidade do modelo (params/<modelo>.meta.json), ou None se o arquivo não existe."""
+    caminho = RAIZ / "params" / f"{modelo}.meta.json"
+    if not caminho.exists():
+        return None
+    return regras.normalizar_meta(carregar_json(caminho))
+
+
+def verificar_meta(cfg, modelo):
+    """Devolve (meta, resultado): o modelo precisa declarar maturidade e criticidade, e o rótulo tem de ser permitido."""
+    meta = carregar_meta(modelo)
+    if meta is None:
+        return None, regras.Resultado(False, f"params/{modelo}.meta.json ausente: declare maturidade (M0 a M5) e "
+                                             "criticidade (C0 a C3) do modelo")
+    tabela = cfg.get("maturidade", {}).get("produto_minimo")
+    regras.validar_tabela_produto_minimo(tabela)
+    return meta, regras.rotulo_permitido(meta, tabela)
+
+
+def executar_requisitos(cfg, modelo, resultados, motor_nome, meta, falhas):
+    """Executa os requisitos de params/<modelo>.requisitos.json (se existir). Acrescenta as falhas à lista `falhas`."""
+    caminho = RAIZ / "params" / f"{modelo}.requisitos.json"
+    if not caminho.exists():
+        return []
+    lista = requisitos_mod.validar_requisitos(carregar_json(caminho))
+    partes = {}
+    for r in resultados:
+        if r["motor"] == motor_nome:
+            arquivo = Path(r["arquivo"])
+            partes[r["parte"]] = arquivo if arquivo.is_absolute() else RAIZ / arquivo
+    ajustes = cfg.get("espacial", {})
+    motor = espacial.Motor(lambda argumentos: executar_openscad(cfg, argumentos),
+                           ajustes.get("tolerancia_interseccao_mm3", 1.0))
+    catalogo = componentes.carregar_catalogo()
+    resultado = espacial.verificar_requisitos(lista, partes, motor, catalogo, ajustes.get("passo_maximo_mm", 1.0),
+                                              ajustes.get("passo_maximo_graus", 1.0))
+    falhas.extend(espacial.falhas_dos_requisitos(resultado))
+    if meta is not None:
+        veredito = espacial.maturidade_sustentada(meta["maturidade"], {r["id"]: r["estado"] for r in resultado},
+                                                  {r["id"]: r["metodo"] for r in resultado})
+        if not veredito.ok:
+            falhas.append(f"[maturidade] {veredito.mensagem}")
+    return resultado
+
+
 def registrar_manifesto(caminho, entrada):
     """Acrescenta a execução ao manifesto de forma atômica (escreve em temporário e substitui)."""
     historico = []
@@ -301,18 +349,36 @@ def executar(args, correlacao):
             if not equivalencia.ok:
                 falhas.append(f"[{parte}] motores divergem: {equivalencia.mensagem}")
 
+    meta, veredito_meta = verificar_meta(cfg, args.modelo)
+    if not veredito_meta.ok:
+        falhas.append(f"[maturidade] {veredito_meta.mensagem}")
+
+    faixas = componentes.validar_faixas(cfg.get("componentes", {}).get("faixas_plausiveis_mm"))
+    verificacoes_componentes, avisos = componentes.verificar_modelo(args.modelo, faixas)
+    for nome, veredito in verificacoes_componentes:
+        if not veredito.ok:
+            falhas.append(f"[componentes] {veredito.mensagem}")
+
+    requisitos_resultado = executar_requisitos(cfg, args.modelo, resultados, motores[0], meta, falhas)
+
     png = None if args.sem_png else gerar_png(cfg, args.modelo, args.conjunto, motores[0], saida)
 
     entrada = {
         "id": correlacao, "data_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "modelo": args.modelo, "conjunto": args.conjunto, "versao_openscad": versao_openscad(cfg),
-        "png": png, "partes": resultados, "falhas": falhas, "resultado": "reprovado" if falhas else "ok",
+        "png": png, "partes": resultados, "meta": meta, "avisos": avisos, "requisitos": requisitos_resultado, "falhas": falhas, "resultado": "reprovado" if falhas else "ok",
     }
     registrar_manifesto(saida / "manifesto.json", entrada)
 
     for r in resultados:
         x, y, z = r["medidas_mm"]
         print(f"{r['parte']:<6} {r['motor']:<9} {x:>8g} x {y:g} x {z:g} mm  {r['facetas']} facetas  {r['duracao_ms']} ms")
+    if veredito_meta.ok:
+        print(f"maturidade: {veredito_meta.mensagem}")
+    for aviso in avisos:
+        print(f"AVISO: {aviso}")
+    for r in requisitos_resultado:
+        print(f"{r['id']:<4} {r['estado'].upper():<10} {r['mensagem']}")
     if falhas:
         for falha in falhas:
             print(f"FALHA: {falha}", file=sys.stderr)

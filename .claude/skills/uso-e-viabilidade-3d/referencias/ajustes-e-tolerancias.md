@@ -1,0 +1,24 @@
+# Ajustes e tolerâncias em FDM
+
+**As fontes divergem. Nenhum número abaixo vale para a nossa impressora até a calibração.** Use a placa `modelos/calibracao_folga.scad` e registre o resultado como medição (com método, data e verificado) no banco do ebook.
+
+## O que as fontes dizem
+- Precisão típica: cerca de ±0,2 mm em XY e ±0,1 a 0,2 mm em Z numa impressora calibrada; outra fonte cita ±0,3 a 0,5 mm como faixa geral.
+- Furos saem menores (0,1 a 0,3 mm) e externas maiores (0,05 a 0,15 mm). Hipótese também vinda de curso de OpenSCAD.
+- Folga total entre superfícies: aperto (press) 0,0 a 0,1 mm; posicionamento justo 0,1 a 0,2 mm; deslizante 0,3 a 0,4 mm; solto 0,4 a 0,6 mm.
+- Outra regra: folga de 1 a 2 vezes a largura da linha de extrusão.
+- Ajuste de transição e de interferência exigem calibração, cupons e ajuste fino; costelas de esmagamento de 0,2 mm servem a peças de aperto.
+
+## Valores provisórios do projeto (em `config/projeto.json` e `lib/padroes.scad`)
+Folga de furo 0,3 mm; folga de encaixe 0,3 mm; folga por lado adotada nos modelos 0,15 mm (encaixe) e 1 mm (celular no berço). Todos provisórios, sem peça impressa.
+
+## Empilhamento de tolerância (pior caso)
+Para uma cota crítica (por exemplo, vão interno = componente + folgas):
+`folga mínima = vão nominal - tol. do vão - (componente nominal + incerteza do componente)`.
+Se a folga mínima for negativa, o componente pode não entrar; se a folga máxima for grande demais, a retenção depende só de outro elemento (cinta, trava). `scripts/espacial.py` calcula com `empilhamento`.
+
+## Procedimento de calibração (G7)
+1. Imprimir a placa de calibração com folgas de 0,1 a 0,5 mm.
+2. Testar o encaixe com o componente real.
+3. Registrar a menor folga que desliza sem folgar demais, para o material e o bico usados.
+4. Atualizar os parâmetros e marcar a medição como verificada.

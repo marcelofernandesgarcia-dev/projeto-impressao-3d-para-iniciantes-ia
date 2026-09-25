@@ -54,3 +54,6 @@ Fontes majoritariamente comerciais; normas vistas só por resumo; sem simulaçã
 3. Suporte de celular passa a constar como M2 (rascunho).
 4. Fornecer posição de câmera, USB e botões do Galaxy A57, largura real com capa e diâmetro do guidão medido.
 5. Material para calor e sol: PETG com teste de exposição ou outra forma de imprimir ASA.
+
+## Execução das fases F0 a F3 (24/09/2026)
+Aprovadas as decisões 1, 2 e 3. Executadas F0 (maturidade e criticidade), F1 (skill `uso-e-viabilidade-3d`, requisitos), F2 (catálogo de componentes, plausibilidade) e F3 (`scripts/espacial.py`, integrado ao ciclo). Resultado: o ciclo reprova o suporte atual em R1. Registro em `cofre-obsidian/Registro - F0 a F3 - Uso e viabilidade.md`. Pendentes: F4 a F8 e as decisões 4 e 5 (dados do componente e material).

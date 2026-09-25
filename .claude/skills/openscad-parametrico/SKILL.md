@@ -11,12 +11,12 @@ Motor padrão do projeto: **OpenSCAD 2025.09 (Manifold)**. O PythonSCAD é só o
 
 ## Fluxo (não pular etapas)
 
-1. **Especificação verificável antes de modelar.** Transforme o pedido em números: `python .claude/skills/openscad-parametrico/scripts/novo_modelo.py <nome> --tipo funcional|decorativa --caixa X Y Z` cria o modelo a partir do esqueleto, `params/<nome>.json` e `params/<nome>.esperado.json`. Preencha as medidas esperadas **antes** de escrever a geometria. Toda medida que não veio do usuário nem de medição real é marcada como **provisória** no comentário.
+1. **Especificação verificável antes de modelar.** Transforme o pedido em números: `python .claude/skills/openscad-parametrico/scripts/novo_modelo.py <nome> --caixa X Y Z --criticidade C1` cria o modelo a partir do esqueleto, `params/<nome>.json`, `params/<nome>.esperado.json` e `params/<nome>.meta.json` (maturidade M1). Preencha as medidas esperadas **antes** de escrever a geometria. Toda medida que não veio do usuário nem de medição real é marcada como **provisória** no comentário.
 2. **Esqueleto** (`esqueleto/modelo.scad`): parâmetros no topo com unidade, derivados, `assert` para o que não pode acontecer, módulos, saída por `parte`. Usa `lib/padroes.scad`.
 3. **Ordem de construção** (`referencias/idiomas-testados.md`): some o sólido inteiro, subtraia depois; agrupe com `union` antes de furar várias partes; corte que começa 1 mm abaixo da face e sobra 2 mm acima; a transformação mais interna age primeiro.
-4. **Maquete do componente real.** Módulo `maquete_<componente>()` com as medidas do objeto real, chamado com `%` (transparente) ou dentro de `if (mostrar_maquete)`. Serve para conferir folga e alinhamento. **Nunca** entra na saída de impressão: a parte `"tudo"` e as demais partes imprimíveis não a incluem; só a parte `"conferencia"`.
+4. **Maquete do componente real.** Módulo `maquete_<componente>()` com as medidas do objeto real. Duas formas, ambas **fora** da peça impressa: (a) chamada com `%` na parte `"conferencia"`, só para olhar; (b) como **parte própria** (`parte = "maquete_<componente>"`), sem `%`, listada em `params/<modelo>.esperado.json` com `"imprimivel": false`, para a verificação espacial medir folga, retenção e interferência (skill `uso-e-viabilidade-3d`, `scripts/espacial.py`). Medidas do componente vêm de `componentes/*.json` e são ligadas por `componentes/vinculos.json`.
 5. **Lint:** `python .claude/skills/openscad-parametrico/scripts/lint_scad.py modelos/<nome>.scad` (ponto e vírgula depois de transformação, variável sobrescrita, `$fn` sem valor, `parte` sem `assert`, maquete na saída, literal de medida sem comentário de unidade).
-6. **Ciclo do projeto:** `python scripts/ciclo.py <nome>` (peça única, sem suporte, sem interferência, em pé, cabe em 180 mm). Sem isso não está pronto.
+6. **Ciclo do projeto:** `python scripts/ciclo.py <nome>` (peça única, sem suporte, sem interferência, em pé, cabe em 180 mm) e, se houver `params/<nome>.requisitos.json`, os requisitos de uso. Todo modelo tem `params/<nome>.meta.json` (maturidade e criticidade). Sem isso não está pronto.
 7. **Registrar:** nota no cofre, cópia em `cofre-obsidian/`, commit e push; problema novo em `referencias/depuracao.md` e `ebook/erros.json`.
 
 ## Depuração (F5 pré-visualiza, F6 renderiza, F7 exporta)
@@ -36,6 +36,6 @@ Conjuntos em `params/<nome>.json` (parameterSets). Passe cada parâmetro com `-D
 - Norma não localizada: `Informação normativa não localizada na base de conhecimento atualizada.`
 
 ## Arquivos
-- `esqueleto/modelo.scad`, `esqueleto/params.json`, `esqueleto/esperado.json`: base dos modelos novos.
+- `esqueleto/modelo.scad`, `esqueleto/params.json`, `esqueleto/esperado.json`, `esqueleto/meta.json`: base dos modelos novos.
 - `referencias/idiomas-testados.md`, `referencias/depuracao.md`, `referencias/hipoteses-a-validar.md`.
 - `scripts/novo_modelo.py`, `scripts/lint_scad.py` (só biblioteca padrão).

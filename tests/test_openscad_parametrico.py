@@ -45,6 +45,20 @@ class TestNovoModelo(unittest.TestCase):
             esperado = json.loads((raiz / "params" / "suporte_x.esperado.json").read_text(encoding="utf-8"))
             self.assertEqual(esperado["tudo"]["medidas"], [60, 40.5, 30])
             json.loads((raiz / "params" / "suporte_x.json").read_text(encoding="utf-8"))
+            meta = json.loads((raiz / "params" / "suporte_x.meta.json").read_text(encoding="utf-8"))
+            self.assertEqual((meta["maturidade"], meta["criticidade"], meta["apresentado_como"]), ("M1", "C1", "rascunho"))
+
+    def test_criticidade_informada_vai_para_o_meta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self.preparar(tmp)
+            novo.criar("suporte_x", [60, 40, 30], raiz=raiz, criticidade="C3")
+            meta = json.loads((raiz / "params" / "suporte_x.meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta["criticidade"], "C3")
+            self.assertNotIn("__", json.dumps(meta))
+
+    def test_criticidade_invalida(self):
+        with self.assertRaises(novo.ErroUso):
+            novo.validar("ok_nome", [1, 1, 1], "C9")
 
     def test_nao_sobrescreve(self):
         with tempfile.TemporaryDirectory() as tmp:

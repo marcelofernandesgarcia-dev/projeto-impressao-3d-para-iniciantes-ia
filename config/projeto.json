@@ -10,7 +10,11 @@
   },
   "impressora": {
     "nome": "Bambu Lab A1 mini",
-    "volume_mm": [180, 180, 180]
+    "volume_mm": [
+      180,
+      180,
+      180
+    ]
   },
   "regras": {
     "parede_minima_mm": 1.2,
@@ -21,5 +25,44 @@
     "angulo_tombamento_min_graus": 15,
     "tolerancia_mm": 0.01,
     "camada_cor_min_mm": 0.8
+  },
+  "maturidade": {
+    "produto_minimo": {
+      "C0": "M4",
+      "C1": "M4",
+      "C2": "M5",
+      "C3": "M5"
+    }
+  },
+  "componentes": {
+    "observacao": "Faixas PROVISORIAS, sem fonte normativa: servem para pedir confirmacao de unidade e valor, nao para proibir. Ajuste com o uso.",
+    "faixas_plausiveis_mm": {
+      "celular.altura": [
+        100,
+        230
+      ],
+      "celular.largura": [
+        50,
+        110
+      ],
+      "celular.espessura": [
+        5,
+        25
+      ],
+      "guidao.diametro": [
+        15,
+        40
+      ],
+      "cinta.largura": [
+        10,
+        60
+      ]
+    }
+  },
+  "espacial": {
+    "tolerancia_interseccao_mm3": 1.0,
+    "passo_maximo_mm": 1.0,
+    "passo_maximo_graus": 1.0,
+    "observacao": "Valores de calculo PROVISORIOS. O passo maximo deve ficar abaixo da metade da menor parede da peca, senao o componente atravessa a parede sem ser visto."
   }
 }

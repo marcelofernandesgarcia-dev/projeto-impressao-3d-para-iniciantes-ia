@@ -1,0 +1,8 @@
+{
+  "nome": "guidao_moto",
+  "categoria": "guidao",
+  "descricao": "Guidão da moto do usuário, no ponto ao lado da manopla onde o suporte fica. Diâmetro informado como valor de teste; medir com paquímetro.",
+  "dimensoes": {
+    "diametro": {"valor": 22, "unidade": "mm", "natureza": "informado", "fonte": "ajustado pelo usuário em 24/09/2026 como valor de teste (antes 45 mm); não medido", "data": "2026-09-24", "confirmado": false}
+  }
+}

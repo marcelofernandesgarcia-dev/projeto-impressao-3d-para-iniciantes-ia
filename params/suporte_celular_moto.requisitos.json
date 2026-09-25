@@ -1,0 +1,114 @@
+{
+  "modelo": "suporte_celular_moto",
+  "observacao": "Rascunho de requisitos de 24/09/2026 (fase F1). Critérios marcados como hipotese ou decisao_do_usuario precisam da confirmação do usuário. Criticidade C3 (celular em moto em movimento).",
+  "requisitos": [
+    {
+      "id": "R1",
+      "texto": "O celular deve ficar preso por todas as translações e basculamentos possíveis, exceto o caminho de inserção.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "nenhuma das 6 translações fica livre até 30 mm, exceto +Y (inserção); nenhum basculamento livre até 15 graus",
+      "natureza_criterio": "decisao_do_usuario",
+      "fonte": "decisão de projeto de 24/09/2026: o suporte não pode deixar o celular sair sem intenção",
+      "verificacao": {
+        "tipo": "retencao", "peca": "berco", "componente": "maquete_celular",
+        "limite_mm": 30, "passo_mm": 1, "basculamento_graus": 15, "modos_livres_permitidos": ["+Y"]
+      }
+    },
+    {
+      "id": "R2",
+      "texto": "O caminho de inserção deve ser travado por um elemento que impeça a saída do celular durante o uso.",
+      "tipo": "uso",
+      "metodo": "demonstracao",
+      "criterio": "com a trava fechada, o celular se desloca menos de 2 mm ao ser puxado com a mão pela extremidade aberta",
+      "natureza_criterio": "hipotese",
+      "fonte": "valor de 2 mm proposto pelo assistente, a confirmar pelo usuário; a trava ainda não está desenhada",
+      "estado_manual": "pendente"
+    },
+    {
+      "id": "R3",
+      "texto": "O berço deve deixar folga lateral para a entrada do celular.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "distância livre de pelo menos 0,5 mm em +X e em -X",
+      "natureza_criterio": "hipotese",
+      "fonte": "folga provisória, sem calibração impressa; fontes de terceiros divergem (ver ajustes-e-tolerancias.md)",
+      "verificacao": {
+        "tipo": "folga_minima", "peca": "berco", "componente": "maquete_celular",
+        "direcao": ["+X", "-X"], "minimo_mm": 0.5, "limite_mm": 5, "passo_mm": 0.25
+      }
+    },
+    {
+      "id": "R4",
+      "texto": "O celular não deve interferir com a peça na posição de uso.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "volume de interseção entre o berço e o celular de no máximo 1 mm3",
+      "natureza_criterio": "decisao_do_usuario",
+      "fonte": "tolerância numérica de cálculo do projeto",
+      "verificacao": {"tipo": "interferencia", "a": "berco", "b": "maquete_celular", "maximo_mm3": 1}
+    },
+    {
+      "id": "R5",
+      "texto": "A peça não deve cobrir a câmera, a porta USB, os botões laterais nem a tela do celular.",
+      "tipo": "acesso",
+      "metodo": "inspecao",
+      "criterio": "nenhuma parte da peça sobre as zonas listadas no catálogo do componente",
+      "natureza_criterio": "informado",
+      "fonte": "posições da câmera, da porta USB e dos botões do Galaxy A57 ainda não foram informadas",
+      "estado_manual": "pendente"
+    },
+    {
+      "id": "R6",
+      "texto": "O vão interno do berço deve comportar a largura do celular no pior caso de tolerância.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "folga de pior caso de pelo menos 0 mm entre o vão interno e a largura do celular com capa robusta",
+      "natureza_criterio": "hipotese",
+      "fonte": "tolerância de impressão de 0,2 mm e incerteza de 0,5 mm na largura com capa são valores provisórios (tabela de terceiros); substituir por medição",
+      "verificacao": {
+        "tipo": "empilhamento", "folga_minima_mm": 0,
+        "cadeia": [
+          {"nome": "largura interna do berço", "nominal": 84.8, "tol": 0.2, "sinal": 1},
+          {"nome": "largura do celular com capa robusta", "nominal": 82.8, "tol": 0.5, "sinal": -1}
+        ]
+      }
+    },
+    {
+      "id": "R7",
+      "texto": "A ranhura da cinta deve deixar a cinta de 25 mm passar.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "folga de pior caso de pelo menos 1 mm entre a ranhura e a cinta",
+      "natureza_criterio": "hipotese",
+      "fonte": "largura da cinta informada pelo usuário (25 mm); tolerância de impressão de 0,2 mm provisória",
+      "verificacao": {
+        "tipo": "empilhamento", "folga_minima_mm": 1,
+        "cadeia": [
+          {"nome": "comprimento da ranhura", "nominal": 27, "tol": 0.2, "sinal": 1},
+          {"nome": "largura da cinta", "nominal": 25, "tol": 0.5, "sinal": -1}
+        ]
+      }
+    },
+    {
+      "id": "R8",
+      "texto": "A peça deve manter a forma após a exposição ao calor máximo declarado na ficha de uso.",
+      "tipo": "ambiente",
+      "metodo": "teste",
+      "criterio": "após 1 hora na temperatura máxima da ficha de uso, variação de qualquer medida menor que 0,3 mm",
+      "natureza_criterio": "hipotese",
+      "fonte": "temperatura máxima ainda não definida pelo usuário; limiar de 0,3 mm proposto pelo assistente",
+      "estado_manual": "pendente"
+    },
+    {
+      "id": "R9",
+      "texto": "O usuário deve conseguir instalar e retirar o celular usando luva em até um tempo definido por ele.",
+      "tipo": "uso",
+      "metodo": "demonstracao",
+      "criterio": "tempo máximo em segundos a definir pelo usuário antes do teste, medido com cronômetro em 5 repetições",
+      "natureza_criterio": "decisao_do_usuario",
+      "fonte": "o tempo aceitável não foi informado; o usuário define",
+      "estado_manual": "pendente"
+    }
+  ]
+}
