@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 12:20: Letreiro FAMÍLIA v2: resolvida a pendência de largura máxima e cor do coração (translúcido, decisão do usuário; largura máxima 180 mm, decisão do assistente com base no limite físico da A1 mini, a pedido do usuário para um teste)
 - 2026-09-25 12:14: Diagnosticado verificar_obsidian.py em sessão remota (Obsidian não aberto, esperado); registradas 2 pendências em 03 Pendências explicando que o acesso ao Obsidian só é resolvível em sessão local; aberta PR #1 (branch claude/obsidian-verification-script-7lgizd) com as pendências; monitoramento da PR ativo (webhook + check-in em 1h), a ser encerrado quando a PR mergear
 - 2026-09-25 08:52: Encerramento: conector do Obsidian reconfigurado pelo usuario (falta reabrir o Claude e rodar scripts/verificar_obsidian.py); backup no Drive feito; proximo passo: extrair a proporcao do rascunho FAMILIA e refazer o letreiro (v2), em conversa nova
 - 2026-09-25 08:43: Backup do cofre criado e enviado ao Drive (976385 B conferidos); causa do conector do Obsidian achada (chave da configuracao recusada com 401); scripts/backup_cofre.py e scripts/verificar_obsidian.py com testes; guia no cofre

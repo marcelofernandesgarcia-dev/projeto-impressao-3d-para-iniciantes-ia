@@ -15,7 +15,7 @@ Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `pyth
 - [ ] Temperatura máxima esperada de uso do suporte e tempo aceitável para instalar e retirar com luva (quem responde: usuário; bloqueia: requisitos R9 e R10; desde 2026-09-24)
 - [ ] Material das peças de calor e sol: PETG com teste de exposição ou outra forma de imprimir ASA (quem responde: usuário; bloqueia: viabilidade do suporte; desde 2026-09-24)
 - [ ] Validar o suporte de celular v2 olhando a peça apresentada nos programas (quem responde: usuário; bloqueia: qualquer avanço de maturidade do suporte; desde 2026-09-24)
-- [ ] Letreiro FAMÍLIA v2: largura máxima na mesa e se o vermelho é comum ou translúcido (quem responde: usuário; bloqueia: parâmetros de tamanho e o efeito de coração translúcido; desde 2026-09-25)
+- [x] Letreiro FAMÍLIA v2: largura máxima na mesa e se o vermelho é comum ou translúcido (quem responde: usuário; bloqueia: parâmetros de tamanho e o efeito de coração translúcido; desde 2026-09-25; resolvida em 2026-09-25)
 - [x] Bambu Studio: responder ao diálogo "Restaurar" do projeto v2 não salvo, aberto no notebook (quem responde: usuário; bloqueia: novo projeto no Bambu; desde 2026-09-25; resolvida em 2026-09-25)
 - [x] Definir cópia de segurança do cofre local (por exemplo, no OneDrive) (quem responde: usuário; desde 2026-09-25; resolvida em 2026-09-25)
 
