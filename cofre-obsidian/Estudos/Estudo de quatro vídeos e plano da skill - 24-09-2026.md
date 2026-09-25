@@ -1,3 +1,9 @@
+---
+tipo: estudo
+status: ativo
+data: 2026-09-24
+resumo: Estudo de quatro vídeos de referência e o plano que originou a skill ideia-para-peca-3d.
+---
 # Estudo de quatro vídeos e plano da skill de design (24/09/2026)
 
 > Regra do projeto: uso e cunho pessoal. Fontes de terceiros: aqui só há resumos próprios e links. O que vem dos vídeos **não foi validado por teste**, salvo onde indicado. Texto produzido com apoio de IA, aguardando revisão humana.

@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, regra, projeto]
 data: 2026-09-24
+tipo: regra
+status: ativo
+resumo: Regra do projeto: atividade pessoal, para ajudar a filha, sem vínculo institucional; dados da família só o mínimo e fora do repositório.
 ---
 # Regra do projeto: uso e cunho pessoal
 

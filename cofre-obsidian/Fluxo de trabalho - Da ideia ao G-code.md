@@ -2,6 +2,10 @@
 tags: [impressao-3d, fluxo]
 criado: 2026-09-24
 atualizado: 2026-09-24
+tipo: guia
+status: ativo
+data: 2026-09-24
+resumo: Fluxo do projeto da ideia ao G-code (modelar, verificar, exportar e fatiar); detalhes no registro da Fase 3.
 ---
 # Fluxo de trabalho - Da ideia ao G-code
 Voltar ao [[Impressão 3D com IA - MOC]].

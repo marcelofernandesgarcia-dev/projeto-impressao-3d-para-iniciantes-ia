@@ -3,6 +3,9 @@ tags: [impressao-3d, estudo, videos]
 criado: 2026-09-24
 atualizado: 2026-09-24
 status: para-validacao
+tipo: estudo
+data: 2026-09-24
+resumo: Aprendizados de vídeos de referência sobre letreiros e OpenSCAD; as transcrições são legendas automáticas e os valores citados não foram confirmados por fonte oficial.
 ---
 # Vídeos de referência: aprendizados e integração
 Índice: [[Impressão 3D com IA - MOC]] · Plano: [[Plano de Ação - Impressão 3D]] · Licença: [[Licenciamento e venda de modelos 3D]] · Biblioteca: [[Registro - Fase 4 - Biblioteca de módulos]]

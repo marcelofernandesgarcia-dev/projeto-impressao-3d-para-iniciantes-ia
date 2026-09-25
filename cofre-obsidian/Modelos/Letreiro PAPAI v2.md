@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, modelo, letreiro]
 data: 2026-09-24
+tipo: modelo
+status: ativo
+resumo: Letreiro PAPAI v2, duas cores: a frase sobreposta à palavra PAPAI; evolução do Letreiro PAPAI, que foi mantido.
 ---
 # Letreiro PAPAI v2 (duas cores, em pé)
 

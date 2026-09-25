@@ -2,6 +2,9 @@
 tags: [impressao-3d, biblioteca, modulo]
 criado: 2026-09-24
 status: testado-sem-impressao-real
+tipo: biblioteca
+data: 2026-09-24
+resumo: Encaixe para unir peças. Eixo em +z, base em z = 0. Imprime sem suporte com o eixo na vertical.
 ---
 # Módulos pino e soquete
 Índice: [[Impressão 3D com IA - MOC]] · Registro: [[Registro - Fase 4 - Biblioteca de módulos]] · Código: lib/ no repositório (docs/biblioteca.md).

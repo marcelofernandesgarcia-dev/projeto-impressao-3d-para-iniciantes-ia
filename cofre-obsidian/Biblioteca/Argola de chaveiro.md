@@ -2,6 +2,9 @@
 tags: [impressao-3d, biblioteca, modulo]
 criado: 2026-09-24
 status: testado-sem-impressao-real
+tipo: biblioteca
+data: 2026-09-24
+resumo: Argola plana para chaveiro, centrada em (0, 0). Imprime deitada, sem suporte.
 ---
 # Módulo argola_chaveiro
 Índice: [[Impressão 3D com IA - MOC]] · Registro: [[Registro - Fase 4 - Biblioteca de módulos]] · Código: lib/ no repositório (docs/biblioteca.md).

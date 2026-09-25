@@ -2,6 +2,9 @@
 tags: [impressao-3d, biblioteca, modulo]
 criado: 2026-09-24
 status: testado-sem-impressao-real
+tipo: biblioteca
+data: 2026-09-24
+resumo: Moldura com abertura, aba de apoio e rebaixo para o painel. Face frontal em z = 0 (sobre a mesa); o rebaixo abre para cima; chanfro de 45° na borda inferior. Sem suporte.
 ---
 # Módulo moldura
 Índice: [[Impressão 3D com IA - MOC]] · Registro: [[Registro - Fase 4 - Biblioteca de módulos]] · Código: lib/ no repositório (docs/biblioteca.md).

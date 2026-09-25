@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, skill, design]
 data: 2026-09-24
+tipo: skill
+status: ativo
+resumo: Skill que transforma ideias e referências do usuário em peça 3D fiel à intenção e imprimível: entender, classificar, alternativas, verificar, comparar e registrar.
 ---
 # Skill ideia-para-peca-3d
 

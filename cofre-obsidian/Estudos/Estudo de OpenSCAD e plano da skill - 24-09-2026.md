@@ -1,3 +1,9 @@
+---
+tipo: estudo
+status: ativo
+data: 2026-09-24
+resumo: Estudo de vídeos sobre OpenSCAD, teste do PythonSCAD e plano da skill openscad-parametrico (versão 3).
+---
 # Estudo de OpenSCAD e plano da skill `openscad-parametrico` (24/09/2026, versão 3)
 
 > Regra do projeto: uso e cunho pessoal. Fontes de terceiros: só resumos próprios e links. O que vem dos vídeos **não foi validado por teste** (exceto o teste do PythonSCAD, feito aqui). Texto produzido com apoio de IA, aguardando revisão humana.

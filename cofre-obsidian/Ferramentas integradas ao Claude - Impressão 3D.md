@@ -2,6 +2,10 @@
 tags: [impressao-3d, ferramentas]
 criado: 2026-09-24
 atualizado: 2026-09-24
+tipo: guia
+status: ativo
+data: 2026-09-24
+resumo: Nenhum MCP de OpenSCAD nesta fase. O Claude Code chama o executável pelo terminal: menos dependências e nenhum código de terceiros.
 ---
 # Ferramentas integradas ao Claude - Impressão 3D
 Voltar ao [[Impressão 3D com IA - MOC]].

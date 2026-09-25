@@ -12,9 +12,9 @@ arquivos: [gemini-1-dois-coracoes.jpg, gemini-2-argola.jpg, gemini-3-coracao-e-b
 ---
 # Três referências geradas por IA (Gemini) para o letreiro FAMÍLIA
 
-![[2026-09-24_gemini-familia/gemini-1-dois-coracoes.jpg]]
-![[2026-09-24_gemini-familia/gemini-2-argola.jpg]]
-![[2026-09-24_gemini-familia/gemini-3-coracao-e-base.jpg]]
+![[gemini-1-dois-coracoes.jpg]]
+![[gemini-2-argola.jpg]]
+![[gemini-3-coracao-e-base.jpg]]
 
 **Origem:** imagens geradas por IA (Gemini), enviadas pelo usuário como inspiração. **Recebida:** 2026-09-24 20:45 (horário de Brasília). **Direitos:** incertos (imagem gerada por IA); só referência, uso pessoal, sem redistribuição.
 **Modelos relacionados:** [[Letreiro FAMÍLIA]].

@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, modelo, suporte, moto]
 data: 2026-09-24
+tipo: modelo
+status: ativo
+resumo: Suporte de celular para moto v2 (garras, trava por parafuso M4 e canal da cinta): M2, C3, aprovado no ciclo, nunca impresso; validação do usuário pendente.
 ---
 # Suporte de celular para moto v2
 

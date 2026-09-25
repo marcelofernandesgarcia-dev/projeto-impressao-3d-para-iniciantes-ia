@@ -1,6 +1,10 @@
 ---
 tags: [impressao-3d, plano]
 criado: 2026-09-24
+tipo: plano
+status: ativo
+data: 2026-09-24
+resumo: Plano de ação do projeto Impressão 3D com IA (fases e escopo); regra: só designs genéricos criados por nós.
 ---
 # Plano de Ação - Impressão 3D
 Voltar ao [[Impressão 3D com IA - MOC]].

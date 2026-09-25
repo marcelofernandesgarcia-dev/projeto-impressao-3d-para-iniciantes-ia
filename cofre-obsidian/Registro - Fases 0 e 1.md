@@ -1,6 +1,10 @@
 ---
 tags: [impressao-3d, registro]
 criado: 2026-09-24
+tipo: registro
+status: ativo
+data: 2026-09-24
+resumo: Fases 0 e 1: ambiente e base do projeto (OpenSCAD 2025.09.23 como padrão e 2021.01 como reserva).
 ---
 # Registro - Fases 0 e 1 (24/09/2026)
 Voltar ao [[Impressão 3D com IA - MOC]] · [[Plano de Ação - Impressão 3D]].

@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, regra, validacao]
 data: 2026-09-24
+tipo: regra
+status: ativo
+resumo: Regra do usuário de 24/09/2026: depois de analisar um produto, perguntar se a peça deve ser apresentada no OpenSCAD e no Bambu Studio para ele validar; só com sim explícito.
 ---
 # Regra: validar antes de apresentar nos programas
 

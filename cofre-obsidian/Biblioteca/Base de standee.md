@@ -2,6 +2,9 @@
 tags: [impressao-3d, biblioteca, modulo]
 criado: 2026-09-24
 status: testado-sem-impressao-real
+tipo: biblioteca
+data: 2026-09-24
+resumo: Bloco com ranhura para chapa em pé. A ranhura abre para cima, com paredes nas pontas.
 ---
 # Módulo base_standee
 Índice: [[Impressão 3D com IA - MOC]] · Registro: [[Registro - Fase 4 - Biblioteca de módulos]] · Código: lib/ no repositório (docs/biblioteca.md).

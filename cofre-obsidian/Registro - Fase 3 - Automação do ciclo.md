@@ -2,6 +2,9 @@
 tags: [impressao-3d, registro, automacao]
 criado: 2026-09-24
 status: concluida
+tipo: registro
+data: 2026-09-24
+resumo: scripts/ciclo.py: gera STL e PNG, mede pelo resumo JSON do OpenSCAD, confere volume de 180 mm e medidas esperadas, grava stl/manifesto.json. Códigos de saída: 0 ok, 1 reprovado, 2 uso/configuração, 3...
 ---
 # Registro - Fase 3: automação do ciclo
 Voltar ao [[Impressão 3D com IA - MOC]] · [[Plano de Ação - Impressão 3D]] · anterior: [[Registro - Fases 0 e 1]] · modelo: [[Placa de teste]]

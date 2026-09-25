@@ -2,6 +2,9 @@
 tags: [impressao-3d, modelo, calibracao]
 criado: 2026-09-24
 status: preparado-nao-executado
+tipo: modelo
+data: 2026-09-24
+resumo: Duas placas de 82 x 26 mm que imprimem deitadas, sem suporte, para descobrir qual folga faz um pino de 5 mm entrar no furo sem ficar frouxo.
 ---
 # Calibração de folga
 Índice: [[Impressão 3D com IA - MOC]] · Registro: [[Registro - Fase 4b - Calibração e análise de STL]] · Módulos: [[Encaixe pino e soquete]]

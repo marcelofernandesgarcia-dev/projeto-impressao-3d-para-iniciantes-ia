@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, registro, ebook, banco-de-dados]
 data: 2026-09-24
+tipo: registro
+status: ativo
+resumo: Banco de dados SQLite do ebook do projeto (capítulos, lições, medições, erros); detalhes e comandos em ebook/README.md; atividade pessoal.
 ---
 # Registro: banco de dados do ebook
 

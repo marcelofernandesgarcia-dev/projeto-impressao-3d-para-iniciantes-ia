@@ -12,7 +12,7 @@ arquivos: [rascunho-papai.png]
 ---
 # Rascunho do letreiro PAPAI
 
-![[2026-09-24_rascunho-papai/rascunho-papai.png]]
+![[rascunho-papai.png]]
 
 **Origem:** obra do autor (rascunho manuscrito fotografado). **Recebida:** 2026-09-24 16:28 (horário de Brasília). **Direitos:** obra original do usuário; uso pessoal.
 **Modelos relacionados:** [[Letreiro PAPAI]], [[Letreiro PAPAI v2]].

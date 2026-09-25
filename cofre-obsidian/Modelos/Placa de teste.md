@@ -2,6 +2,9 @@
 tags: [impressao-3d, modelo]
 criado: 2026-09-24
 status: modelado-e-verificado
+tipo: modelo
+data: 2026-09-24
+resumo: Placa de identificação paramétrica com texto "TESTE" em relevo e dois furos escareados para parafuso M4. Primeiro modelo do projeto (Fase 2).
 ---
 # Placa de teste
 Índice: [[Impressão 3D com IA - MOC]] · Plano: [[Plano de Ação - Impressão 3D]] · Impressora: [[Bambu Lab A1 mini - Restrições de projeto]]

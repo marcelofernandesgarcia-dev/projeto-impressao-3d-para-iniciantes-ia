@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, skill, openscad]
 data: 2026-09-24
+tipo: skill
+status: ativo
+resumo: Skill para escrever, depurar e verificar modelos OpenSCAD paramétricos; OpenSCAD como motor padrão e PythonSCAD como opção.
 ---
 # Skill openscad-parametrico
 

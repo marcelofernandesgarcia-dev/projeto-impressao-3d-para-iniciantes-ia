@@ -12,7 +12,7 @@ arquivos: [rascunho-familia.png]
 ---
 # Rascunho do letreiro FAMÍLIA (três variações)
 
-![[2026-09-24_rascunho-familia/rascunho-familia.png]]
+![[rascunho-familia.png]]
 
 **Origem:** obra do autor (rascunho manuscrito fotografado). **Recebida:** 2026-09-24 20:24 (horário de Brasília). **Direitos:** obra original do usuário; uso pessoal.
 **Modelos relacionados:** [[Letreiro FAMÍLIA]].

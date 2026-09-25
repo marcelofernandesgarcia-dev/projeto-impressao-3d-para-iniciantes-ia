@@ -2,6 +2,9 @@
 tags: [impressao-3d, modelo]
 criado: 2026-09-24
 status: modelado-e-verificado
+tipo: modelo
+data: 2026-09-24
+resumo: Placa de 300 x 50 x 8 mm dividida em A e B por meia-junta com 2 pinos e soquetes. Cada metade cabe nos 180 mm do A1 mini mesmo com a peça montada maior que isso.
 ---
 # Placa dividida (300 mm em duas metades)
 Índice: [[Impressão 3D com IA - MOC]] · Módulos: [[Encaixe pino e soquete]] · Registro: [[Registro - Fase 4 - Biblioteca de módulos]]

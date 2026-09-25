@@ -1,0 +1,22 @@
+---
+tipo: decisoes
+status: ativo
+data: 2026-09-25
+resumo: Registro datado das decisões do projeto 3D, com o motivo, quem decidiu e a fonte; acrescentar com scripts/cofre.py decisao.
+fonte: mensagens do usuário na sessão do projeto 3D em 24 e 25/09/2026 e notas do cofre
+---
+# Decisões do projeto
+
+Acrescente com `python scripts/cofre.py decisao "texto" --motivo "..." --quem usuario --fonte "nota"`. Nada aqui é decisão do assistente sem constar quem decidiu.
+
+| Data | Decisão | Motivo | Quem | Fonte |
+|---|---|---|---|---|
+| 2026-09-24 | Projeto 3D é de uso e cunho pessoal, separado das atividades profissionais | ajudar a filha; evitar mistura com o trabalho | usuario | [[Regra do projeto - Uso pessoal]] |
+| 2026-09-24 | OpenSCAD segue como motor padrão; PythonSCAD só como opção | teste mostrou geometria igual sem ganho comprovado | usuario | [[Estudo de OpenSCAD e plano da skill - 24-09-2026]] |
+| 2026-09-24 | Criar a skill openscad-parametrico com 12 funcionalidades e piloto de suporte de celular para moto | estudo dos vídeos de OpenSCAD | usuario | [[Skill openscad-parametrico]] |
+| 2026-09-24 | Celular do piloto: Galaxy A57 com capa robusta; cinta de 25 mm; guidão de 22 mm como valor de teste | dados informados pelo usuário (guidão ajustado de 45 para 22 mm em teste) | usuario | [[Suporte de celular para moto v2]] |
+| 2026-09-24 | Aprovar F0 a F3 do estudo de uso e viabilidade (maturidade, skill, catálogo de componentes, verificação espacial) | o suporte passou no ciclo de fabricação e não prendia o celular | usuario | [[Registro - F0 a F3 - Uso e viabilidade]] |
+| 2026-09-24 | Depois de analisar um produto, perguntar se deve apresentá-lo nos programas; só abrir com sim explícito | a validação da peça é do usuário | usuario | [[Regra - Validar antes de apresentar nos programas]] |
+| 2026-09-25 | Arquivar rascunhos, desenhos e imagens do usuário no cofre local, com metadados; imagens fora do Git | o rascunho do FAMÍLIA não estava arquivado | usuario | [[00 Índice de referências]] |
+| 2026-09-25 | Usar o cofre como memória principal: menos tokens, busca rápida, conversas curtas, proibido alucinar; aprovar o plano e seguir as etapas sem perguntar | conversas longas gastam tokens e favorecem erro | usuario | [[Plano - Cofre como memória do projeto]] |
+| 2026-09-25 | Letreiro FAMÍLIA v2: o que diferiu foi posição e proporção; fica na mesa; entram base redonda e coração translúcido; filamentos vermelho e preto | resposta às dúvidas do assistente | usuario | [[Letreiro FAMÍLIA]] |

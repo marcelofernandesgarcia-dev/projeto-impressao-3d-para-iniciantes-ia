@@ -2,6 +2,9 @@
 tags: [impressao-3d, registro, biblioteca]
 criado: 2026-09-24
 status: concluida
+tipo: registro
+data: 2026-09-24
+resumo: Biblioteca de módulos paramétricos: texto em relevo, argola de chaveiro, moldura, base de standee e encaixe pino e soquete.
 ---
 # Registro - Fase 4: biblioteca própria
 Voltar ao [[Impressão 3D com IA - MOC]] · [[Plano de Ação - Impressão 3D]] · anterior: [[Registro - Fase 3 - Automação do ciclo]]

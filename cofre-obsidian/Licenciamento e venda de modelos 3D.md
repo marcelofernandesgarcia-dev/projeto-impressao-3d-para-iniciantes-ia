@@ -2,6 +2,9 @@
 tags: [impressao-3d, licenca]
 criado: 2026-09-24
 status: a-preencher-na-fase-0
+tipo: guia
+data: 2026-09-24
+resumo: Questões de licenciamento e venda de modelos 3D: cobrar pelo arquivo, uso pessoal x comercial, modificação, redistribuição e atribuição.
 ---
 # Licenciamento e venda de modelos 3D
 Voltar ao [[Impressão 3D com IA - MOC]].

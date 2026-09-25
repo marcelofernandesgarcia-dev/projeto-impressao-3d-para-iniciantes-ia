@@ -2,6 +2,9 @@
 tags: [impressao-3d, biblioteca, modulo]
 criado: 2026-09-24
 status: testado-sem-impressao-real
+tipo: biblioteca
+data: 2026-09-24
+resumo: Texto em relevo com as letras fundidas em uma peça só (técnica de letreiro multipartes dos vídeos de referência, feita por código).
 ---
 # Módulo texto_unido
 Índice: [[Impressão 3D com IA - MOC]] · Registro: [[Registro - Fase 4b - Calibração e análise de STL]] · Relacionado: [[Texto em relevo]]

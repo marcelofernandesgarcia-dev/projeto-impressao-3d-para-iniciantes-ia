@@ -2,6 +2,9 @@
 tags: [impressao-3d, modelo, letreiro]
 criado: 2026-09-24
 status: modelado-e-verificado-nao-impresso
+tipo: modelo
+data: 2026-09-24
+resumo: Primeiro letreiro do projeto, feito de um rascunho do usuário: PAPAI grande e "é fo#a!" menor, emendada na base à direita. Texto confirmado pelo usuário como PAPAI (a mensagem trazia "PAPSA").
 ---
 # Letreiro "PAPAI é fo#a!"
 Índice: [[Impressão 3D com IA - MOC]] · Módulo: [[Texto unido]] · Registro: [[Registro - Fase 4b - Calibração e análise de STL]] · Estudo: [[Vídeos de referência - 24-09-2026]]

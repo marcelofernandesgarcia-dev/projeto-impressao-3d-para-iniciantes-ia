@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, estudo, usabilidade, viabilidade]
 data: 2026-09-24
+tipo: estudo
+status: ativo
+resumo: Estudo de uso, análise espacial e viabilidade de peças 3D: diagnóstico, teste de retenção, 12 temas, categorias de peça e plano de fases F0 a F8.
 ---
 # Estudo de uso e viabilidade de peças 3D - 24-09-2026
 

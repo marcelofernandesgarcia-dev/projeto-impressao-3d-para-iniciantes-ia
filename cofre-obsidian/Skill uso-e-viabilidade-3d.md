@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, skill, uso, viabilidade]
 data: 2026-09-24
+tipo: skill
+status: ativo
+resumo: Skill que planeja e verifica peças pelo uso real: contexto, requisitos, criticidade, maturidade e verificação espacial.
 ---
 # Skill uso-e-viabilidade-3d
 

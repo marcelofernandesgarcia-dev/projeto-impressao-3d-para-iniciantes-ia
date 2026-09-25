@@ -2,6 +2,9 @@
 tags: [impressao-3d, moc, projeto]
 criado: 2026-09-24
 status: planejamento
+tipo: indice
+data: 2026-09-24
+resumo: Índice do projeto pessoal Impressão 3D com IA: aprender modelagem 3D por código, automatizar o ciclo e dar materialidade aos desenhos da filha; impressora alvo Bambu Lab A1 mini.
 ---
 # Impressão 3D com IA - MOC
 

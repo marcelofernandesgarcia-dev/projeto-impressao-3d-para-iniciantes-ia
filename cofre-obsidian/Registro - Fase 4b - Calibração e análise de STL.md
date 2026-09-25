@@ -2,6 +2,9 @@
 tags: [impressao-3d, registro]
 criado: 2026-09-24
 status: concluida
+tipo: registro
+data: 2026-09-24
+resumo: Fase 4b: calibração de folga e análise de STL externo; a folga fica no modelo ou na compensação do fatiador, documentada.
 ---
 # Registro - Fase 4b
 Voltar ao [[Impressão 3D com IA - MOC]] · [[Plano de Ação - Impressão 3D]] · anterior: [[Registro - Fase 4 - Biblioteca de módulos]] · origem: [[Vídeos de referência - 24-09-2026]]

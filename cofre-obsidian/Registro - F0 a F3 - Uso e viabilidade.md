@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, registro, verificacao-espacial, maturidade]
 data: 2026-09-24
+tipo: registro
+status: ativo
+resumo: Execução das fases F0 a F3 do estudo de uso e viabilidade: maturidade, skill, catálogo de componentes e verificação espacial; o ciclo reprova o suporte v1 em R1.
 ---
 # Registro - F0 a F3 - Uso e viabilidade
 

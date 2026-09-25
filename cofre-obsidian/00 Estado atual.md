@@ -1,0 +1,44 @@
+---
+tipo: estado
+status: ativo
+data: 2026-09-25
+resumo: Estado atual do projeto 3D em uma página: onde estamos, últimas atividades, próximo passo e mapa de onde está cada coisa. Leia esta nota primeiro ao retomar.
+fonte: repositório impressao-3d (params, config, testes) e notas do cofre; atualizada por scripts/cofre.py checkpoint
+fatos:
+  - maturidade do suporte v2 = M2 <- params/suporte_celular_moto_v2.meta.json#maturidade
+  - criticidade do suporte v2 = C3 <- params/suporte_celular_moto_v2.meta.json#criticidade
+  - maturidade do letreiro FAMÍLIA = M2 <- params/letreiro_familia.meta.json#maturidade
+---
+# Estado atual: Impressão 3D com IA
+
+Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]): aprender e automatizar modelagem 3D por código para uma futura Bambu Lab A1 mini. Índice geral: [[Impressão 3D com IA - MOC]]. Decisões: [[02 Decisões]]. Pendências: [[03 Pendências]].
+
+## Regras vigentes (uma linha cada)
+- Nada de dado institucional; dados da família só o mínimo, nomes reais só em arquivo local (`params/*.local.json`).
+- **Proibido alucinar:** fato do projeto vem de arquivo verificável ou nota com fonte; sem fonte, diga que não localizou. Ver [[Plano - Cofre como memória do projeto]].
+- Depois de analisar um produto, **perguntar** se deve apresentá-lo nos programas ([[Regra - Validar antes de apresentar nos programas]]).
+- Referências do usuário (rascunhos, desenhos, imagens) são arquivadas na hora em `Referências/` ([[00 Índice de referências]]); imagens só no cofre local.
+- Peça funcional só é "produto" com maturidade M4 (C0 e C1) ou M5 (C2 e C3).
+
+## Onde estamos
+- Repositório local `C:\Users\marce\Projetos\impressao-3d`; GitHub privado `marcelofernandesgarcia-dev/projeto-impressao-3d-para-iniciantes-ia`.
+- Ciclo `python scripts/ciclo.py <modelo>` verifica fabricação, maturidade, requisitos de uso e retenção espacial.
+- Todos os modelos estão em **M2** (rascunho geométrico); nada foi impresso. Suporte de celular para moto v2 (C3): [[Suporte de celular para moto v2]]. Letreiro FAMÍLIA (C0): [[Letreiro FAMÍLIA]].
+- Skills do projeto: [[Skill ideia-para-peca-3d]], [[Skill openscad-parametrico]], [[Skill uso-e-viabilidade-3d]] e `acompanhamento-visual` (ritual de telas).
+
+## Últimas atividades
+
+- 2026-09-25 07:04: V0 a V2 do plano do cofre: referencias arquivadas; Estado atual, Indice, Decisoes e Pendencias criados; resumo em todas as notas; scripts/cofre.py (buscar, indice, verificar, metadados, checkpoint, decisao, pendencia) com 33 testes
+
+## Próximo passo
+1. Concluir o plano do cofre (V2 a V7) e abrir conversa nova por fase, retomando por esta nota.
+2. Refazer o letreiro FAMÍLIA (v2) com a proporção extraída do rascunho arquivado; depende das respostas listadas em [[03 Pendências]].
+3. Suporte de celular v2: aguarda a validação do usuário e os dados do componente.
+
+## Onde está cada coisa
+- Código e testes: `scripts/`, `lib/`, `modelos/`, `params/`, `componentes/`, `tests/`. Skills: `.claude/skills/`.
+- Busca no cofre: `python scripts/cofre.py buscar termo`. Índice das notas: [[01 Índice]].
+- Referências arquivadas: `Referências/` (cofre local). Espelho versionado: `cofre-obsidian/` (sem imagens; `scripts/sincronizar_cofre.py`).
+
+## Como ler o cofre (para a IA)
+Ler esta nota e [[03 Pendências]]; depois **buscar** por termo em vez de abrir notas inteiras; conferir números no arquivo de origem; registrar com `checkpoint` ao terminar cada unidade de trabalho.

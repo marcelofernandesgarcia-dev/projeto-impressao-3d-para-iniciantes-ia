@@ -1,6 +1,9 @@
 ---
 tags: [impressao-3d, registro, bambu-studio]
 data: 2026-09-24
+tipo: registro
+status: ativo
+resumo: Laboratório do Bambu Studio 02.08.04.57: seis exercícios com medidas; detalhes em docs/laboratorio-bambu.md.
 ---
 # Registro: laboratório do Bambu Studio
 
