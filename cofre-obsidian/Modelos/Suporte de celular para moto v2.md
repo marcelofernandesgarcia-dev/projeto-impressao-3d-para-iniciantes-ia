@@ -28,3 +28,8 @@ Sem simulação de flexão da capa robusta, encaixe real, vibração, calor, sol
 OpenSCAD: aba `suporte_celular_moto_v2.scad`, F5 e vista de conferência (celular, guidão e parafuso em transparência). Bambu Studio (janela existente, projeto novo, não salvo): berço e apoio como dois objetos; estimativa do fatiador 25,63 m e 77,68 g de filamento, 1 h 42 min de impressão (1 h 50 min no total), PLA padrão, bico 0,4. São estimativas do programa.
 
 Ver [[Skill uso-e-viabilidade-3d]], [[Skill openscad-parametrico]], [[Impressão 3D com IA - MOC]].
+
+## Validação pelo usuário (regra de 24/09/2026)
+- **Apresentação nos programas:** pedida pelo usuário na própria mensagem ("Gere nos programas a nova versão") e feita em 24/09/2026, no OpenSCAD e no Bambu Studio. Vale como "sim" da [[Regra - Validar antes de apresentar nos programas]].
+- **Validação da peça pelo usuário:** **aguardando.** Até o usuário validar olhando a peça, o modelo segue em M2 (rascunho geométrico). Resultado esperado dele: aprovar, pedir ajuste ou reprovar.
+
