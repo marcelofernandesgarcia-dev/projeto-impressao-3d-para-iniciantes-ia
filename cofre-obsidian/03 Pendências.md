@@ -10,11 +10,11 @@ fonte: conversas do projeto 3D em 24 e 25/09/2026 e notas do cofre
 Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `python scripts/cofre.py pendencia --resolver "trecho"`.
 
 ## Do usuário
-- [ ] Posição da câmera, da porta USB e dos botões do Galaxy A57 (medida ou foto) (quem responde: usuário; bloqueia: requisito R5 do suporte; desde 2026-09-24)
-- [ ] Largura real do celular com a capa, diâmetro do guidão medido com paquímetro e espessura da cinta (quem responde: usuário; bloqueia: subir o suporte de M2 para M3; desde 2026-09-24)
-- [ ] Temperatura máxima esperada de uso do suporte e tempo aceitável para instalar e retirar com luva (quem responde: usuário; bloqueia: requisitos R9 e R10; desde 2026-09-24)
-- [ ] Material das peças de calor e sol: PETG com teste de exposição ou outra forma de imprimir ASA (quem responde: usuário; bloqueia: viabilidade do suporte; desde 2026-09-24)
-- [ ] Validar o suporte de celular v2 olhando a peça apresentada nos programas (quem responde: usuário; bloqueia: qualquer avanço de maturidade do suporte; desde 2026-09-24)
+- [x] Posição da câmera, da porta USB e dos botões do Galaxy A57 (medida ou foto) (quem responde: usuário; bloqueia: requisito R5 do suporte; desde 2026-09-24; resolvida em 2026-09-25)
+- [x] Largura real do celular com a capa, diâmetro do guidão medido com paquímetro e espessura da cinta (quem responde: usuário; bloqueia: subir o suporte de M2 para M3; desde 2026-09-24; resolvida em 2026-09-25)
+- [x] Temperatura máxima esperada de uso do suporte e tempo aceitável para instalar e retirar com luva (quem responde: usuário; bloqueia: requisitos R9 e R10; desde 2026-09-24; resolvida em 2026-09-25)
+- [x] Material das peças de calor e sol: PETG com teste de exposição ou outra forma de imprimir ASA (quem responde: usuário; bloqueia: viabilidade do suporte; desde 2026-09-24; resolvida em 2026-09-25)
+- [x] Validar o suporte de celular v2 olhando a peça apresentada nos programas (quem responde: usuário; bloqueia: qualquer avanço de maturidade do suporte; desde 2026-09-24; resolvida em 2026-09-25)
 - [x] Letreiro FAMÍLIA v2: largura máxima na mesa e se o vermelho é comum ou translúcido (quem responde: usuário; bloqueia: parâmetros de tamanho e o efeito de coração translúcido; desde 2026-09-25; resolvida em 2026-09-25)
 - [x] Bambu Studio: responder ao diálogo "Restaurar" do projeto v2 não salvo, aberto no notebook (quem responde: usuário; bloqueia: novo projeto no Bambu; desde 2026-09-25; resolvida em 2026-09-25)
 - [x] Definir cópia de segurança do cofre local (por exemplo, no OneDrive) (quem responde: usuário; desde 2026-09-25; resolvida em 2026-09-25)

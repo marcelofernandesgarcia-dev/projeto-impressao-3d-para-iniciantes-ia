@@ -23,11 +23,12 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 ## Onde estamos
 - Repositório local `C:\Users\marce\Projetos\impressao-3d`; GitHub privado `marcelofernandesgarcia-dev/projeto-impressao-3d-para-iniciantes-ia`.
 - Ciclo `python scripts/ciclo.py <modelo>` verifica fabricação, maturidade, requisitos de uso e retenção espacial.
-- Todos os modelos estão em **M2** (rascunho geométrico); nada foi impresso. Suporte de celular para moto v2 (C3): [[Suporte de celular para moto v2]]. Letreiro FAMÍLIA (C0): [[Letreiro FAMÍLIA]].
+- Todos os modelos estão em **M2** (rascunho geométrico); nada foi impresso. Suporte de celular para moto v2 (C3): **descontinuado** em 2026-09-25 (era teste, sem mais relevância; ver [[02 Decisões]]). Letreiro FAMÍLIA (C0): [[Letreiro FAMÍLIA]].
 - Skills do projeto: [[Skill ideia-para-peca-3d]], [[Skill openscad-parametrico]], [[Skill uso-e-viabilidade-3d]] e `acompanhamento-visual` (ritual de telas).
 
 ## Últimas atividades
 
+- 2026-09-25 12:28: Suporte de celular para moto v2 descontinuado por decisão do usuário (era teste); resolvidas as 5 pendências relacionadas em 03 Pendências e atualizado 00 Estado atual e a observação em params/suporte_celular_moto_v2.meta.json; não tratar mais sobre esse suporte
 - 2026-09-25 12:26: Pesquisada a licença da Segoe Script (fonte oficial Microsoft Learn): imprimir/fabricar e vender com a fonte parece permitido, restrição é sobre redistribuir o arquivo da fonte; registrado como decisão do assistente com fonte, pendência marcada resolvida (decisão final de venda continua à parte, por regra do projeto)
 - 2026-09-25 12:24: Letreiro FAMÍLIA v2: mesmo ajuste do B_bloco aplicado ao B_cursiva (coracao_largura 116 para 88mm), por simetria e mesma aritmética (180 - coracao_x 92); ainda sem render/verificação
 - 2026-09-25 12:23: Letreiro FAMÍLIA v2: gravado rascunho em params/letreiro_familia.json (conjunto B_bloco, coracao_largura=88mm = 180 - coracao_x 92, aritmética, não verificado por render); ainda falta: rodar ciclo.py localmente com OpenSCAD para confirmar bounding box real e colisão com os nomes, e o mesmo ajuste falta em B_cursiva (mesmo coracao_x=92, ainda com coracao_largura=116 herdado)
@@ -37,12 +38,10 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 08:43: Backup do cofre criado e enviado ao Drive (976385 B conferidos); causa do conector do Obsidian achada (chave da configuracao recusada com 401); scripts/backup_cofre.py e scripts/verificar_obsidian.py com testes; guia no cofre
 - 2026-09-25 07:13: V7 e fechamento do plano: scripts/medir_sessao.py, Metricas de sessao com linha de base (carga fixa 37007 B para 30465 B); plano V0 a V7 concluido
 - 2026-09-25 07:11: V6: scripts/referencias.py (listar, capturar, registrar, verificar), meta.json com origem_da_ideia e referencias exigidos pelo ciclo, tabela referencia no ebook e etapa 0 na skill ideia-para-peca-3d
-- 2026-09-25 07:06: V3 a V5: protocolo de sessao e regra anti-alucinacao no CLAUDE.md (17302 B para 9257 B), Guia tecnico movido para o cofre sem perda, Regra - Proibido alucinar e 22 fatos verificaveis em 5 notas
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
 2. Refazer o letreiro FAMÍLIA (v2) com a proporção extraída do rascunho arquivado; depende das respostas listadas em [[03 Pendências]].
-3. Suporte de celular v2: aguarda a validação do usuário e os dados do componente.
 
 ## Onde está cada coisa
 - Código e testes: `scripts/`, `lib/`, `modelos/`, `params/`, `componentes/`, `tests/`. Skills: `.claude/skills/`.
