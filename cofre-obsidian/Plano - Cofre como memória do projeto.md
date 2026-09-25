@@ -1,6 +1,6 @@
 ---
 tipo: plano
-status: aprovado em 25/09/2026; V0 concluído; V1 em diante pendentes
+status: aprovado em 25/09/2026; V0 a V7 concluídos; pendências de decisão do usuário (backup do cofre, conector do Obsidian)
 data: 2026-09-25
 resumo: Plano para usar o cofre Obsidian como memória principal do projeto 3D (menos tokens, busca rápida, contexto curto por conversa, sem alucinação), incluindo o arquivamento de referências.
 fonte: pedidos do usuário de 25/09/2026; medições do registro local da sessão (mesma data)
@@ -79,6 +79,14 @@ Carga fixa de arranque abaixo da atual (37 007 B); pico de contexto por conversa
 
 ## 8b. Execução
 - **V0 concluído em 25/09/2026:** 5 imagens (rascunhos PAPAI e FAMÍLIA, 3 referências do Gemini) arquivadas em `Referências/` com hash conferido depois da cópia, 3 notas de metadados e o [[00 Índice de referências]]. Espelho do repositório exclui imagens (`scripts/sincronizar_cofre.py`, com testes); `.gitignore` cobre as extensões. Regras contraditórias ("não guardar") corrigidas no `CLAUDE.md`, na skill `ideia-para-peca-3d` e em `docs/letreiro-familia.md`.
+- **V1 a V7 concluídos em 25/09/2026** (usuário: "prossiga com as próximas etapas sem perguntar"):
+  - V1: `00 Estado atual`, `01 Índice` (gerado), `02 Decisões`, `03 Pendências`; campo `resumo` e metadados em todas as notas (0 erros de verificação).
+  - V2: `scripts/cofre.py` (estado, buscar, indice, verificar, metadados, checkpoint, decisao, pendencia), com testes.
+  - V3: protocolo de sessão no `CLAUDE.md`. V4: `CLAUDE.md` do projeto de 17.302 B para 9.256 B, 11 seções técnicas movidas sem perda para o [[Guia técnico do projeto (movido do CLAUDE.md)]] (conferido linha a linha) e teto de 12.000 B guardado por teste.
+  - V5: [[Regra - Proibido alucinar]]; `fatos:` verificados por script em 5 notas (22 fatos).
+  - V6: `scripts/referencias.py` (listar, capturar, registrar, verificar), `origem_da_ideia` e `referencias` no `meta.json` (o ciclo reprova ideia de rascunho do autor sem referência arquivada), tabela `referencia` no banco do ebook, etapa 0 na skill `ideia-para-peca-3d`.
+  - V7: `scripts/medir_sessao.py`; medições em [[Métricas de sessão]].
+- **Medido (25/09/2026):** carga fixa de arranque de 37.007 B para 30.465 B (CLAUDE.md do projeto de 15.798 B na linha de base, 17.302 B antes do V4, 9.256 B depois). O maior contexto da sessão (965.511 tokens) e as 4 compactações **não mudam numa sessão já longa**: o ganho de contexto vem de abrir conversa nova por fase, retomando pelo Estado atual.
 - **Aprovação do usuário (25/09/2026):** plano aprovado; início pelo V0. As demais decisões (enxugar CLAUDE.md, política de conversas, backup do cofre, conector do Obsidian) seguem a confirmar antes de V4, V3 e V7.
 
 ## 9. Decisões pendentes do usuário

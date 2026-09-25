@@ -103,6 +103,30 @@ def importar_curados(conexao, pasta, resumo):
         resumo["erros"] += 1
 
 
+def importar_referencias(conexao, pasta_cofre, resumo):
+    """Lê as notas de `Referências/` do cofre (só texto; imagens nunca entram no banco) e grava a tabela `referencia`."""
+    pasta = Path(pasta_cofre) / "Referências"
+    resumo.setdefault("referencias", 0)
+    if not pasta.is_dir():
+        return
+    for arquivo in sorted(pasta.rglob("*.md")):
+        try:
+            texto = arquivo.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            resumo["arquivos_ilegiveis"] = resumo.get("arquivos_ilegiveis", 0) + 1
+            continue
+        ref = curadoria.ler_referencia(texto, arquivo.stem, arquivo.relative_to(pasta_cofre).as_posix())
+        if ref is None:
+            continue
+        curadoria.validar_referencia(ref)
+        conexao.execute(
+            "INSERT INTO referencia (nota, titulo, origem, data, direitos, privacidade, fonte_arquivo) VALUES (?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(nota) DO UPDATE SET titulo = excluded.titulo, origem = excluded.origem, data = excluded.data, "
+            "direitos = excluded.direitos, privacidade = excluded.privacidade, fonte_arquivo = excluded.fonte_arquivo",
+            (ref["nota"], ref["titulo"], ref["origem"], ref["data"], ref["direitos"], ref["privacidade"], ref["fonte_arquivo"]))
+        resumo["referencias"] += 1
+
+
 def executar(args):
     config = carregar_json(banco.PASTA / "capitulos.json")
     capitulos = conteudo.validar_capitulos(config["capitulos"])
@@ -116,6 +140,7 @@ def executar(args):
             gravar_capitulos(conexao, capitulos, config.get("publico", "iniciante"))
             importar_notas(conexao, arquivos_de_texto(pastas, config.get("excluir_arquivos", [])), capitulos, resumo)
             importar_curados(conexao, banco.PASTA, resumo)
+            importar_referencias(conexao, pastas[0], resumo)
     finally:
         conexao.close()
     return resumo
@@ -137,7 +162,7 @@ def principal(argv=None):
         print(f"ERRO: {erro}", file=sys.stderr)
         return ERRO_BANCO
     log.info("importação concluída", extra={"contexto": {**resumo, "correlacao_execucao": correlacao}})
-    print("Importado: {licoes} seções, {medicoes} medições, {erros} erros e correções.".format(**resumo))
+    print("Importado: {licoes} seções, {medicoes} medições, {erros} erros e correções, {referencias} referências.".format(**resumo))
     if resumo["secoes_barradas"]:
         print(f"Atenção: {resumo['secoes_barradas']} trecho(s) com dado pessoal (CPF ou e-mail) não foram importados.", file=sys.stderr)
     return OK

@@ -5,6 +5,7 @@ data: 2026-09-24
 recebida: 2026-09-24 20:45 (horário de Brasília)
 resumo: Três referências geradas por IA (Gemini) para o letreiro FAMÍLIA; imagens geradas por IA (Gemini), enviadas pelo usuário como inspiração.
 fonte: mensagem do usuário na sessão do projeto 3D; recuperada do registro local em 2026-09-25
+origem: imagem_de_ia
 autor: imagens geradas por IA (Gemini), enviadas pelo usuário como inspiração
 direitos: incertos (imagem gerada por IA); só referência, uso pessoal, sem redistribuição
 privacidade: mostra os quatro nomes de familiares, com o primeiro grafado diferente do informado ao projeto; não versionar no Git

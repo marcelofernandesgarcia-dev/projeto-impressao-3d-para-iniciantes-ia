@@ -77,6 +77,17 @@ CREATE TABLE IF NOT EXISTS fonte (
     observacao TEXT
 );
 
+CREATE TABLE IF NOT EXISTS referencia (
+    id            INTEGER PRIMARY KEY,
+    nota          TEXT NOT NULL UNIQUE,
+    titulo        TEXT NOT NULL,
+    origem        TEXT NOT NULL CHECK (origem IN ('obra_do_autor', 'imagem_de_ia', 'terceiros')),
+    data          TEXT NOT NULL CHECK (data GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    direitos      TEXT NOT NULL,
+    privacidade   TEXT NOT NULL,
+    fonte_arquivo TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS pendencia (
     id         INTEGER PRIMARY KEY,
     descricao  TEXT NOT NULL,

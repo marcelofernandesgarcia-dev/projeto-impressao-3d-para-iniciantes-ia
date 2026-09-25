@@ -14,6 +14,14 @@ Ajuste numérico simples de um modelo que o usuário já aprovou (mude o parâme
 
 ## Fluxo (não pular etapas)
 
+### 0. Arquivar a referência (na hora, antes de qualquer análise)
+Todo rascunho, desenho, ideia ou imagem que o usuário enviar vai para o cofre **agora**; a imagem do chat só existe no registro local da sessão.
+1. Ache a imagem: `python scripts/referencias.py listar --sessao <id da sessão do projeto 3D> --ultimas 5` (o id é obrigatório; só essa sessão é lida).
+2. Arquive: `python scripts/referencias.py capturar --sessao <id> --linha N --slug nome-curto --titulo "..." --origem obra_do_autor|imagem_de_ia|terceiros --descricao "só o que a imagem mostra"` (ou `registrar --arquivo` para um arquivo em disco).
+3. Descreva **só o que se vê** e marque "a confirmar pelo autor". Proporções e medidas tiradas da imagem são **estimativas sem escala**.
+4. No `params/<modelo>.meta.json` do modelo, `origem_da_ideia` e `referencias` (nomes das notas). Ideia vinda de `rascunho_do_autor` ou `imagem_de_ia` **sem referência arquivada reprova o ciclo**.
+5. Imagens ficam só no cofre local; sincronize com `python scripts/sincronizar_cofre.py` (o espelho do repositório exclui imagens).
+
 ### 1. Entender (antes de criar qualquer arquivo)
 - Descreva a referência **elemento por elemento** e separe o que é **estrutural** (segura a peça) do que é **decorativo** (dá caráter): estilo da letra, volume, acabamento, posição, cor.
 - Se houver mais de uma referência (rascunho e imagem de IA, por exemplo), diga qual manda em cada aspecto e onde elas divergem.

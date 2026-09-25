@@ -2,5 +2,10 @@
   "maturidade": "M2",
   "criticidade": "C0",
   "apresentado_como": "rascunho",
-  "observacao": "Ciclo de fabricação aprovado; nunca impresso; função ou fidelidade não validadas em uso."
+  "observacao": "Ciclo de fabricação aprovado; nunca impresso; função ou fidelidade não validadas em uso.",
+  "origem_da_ideia": "rascunho_do_autor",
+  "referencias": [
+    "Rascunho FAMÍLIA (autor)",
+    "Referências Gemini FAMÍLIA (IA)"
+  ]
 }

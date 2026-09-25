@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import componentes  # noqa: E402
 import espacial  # noqa: E402
 import malha  # noqa: E402
+import referencias  # noqa: E402
 import regras  # noqa: E402
 import requisitos as requisitos_mod  # noqa: E402
 
@@ -259,6 +260,10 @@ def verificar_meta(cfg, modelo):
                                              "criticidade (C0 a C3) do modelo")
     tabela = cfg.get("maturidade", {}).get("produto_minimo")
     regras.validar_tabela_produto_minimo(tabela)
+    faltando = [n for n in meta.get("referencias", []) if not referencias.nota_arquivada(n, RAIZ)]
+    if faltando:
+        return meta, regras.Resultado(False, "referência(s) não arquivada(s) no cofre: " + ", ".join(faltando)
+                                      + " (arquive com scripts/referencias.py)")
     return meta, regras.rotulo_permitido(meta, tabela)
 
 

@@ -279,6 +279,7 @@ MATURIDADES = {
 }
 CRITICIDADES = ("C0", "C1", "C2", "C3")
 APRESENTACOES = ("rascunho", "conceito", "prototipo", "produto")
+ORIGENS_DA_IDEIA = ("rascunho_do_autor", "imagem_de_ia", "descricao", "proprio", "catalogo")
 
 
 def validar_tabela_produto_minimo(tabela):
@@ -308,6 +309,15 @@ def normalizar_meta(valor):
     apresentado = valor.get("apresentado_como", "rascunho")
     if apresentado not in APRESENTACOES:
         raise ErroConfiguracao(f"apresentado_como inválido {apresentado!r}; use {', '.join(APRESENTACOES)}")
+    origem = valor.get("origem_da_ideia")
+    if origem is not None and origem not in ORIGENS_DA_IDEIA:
+        raise ErroConfiguracao(f"origem_da_ideia inválida {origem!r}; use {', '.join(ORIGENS_DA_IDEIA)}")
+    referencias = valor.get("referencias", [])
+    if not isinstance(referencias, list) or any(not isinstance(x, str) or not x.strip() for x in referencias):
+        raise ErroConfiguracao("'referencias' deve ser uma lista de nomes de notas arquivadas em Referências")
+    if origem in ("rascunho_do_autor", "imagem_de_ia") and not referencias:
+        raise ErroConfiguracao(f"origem_da_ideia '{origem}' exige 'referencias': arquive o rascunho ou a imagem no cofre "
+                               "(scripts/referencias.py) e cite a nota")
     return {**valor, "apresentado_como": apresentado}
 
 

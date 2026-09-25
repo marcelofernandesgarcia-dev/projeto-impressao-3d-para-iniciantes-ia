@@ -5,6 +5,7 @@ data: 2026-09-24
 recebida: 2026-09-24 20:24 (horário de Brasília)
 resumo: Rascunho do letreiro FAMÍLIA (três variações); obra do autor (rascunho manuscrito fotografado).
 fonte: mensagem do usuário na sessão do projeto 3D; recuperada do registro local em 2026-09-25
+origem: obra_do_autor
 autor: obra do autor (rascunho manuscrito fotografado)
 direitos: obra original do usuário; uso pessoal
 privacidade: contém os quatro nomes reais de familiares, manuscritos; não versionar no Git

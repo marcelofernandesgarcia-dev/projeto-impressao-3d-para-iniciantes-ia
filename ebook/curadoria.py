@@ -30,6 +30,32 @@ def validar_medicao(m):
     return m
 
 
+ORIGENS_DE_REFERENCIA = ("obra_do_autor", "imagem_de_ia", "terceiros")
+
+
+def validar_referencia(r):
+    """Uma referência arquivada precisa de nota, título, origem válida, data, direitos, privacidade e arquivo de origem."""
+    for campo in ("nota", "titulo", "origem", "data", "direitos", "privacidade", "fonte_arquivo"):
+        if not str(r.get(campo, "")).strip():
+            raise ErroConteudo(f"referência sem o campo '{campo}': {r.get('nota', r)}")
+    if r["origem"] not in ORIGENS_DE_REFERENCIA:
+        raise ErroConteudo(f"origem de referência inválida '{r['origem']}' em '{r['nota']}'")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(r["data"])):
+        raise ErroConteudo(f"data deve ser AAAA-MM-DD em '{r['nota']}'")
+    return r
+
+
+def ler_referencia(texto, nota, fonte_arquivo):
+    """Extrai os metadados de uma nota de referência (frontmatter simples) e o título (primeiro '# ')."""
+    quadro = texto.split("\n---")[0]
+    if "tipo: referencia" not in quadro:
+        return None
+    campos = dict(re.findall(r"^([a-z_]+):\s*(.+)$", quadro, flags=re.MULTILINE))
+    titulo = next((l[2:].strip() for l in texto.split("\n") if l.startswith("# ")), nota)
+    return {"nota": nota, "titulo": titulo, "origem": campos.get("origem", ""), "data": campos.get("data", ""),
+            "direitos": campos.get("direitos", ""), "privacidade": campos.get("privacidade", ""), "fonte_arquivo": fonte_arquivo}
+
+
 def validar_erro(e):
     """Um erro curado precisa dizer o que deu errado, a causa e a correção."""
     for campo in ("titulo", "o_que_deu_errado", "causa", "correcao", "fonte_arquivo"):
