@@ -24,6 +24,13 @@ Sucede o [[Letreiro FAMÍLIA]] (v1) com a proporção do rascunho arquivado (ver
 - **tampa** preta: fecha a bandeja por trás e segura a luz num rebaixo virado para a frente.
 Código: `lib/letreiro_familia_v2.scad` e `lib/letreiro_familia_v2_comum.scad`; modelos `modelos/letreiro_familia_v2_disco.scad` e `..._haste.scad`. Ciclo: `python scripts/ciclo.py letreiro_familia_v2_disco` (e `_haste`).
 
+## Impressão por cor (decisão do usuário, 25/09/2026)
+A impressora tem **uma cor**; cada cor é impressa **separadamente** e montada depois. Três impressões por produto:
+1. **Preto:** base (170 mm, ocupa a mesa sozinha).
+2. **Preto:** escrita e tampa lado a lado (a soma das profundidades e a maior largura cabem nos 180 mm; conferido em teste).
+3. **Vermelho translúcido:** coração.
+Troca de filamento entre as impressões; nenhuma peça mistura duas cores.
+
 ## Medidas derivadas do rascunho (estimativas de foto sem escala)
 Altura das letras 16,8 mm; palavra 99,5 mm; coração 82,6 x 49 mm (ponta abaixo da linha de base, cortada na base) subindo 1,5 H acima das letras; nomes a 9 mm da palavra (o rascunho indica 18 mm, mas o maior nome real não caberia nos 150 mm) e entrelinha de 8,6 mm (rascunho: 6,7 mm; o espaço extra é para a faixa de ligação de cada nome).
 

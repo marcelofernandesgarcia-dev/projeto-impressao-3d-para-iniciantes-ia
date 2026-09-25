@@ -70,6 +70,15 @@ class TestProdutos(unittest.TestCase):
             for nome in PECAS_IMPRESSAS:
                 self.assertLessEqual(partes(dados)[nome]["balanco_mm2"], 1.0, f"{produto}/{nome}")
 
+    def test_impressao_por_cor_cabe_em_tres_impressoes(self):
+        # impressora de uma cor: cada cor sai em impressão própria. Preto: base sozinha (170 mm) e escrita + tampa lado a lado;
+        # vermelho translúcido: coração. Escrita e tampa dividem a mesa se a soma das profundidades (y) e a maior largura (x) couberem.
+        for produto, (_, _, dados) in self.resultado.items():
+            p = partes(dados)
+            x = max(p["escrita"]["medidas_mm"][0], p["tampa"]["medidas_mm"][0])
+            y = p["escrita"]["medidas_mm"][1] + p["tampa"]["medidas_mm"][1] + 5      # 5 mm entre as peças
+            self.assertLessEqual(max(x, y), 180, produto)
+
     def test_largura_da_escrita_respeita_150_mm(self):
         for produto, (_, _, dados) in self.resultado.items():
             self.assertLessEqual(partes(dados)["escrita"]["medidas_mm"][0], 150.0, produto)
