@@ -8,7 +8,9 @@ LIMITAÇÃO (testada em 25/09/2026): o Bambu Studio abre este 3MF como "gerado p
 atribuição das peças às placas NÃO foi respeitada (as peças caíram todas na placa 1). O arquivo serve de ponto de partida, mas
 as placas por cor ainda precisam ser montadas na interface do Bambu Studio.
 
-Uso: python scripts/placas_3mf.py params/letreiro_familia_v2.placas.json --saida stl/letreiro_familia_v2_placas.3mf
+RECOMENDADO: --stl-por-placa DIR grava um STL por placa; no Bambu Studio, um projeto por placa (Ctrl+N, Ctrl+I, Ctrl+S).
+
+Uso: python scripts/placas_3mf.py params/letreiro_familia_v2.placas.json --stl-por-placa stl/placas
 Só biblioteca padrão.
 """
 
@@ -82,7 +84,7 @@ def origem_da_placa(indice, cama):
     return (indice % COLUNAS) * passo, -(indice // COLUNAS) * passo
 
 
-def montar(plano, pasta_stl):
+def montar(plano, pasta_stl, com_origem_da_placa=True):
     cama = plano["cama_mm"]
     objetos, placas = [], []
     for i, placa in enumerate(plano["placas"]):
@@ -91,7 +93,7 @@ def montar(plano, pasta_stl):
             v, t = ler_stl_binario(Path(pasta_stl) / f"{item['modelo']}_{item['parte']}.stl")
             pecas.append({"nome": f"{item['modelo']}_{item['parte']}", "v": v, "t": t, "caixa": caixa(v)})
         deslocamentos = posicionar(pecas, cama)
-        ox, oy = origem_da_placa(i, cama)
+        ox, oy = origem_da_placa(i, cama) if com_origem_da_placa else (0.0, 0.0)
         ids = []
         for p, (dx, dy) in zip(pecas, deslocamentos):
             (x0, _), (y0, _), (z0, _) = p["caixa"]
@@ -100,6 +102,35 @@ def montar(plano, pasta_stl):
             ids.append(len(objetos))
         placas.append({"nome": placa["nome"], "ids": ids})
     return objetos, placas
+
+
+def escrever_stl_binario(vertices, triangulos, caminho):
+    dados = bytearray(b"placa por cor".ljust(80, b"\x00")) + struct.pack("<I", len(triangulos))
+    for a, b, c in triangulos:
+        dados += struct.pack("<3f", 0, 0, 0)
+        for i in (a, b, c):
+            dados += struct.pack("<3f", *vertices[i])
+        dados += b"\x00\x00"
+    Path(caminho).write_bytes(bytes(dados))
+
+
+def escrever_stls_por_placa(objetos, placas, pasta):
+    """Um STL por placa, com as peças da placa já separadas e centradas na cama. Serve para importar uma placa por vez no Bambu
+    Studio sem a pergunta 'objeto com várias partes' nem a sobreposição das peças (o Bambu centra cada arquivo importado)."""
+    pasta = Path(pasta)
+    pasta.mkdir(parents=True, exist_ok=True)
+    saidas = []
+    for placa in placas:
+        vertices, triangulos = [], []
+        for n in placa["ids"]:
+            o = objetos[n - 1]
+            base = len(vertices)
+            vertices += o["v"]
+            triangulos += [(a + base, b + base, c + base) for a, b, c in o["t"]]
+        arquivo = pasta / f"{placa['nome']}.stl"
+        escrever_stl_binario(vertices, triangulos, arquivo)
+        saidas.append(arquivo)
+    return saidas
 
 
 def escrever_3mf(objetos, placas, saida):
@@ -146,17 +177,25 @@ def principal(argv=None):
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("plano")
-    p.add_argument("--saida", required=True)
+    p.add_argument("--saida", help="arquivo 3MF com todas as placas (o Bambu Studio o abre só com a geometria)")
+    p.add_argument("--stl-por-placa", help="pasta para gravar um STL por placa (recomendado)")
     p.add_argument("--stl", default=str(RAIZ / "stl"))
     a = p.parse_args(argv)
     try:
         plano = json.loads(Path(a.plano).read_text(encoding="utf-8"))
-        objetos, placas = montar(plano, a.stl)
-        saida = escrever_3mf(objetos, placas, a.saida)
+        if not a.saida and not a.stl_por_placa:
+            raise ErroPlacas("informe --saida e/ou --stl-por-placa")
+        if a.stl_por_placa:
+            objetos, placas = montar(plano, a.stl, com_origem_da_placa=False)
+            for arquivo in escrever_stls_por_placa(objetos, placas, a.stl_por_placa):
+                print(arquivo)
+        if a.saida:
+            objetos, placas = montar(plano, a.stl)
+            escrever_3mf(objetos, placas, a.saida)
     except (OSError, json.JSONDecodeError, KeyError, ErroPlacas) as erro:
         print(f"ERRO: {erro}", file=sys.stderr)
         return 2
-    print(f"{saida}: {len(objetos)} peças em {len(placas)} placas")
+    print(f"{len(objetos)} peças em {len(placas)} placas")
     return 0
 
 

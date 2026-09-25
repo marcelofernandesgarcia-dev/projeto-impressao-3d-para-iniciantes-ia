@@ -88,6 +88,29 @@ class TestArquivos(unittest.TestCase):
                 self.assertIn("P2 Preto", config)
                 self.assertIn('<item objectid="2"', z.read("3D/3dmodel.model").decode("utf-8"))
 
+    def test_stl_por_placa_junta_as_pecas_da_placa_sem_sobrepor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for nome in ("m_escrita", "m_tampa"):
+                escrever_stl(Path(tmp) / f"{nome}.stl", largura=100, altura=20)
+            plano = {"cama_mm": 180, "placas": [{"nome": "P2", "cor": "preto", "pecas": [
+                {"modelo": "m", "parte": "escrita"}, {"modelo": "m", "parte": "tampa"}]}]}
+            plano_arq = Path(tmp) / "plano.json"
+            plano_arq.write_text(json.dumps(plano), encoding="utf-8")
+            destino = Path(tmp) / "placas"
+            self.assertEqual(p.principal([str(plano_arq), "--stl-por-placa", str(destino), "--stl", tmp]), 0)
+            v, t = p.ler_stl_binario(destino / "P2.stl")
+            self.assertEqual(len(t), 8)                       # 4 triângulos por peça
+            (x0, x1), (y0, y1), _ = p.caixa(v)
+            self.assertLessEqual(y1 - y0, 180)
+            ys = sorted({round(y, 3) for _, y, _ in v})
+            self.assertGreaterEqual(ys[-1] - ys[0], 45)       # duas peças de 20 mm com 5 mm entre elas
+
+    def test_sem_saida_nenhuma_e_erro(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plano_arq = Path(tmp) / "plano.json"
+            plano_arq.write_text(json.dumps({"cama_mm": 180, "placas": []}), encoding="utf-8")
+            self.assertEqual(p.principal([str(plano_arq)]), 2)
+
     def test_erro_de_plano_devolve_codigo_2_sem_traceback(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(p.principal([str(Path(tmp) / "nao.json"), "--saida", str(Path(tmp) / "x.3mf")]), 2)

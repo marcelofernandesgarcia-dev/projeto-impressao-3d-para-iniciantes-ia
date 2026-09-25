@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 17:42: Placas por cor montadas no Bambu Studio: 6 projetos salvos em stl/placas (A1 a A3, B1 a B3), gerados por scripts/placas_3mf.py --stl-por-placa; A2 e B2 juntam escrita e tampa numa placa
 - 2026-09-25 17:28: Plano de placas por cor (params/letreiro_familia_v2.placas.json) e scripts/placas_3mf.py criados; Bambu Studio abriu o 3MF so com geometria (placas nao respeitadas); janela do Teams passou a cobrir o Bambu na AOC da direita, automacao da interface pausada
 - 2026-09-25 17:15: Impressao por cor registrada: 3 impressoes por produto (base preta; escrita e tampa pretas juntas; coracao vermelho translucido); teste de encaixe na mesa
 - 2026-09-25 17:12: Letreiro FAMILIA v2 (disco e haste) aberto no OpenSCAD (2 janelas no notebook) e montado do disco importado no Bambu Studio (janela unica na AOC da direita); regra passa a ser usar sempre os programas sem perguntar
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 12:40: Descontinuado o suporte de celular para moto v2 por decisão do usuário; pendências relacionadas ao produto marcadas como resolvidas (registro na cópia versionada cofre-obsidian/, a reconciliar com o cofre local)
 - 2026-09-25 15:18: Programas abertos (OpenSCAD no notebook, Bambu Studio na AOC da direita); proporcoes do rascunho FAMILIA extraidas e registradas na nota de referencia; comparacao com a v1 (coracao 116x106 mm contra balao largo e raso do rascunho)
 - 2026-09-25 08:52: Encerramento: conector do Obsidian reconfigurado pelo usuario (falta reabrir o Claude e rodar scripts/verificar_obsidian.py); backup no Drive feito; proximo passo: extrair a proporcao do rascunho FAMILIA e refazer o letreiro (v2), em conversa nova
-- 2026-09-25 08:43: Backup do cofre criado e enviado ao Drive (976385 B conferidos); causa do conector do Obsidian achada (chave da configuracao recusada com 401); scripts/backup_cofre.py e scripts/verificar_obsidian.py com testes; guia no cofre
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
