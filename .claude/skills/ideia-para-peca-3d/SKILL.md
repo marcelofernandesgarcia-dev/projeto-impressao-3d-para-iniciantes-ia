@@ -45,7 +45,7 @@ Gere variantes paramétricas com rótulo e diga **a diferença de cada uma em um
 - Medições só entram no banco com unidade, método, data e "verificado".
 
 ## Regras de honestidade e proteção
-- **Imagens de IA e de terceiros são só referência.** Não copie nem guarde no projeto. Se o usuário quiser guardar, ele decide, e o arquivo vai em pasta fora do Git.
+- **Imagens de IA e de terceiros são só referência** (sem redistribuir). **Arquive toda referência no cofre local, na hora**, em `Cerebro Pessoal/Impressão 3D/Referências/<data>_<nome>/` com nota de metadados e sha256; **nunca no Git**. **Rascunhos e desenhos do autor ou da família são obra original: sempre arquivar.** A imagem colada no chat só existe no registro local da sessão do projeto 3D: recupere de lá (só dessa sessão).
 - **Fontes:** prefira fontes de licença aberta; Impact e Segoe Script (Microsoft) exigem conferir a licença antes de vender.
 - **Nunca invente** norma, número, prazo, medida ou resultado. Sem fonte: "não verificado". Norma não localizada: escreva `Informação normativa não localizada na base de conhecimento atualizada.`
 - **Marque o que teve apoio de IA** e o que ainda não foi impresso. Estimativas do fatiador são estimativas.

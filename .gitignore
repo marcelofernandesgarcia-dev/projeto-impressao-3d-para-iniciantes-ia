@@ -30,3 +30,11 @@ params/*.local.json
 
 # Pranchas comparativas (podem conter a referencia do autor)
 stl/pranchas/
+
+# Imagens de referência (rascunhos, desenhos, imagens de IA): mostram nomes de familiares; ficam só no cofre local
+cofre-obsidian/Referências/**/*.png
+cofre-obsidian/Referências/**/*.jpg
+cofre-obsidian/Referências/**/*.jpeg
+cofre-obsidian/Referências/**/*.webp
+cofre-obsidian/Referências/**/*.gif
+cofre-obsidian/Referências/**/*.heic

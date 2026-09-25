@@ -45,3 +45,4 @@ Projeto pessoal **impressao-3d-ia**: aprender modelagem 3D por código, automati
 - Modelo: [[Suporte de celular para moto v2]] (M2, C3, rascunho)
 - Regra: [[Regra - Validar antes de apresentar nos programas]]
 - Plano: [[Plano - Cofre como memória do projeto]] (proposto, aguardando aprovação)
+- Referências: [[00 Índice de referências]] (rascunhos e imagens arquivados)

@@ -26,3 +26,5 @@ Primeiro letreiro do projeto, feito de um rascunho do usuário: **PAPAI** grande
 - Licença da fonte a conferir antes de vender.
 - Não impresso (sem impressora); estabilidade em pé não validada.
 - Linguagem informal: plataformas de venda podem restringir.
+
+**Referência arquivada (25/09/2026):** [[Rascunho PAPAI (autor)]]; índice em [[00 Índice de referências]].

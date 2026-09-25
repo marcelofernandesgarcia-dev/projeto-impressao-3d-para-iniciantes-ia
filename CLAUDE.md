@@ -88,11 +88,11 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 ## Letreiro FAMÍLIA e parâmetros locais
 - `params/<modelo>.local.json` (fora do Git) guarda dados pessoais, como os nomes de familiares. Um conjunto local pode herdar de um versionado com `"_base"`; nos arquivos versionados só há marcadores (NOME1 a NOME4).
 - No `letreiro_familia`, a faixa de linha de base sob a palavra e sob cada nome une as letras; o acento do Í é desenhado à parte, preso ao I. Palavra mais funda (44 mm) que o coração para o letreiro parar em pé (ângulo de tombamento mínimo 15°, provisório).
-- Imagens de IA enviadas pelo usuário são só referência: não guardar no repositório nem copiar.
+- Imagens de IA enviadas pelo usuário são só referência (sem redistribuir), mas **são arquivadas no cofre local** em `Impressão 3D/Referências/`, com nota de metadados e sha256; **nunca vão para o Git** (o espelho `cofre-obsidian/` exclui imagens de `Referências`: `scripts/sincronizar_cofre.py`).
 
 ## Skill `ideia-para-peca-3d` (`.claude/skills/`)
 - Use ao receber ideia, rascunho, imagem de IA ou vídeo de referência para virar peça, ou quando uma peça "não ficou como esperado". Fluxo: entender (dizer o que entendeu e esperar confirmação) → classificar → traduzir em restrições físicas → 2 ou 3 alternativas → verificar com o ciclo → comparar com a referência (prancha e checklist) → registrar e aprender.
-- O catálogo `referencias/catalogo-problemas.md` cresce a cada problema novo. Imagens de IA e de terceiros são só referência: não guardar no repositório. Pranchas saem em `stl/pranchas/` (fora do Git).
+- O catálogo `referencias/catalogo-problemas.md` cresce a cada problema novo. Imagens de IA e de terceiros são só referência e ficam **arquivadas só no cofre local** (`Referências/`), nunca no Git. Rascunhos e desenhos do autor ou da família são obra original: **sempre arquivar** no cofre local, na hora em que chegam (regra de 25/09/2026). Pranchas saem em `stl/pranchas/` (fora do Git).
 
 ## Skill `openscad-parametrico` (`.claude/skills/`)
 - Use ao criar, depurar ou verificar um `.scad`: especificação verificável (`novo_modelo.py` cria modelo, params e `.esperado.json` a partir do esqueleto), ordem de construção, maquete do componente real (`%`, só na parte "conferencia", nunca na peça impressa), `lint_scad.py`, ciclo do projeto.
@@ -116,3 +116,10 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - A pergunta traz o resumo da análise: o que passou, o que reprovou, o que está pendente e a maturidade (M0 a M5). Um pedido explícito do usuário para abrir nos programas, na própria mensagem, já vale como "sim".
 - Registre a resposta na nota do modelo no cofre. A validação é do usuário; a análise do assistente não a substitui e não sobe a maturidade além do provado.
 - Onde está: skill `acompanhamento-visual` (regra de validação e passo 0 do ritual) e skill `uso-e-viabilidade-3d` (portão G6b).
+
+## Referências do usuário: arquivar no cofre (usuário, 25/09/2026)
+- Todo rascunho, desenho, ideia ou imagem enviado no chat é arquivado **na hora** em `Cerebro Pessoal/Impressão 3D/Referências/<data>_<nome>/`, com nota de metadados (autor, data, origem, direitos, privacidade, modelos relacionados, sha256) e linha no `00 Índice de referências`. A imagem colada no chat não vira arquivo: só existe no registro local da sessão (`~/.claude/projects/.../<sessão>.jsonl`), de onde se recupera; ler apenas o registro da sessão do projeto 3D.
+- Três casos: **obra do autor ou da família** = sempre arquivar; **imagem de IA** = arquivar local, sem redistribuir; **imagem de terceiros com direitos** = só link e descrição.
+- Privacidade: imagens só no cofre local; o repositório guarda as notas, sem nomes reais (marcadores NOME1 a NOME4). Sincronize o cofre com `python scripts/sincronizar_cofre.py` (exclui imagens de `Referências`; testado).
+- Plano completo (memória no cofre, menos tokens, anti-alucinação): nota `Plano - Cofre como memória do projeto` (V0 concluído em 25/09/2026).
+

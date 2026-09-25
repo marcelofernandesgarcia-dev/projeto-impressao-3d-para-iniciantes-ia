@@ -17,3 +17,5 @@ Ver [[Letreiro PAPAI v2]], [[Registro - Fase 4c - Arte em camadas de cor]], [[Im
 
 ## Avaliação do autor (24/09/2026)
 O resultado **não ficou como o autor esperava**, mas o teste foi considerado **válido**. O que exatamente diferiu da expectativa ainda será informado pelo autor; a próxima iteração parte disso e das referências de IA (base redonda, argola, coração translúcido).
+
+**Referências arquivadas (25/09/2026):** [[Rascunho FAMÍLIA (autor)]] e [[Referências Gemini FAMÍLIA (IA)]]; índice em [[00 Índice de referências]].

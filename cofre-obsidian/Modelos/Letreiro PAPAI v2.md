@@ -18,3 +18,5 @@ Evolução de [[Letreiro PAPAI]] a partir do rascunho e da referência "ORE e co
 - Não impresso ainda; validar folga e tombamento na peça real.
 
 Ver [[Impressão 3D com IA - MOC]], [[Placa dividida]], [[Registro - Fase 4b - Calibração e análise de STL]].
+
+**Referência arquivada (25/09/2026):** [[Rascunho PAPAI (autor)]].

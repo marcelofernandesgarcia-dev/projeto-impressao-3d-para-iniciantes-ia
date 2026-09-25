@@ -41,7 +41,7 @@ Modelo `modelos/letreiro_familia.scad`. Uso: `python scripts/ciclo.py letreiro_f
 São estimativas do programa; a confirmação depende de imprimir. Nada foi impresso.
 
 ## Referências de IA (Gemini) recebidas
-O autor enviou imagens geradas por IA como inspiração: letras em bronze com acento, coração translúcido com nomes em cursiva com arabescos, argola de bronze por trás e base redonda de ardósia. **As imagens não foram copiadas nem guardadas no projeto.** Ideias aproveitáveis, a decidir: base redonda escura (terceira peça, mais estabilidade), argola como elemento extra, coração em filamento translúcido. A imagem grafou um dos nomes diferente do informado ao projeto; vale o nome informado.
+O autor enviou imagens geradas por IA como inspiração: letras em bronze com acento, coração translúcido com nomes em cursiva com arabescos, argola de bronze por trás e base redonda de ardósia. **As imagens estão arquivadas só no cofre local** (`Impressão 3D/Referências/2026-09-24_gemini-familia`), junto com o rascunho do autor (`2026-09-24_rascunho-familia`); nunca no Git. Ideias aproveitáveis, a decidir: base redonda escura (terceira peça, mais estabilidade), argola como elemento extra, coração em filamento translúcido. A imagem grafou um dos nomes diferente do informado ao projeto; vale o nome informado.
 
 ## Pendências
 - Licença da fonte Segoe Script (só a variante cursiva).

@@ -1,6 +1,6 @@
 ---
 tipo: plano
-status: proposto, aguardando aprovação do usuário
+status: aprovado em 25/09/2026; V0 concluído; V1 em diante pendentes
 data: 2026-09-25
 resumo: Plano para usar o cofre Obsidian como memória principal do projeto 3D (menos tokens, busca rápida, contexto curto por conversa, sem alucinação), incluindo o arquivamento de referências.
 fonte: pedidos do usuário de 25/09/2026; medições do registro local da sessão (mesma data)
@@ -76,6 +76,10 @@ Carga fixa de arranque abaixo da atual (37 007 B); pico de contexto por conversa
 - Nenhum arquivo do registro da sessão de **outros projetos** será lido ou extraído.
 - Nenhum percentual de economia é prometido: só medições antes e depois.
 - Imagens de IA (Gemini) têm direitos incertos: ficam só no cofre local, sem redistribuição.
+
+## 8b. Execução
+- **V0 concluído em 25/09/2026:** 5 imagens (rascunhos PAPAI e FAMÍLIA, 3 referências do Gemini) arquivadas em `Referências/` com hash conferido depois da cópia, 3 notas de metadados e o [[00 Índice de referências]]. Espelho do repositório exclui imagens (`scripts/sincronizar_cofre.py`, com testes); `.gitignore` cobre as extensões. Regras contraditórias ("não guardar") corrigidas no `CLAUDE.md`, na skill `ideia-para-peca-3d` e em `docs/letreiro-familia.md`.
+- **Aprovação do usuário (25/09/2026):** plano aprovado; início pelo V0. As demais decisões (enxugar CLAUDE.md, política de conversas, backup do cofre, conector do Obsidian) seguem a confirmar antes de V4, V3 e V7.
 
 ## 9. Decisões pendentes do usuário
 Aprovar o plano e a ordem; aprovar enxugar o `CLAUDE.md` do projeto (reversível pelo Git); aprovar a política de conversas por fase; incluir as imagens do Gemini no cofre local; definir cópia de segurança do cofre; decidir se tenta reconectar o conector do Obsidian.
