@@ -4,6 +4,9 @@ data: 2026-09-24
 tipo: modelo
 status: ativo
 resumo: Letreiro FAMÍLIA em duas cores, em pé: palavra preta como base, coração vermelho e quatro nomes; aprovado no ciclo e nunca impresso; o autor avaliou que não ficou como esperado.
+fatos:
+  - maturidade = M2 <- params/letreiro_familia.meta.json#maturidade
+  - criticidade = C0 <- params/letreiro_familia.meta.json#criticidade
 ---
 # Letreiro FAMÍLIA (duas cores, em pé)
 

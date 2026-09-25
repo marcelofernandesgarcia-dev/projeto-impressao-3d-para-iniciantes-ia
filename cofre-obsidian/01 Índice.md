@@ -25,6 +25,7 @@ Gerado por `python scripts/cofre.py indice` a partir do campo `resumo` de cada n
 | [[Bambu Lab A1 mini - Restrições de projeto]] | guia | parcialmente-verificado | Restrições da impressora Bambu Lab A1 mini usadas no projeto; valores vêm de resultados de busca das páginas oficiais (bloqueadas ao acesso direto), a reconferir antes da compra. |
 | [[Ferramentas integradas ao Claude - Impressão 3D]] | guia | ativo | Nenhum MCP de OpenSCAD nesta fase. O Claude Code chama o executável pelo terminal: menos dependências e nenhum código de terceiros. |
 | [[Fluxo de trabalho - Da ideia ao G-code]] | guia | ativo | Fluxo do projeto da ideia ao G-code (modelar, verificar, exportar e fatiar); detalhes no registro da Fase 3. |
+| [[Guia técnico do projeto (movido do CLAUDE.md)]] | guia | ativo | Referência técnica do projeto 3D movida do CLAUDE.md em 25/09/2026 (fatos verificados, ciclo, biblioteca, arte em camadas, ebook, letreiro FAMÍLIA, skills e verificação espacial); buscar por termo em vez de abrir inteira. |
 | [[Licenciamento e venda de modelos 3D]] | guia | a-preencher-na-fase-0 | Questões de licenciamento e venda de modelos 3D: cobrar pelo arquivo, uso pessoal x comercial, modificação, redistribuição e atribuição. |
 | [[00 Índice de referências]] | indice | ativo | Índice das referências (rascunhos e imagens) arquivadas do projeto 3D, com origem, direitos e modelos relacionados. |
 | [[Impressão 3D com IA - MOC]] | indice | planejamento | Índice do projeto pessoal Impressão 3D com IA: aprender modelagem 3D por código, automatizar o ciclo e dar materialidade aos desenhos da filha; impressora alvo Bambu Lab A1 mini. |
@@ -50,6 +51,7 @@ Gerado por `python scripts/cofre.py indice` a partir do campo `resumo` de cada n
 | [[Registro - Fase 4c - Arte em camadas de cor]] | registro | ativo | Fase 4c: arte em camadas de cor (módulo arte_extrudada e modelo arte_exemplo); detalhes em docs/arte-extrudada.md. |
 | [[Registro - Fases 0 e 1]] | registro | ativo | Fases 0 e 1: ambiente e base do projeto (OpenSCAD 2025.09.23 como padrão e 2021.01 como reserva). |
 | [[Registro - Laboratório Bambu Studio]] | registro | ativo | Laboratório do Bambu Studio 02.08.04.57: seis exercícios com medidas; detalhes em docs/laboratorio-bambu.md. |
+| [[Regra - Proibido alucinar]] | regra | ativo | Regra do usuário de 25/09/2026: proibido alucinar; fato do projeto vem de arquivo verificável ou de nota com fonte, número em resposta cita a fonte, e o script confere os fatos declarados nas notas. |
 | [[Regra - Validar antes de apresentar nos programas]] | regra | ativo | Regra do usuário de 24/09/2026: depois de analisar um produto, perguntar se a peça deve ser apresentada no OpenSCAD e no Bambu Studio para ele validar; só com sim explícito. |
 | [[Regra do projeto - Uso pessoal]] | regra | ativo | Regra do projeto: atividade pessoal, para ajudar a filha, sem vínculo institucional; dados da família só o mínimo e fora do repositório. |
 | [[Skill ideia-para-peca-3d]] | skill | ativo | Skill que transforma ideias e referências do usuário em peça 3D fiel à intenção e imprimível: entender, classificar, alternativas, verificar, comparar e registrar. |

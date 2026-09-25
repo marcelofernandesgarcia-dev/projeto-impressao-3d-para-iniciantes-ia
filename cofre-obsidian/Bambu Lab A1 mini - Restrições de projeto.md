@@ -6,6 +6,9 @@ status: parcialmente-verificado
 tipo: guia
 data: 2026-09-24
 resumo: Restrições da impressora Bambu Lab A1 mini usadas no projeto; valores vêm de resultados de busca das páginas oficiais (bloqueadas ao acesso direto), a reconferir antes da compra.
+fatos:
+  - volume de impressão X (mm) = 180 <- config/projeto.json#impressora.volume_mm.0
+  - parede mínima (mm) = 1.2 <- config/projeto.json#regras.parede_minima_mm
 ---
 # Bambu Lab A1 mini - Restrições de projeto
 Voltar ao [[Impressão 3D com IA - MOC]].

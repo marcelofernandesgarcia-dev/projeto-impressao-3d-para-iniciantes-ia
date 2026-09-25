@@ -4,6 +4,18 @@ data: 2026-09-24
 tipo: modelo
 status: ativo
 resumo: Suporte de celular para moto v2 (garras, trava por parafuso M4 e canal da cinta): M2, C3, aprovado no ciclo, nunca impresso; validação do usuário pendente.
+fatos:
+  - largura do celular com capa robusta = 82.8 <- componentes/galaxy_a57_capa_robusta.json#dimensoes.largura.valor
+  - altura do celular com capa robusta = 167.5 <- componentes/galaxy_a57_capa_robusta.json#dimensoes.altura.valor
+  - espessura do celular com capa robusta = 12.9 <- componentes/galaxy_a57_capa_robusta.json#dimensoes.espessura.valor
+  - diâmetro do guidão (valor de teste) = 22 <- componentes/guidao_moto.json#dimensoes.diametro.valor
+  - largura da cinta = 25 <- componentes/cinta_velcro.json#dimensoes.largura.valor
+  - berço, largura = 89.6 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.0
+  - berço, comprimento = 178.45 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.1
+  - berço, altura = 22.05 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.2
+  - apoio, comprimento = 38.45 <- params/suporte_celular_moto_v2.esperado.json#apoio.medidas.1
+  - maturidade = M2 <- params/suporte_celular_moto_v2.meta.json#maturidade
+  - criticidade = C3 <- params/suporte_celular_moto_v2.meta.json#criticidade
 ---
 # Suporte de celular para moto v2
 

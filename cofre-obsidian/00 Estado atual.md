@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 07:06: V3 a V5: protocolo de sessao e regra anti-alucinacao no CLAUDE.md (17302 B para 9257 B), Guia tecnico movido para o cofre sem perda, Regra - Proibido alucinar e 22 fatos verificaveis em 5 notas
 - 2026-09-25 07:04: V0 a V2 do plano do cofre: referencias arquivadas; Estado atual, Indice, Decisoes e Pendencias criados; resumo em todas as notas; scripts/cofre.py (buscar, indice, verificar, metadados, checkpoint, decisao, pendencia) com 33 testes
 
 ## Próximo passo

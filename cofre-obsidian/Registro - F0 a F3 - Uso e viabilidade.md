@@ -4,6 +4,11 @@ data: 2026-09-24
 tipo: registro
 status: ativo
 resumo: Execução das fases F0 a F3 do estudo de uso e viabilidade: maturidade, skill, catálogo de componentes e verificação espacial; o ciclo reprova o suporte v1 em R1.
+fatos:
+  - tolerância de interseção (mm3) = 0.01 <- config/projeto.json#espacial.tolerancia_interseccao_mm3
+  - camada de cor mínima (mm) = 0.8 <- config/projeto.json#regras.camada_cor_min_mm
+  - mínimo para produto em C3 = M5 <- config/projeto.json#maturidade.produto_minimo.C3
+  - mínimo para produto em C0 = M4 <- config/projeto.json#maturidade.produto_minimo.C0
 ---
 # Registro - F0 a F3 - Uso e viabilidade
 
