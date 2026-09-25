@@ -1,0 +1,13 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {},
+    "celular_grande": {
+      "cel_largura": 80,
+      "cel_altura": 170
+    },
+    "conferencia": {
+      "parte": "conferencia"
+    }
+  }
+}

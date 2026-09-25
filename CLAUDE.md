@@ -93,3 +93,9 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 ## Skill `ideia-para-peca-3d` (`.claude/skills/`)
 - Use ao receber ideia, rascunho, imagem de IA ou vídeo de referência para virar peça, ou quando uma peça "não ficou como esperado". Fluxo: entender (dizer o que entendeu e esperar confirmação) → classificar → traduzir em restrições físicas → 2 ou 3 alternativas → verificar com o ciclo → comparar com a referência (prancha e checklist) → registrar e aprender.
 - O catálogo `referencias/catalogo-problemas.md` cresce a cada problema novo. Imagens de IA e de terceiros são só referência: não guardar no repositório. Pranchas saem em `stl/pranchas/` (fora do Git).
+
+## Skill `openscad-parametrico` (`.claude/skills/`)
+- Use ao criar, depurar ou verificar um `.scad`: especificação verificável (`novo_modelo.py` cria modelo, params e `.esperado.json` a partir do esqueleto), ordem de construção, maquete do componente real (`%`, só na parte "conferencia", nunca na peça impressa), `lint_scad.py`, ciclo do projeto.
+- Motor padrão: OpenSCAD 2025.09 (Manifold). PythonSCAD é só opção (testado em 24/09/2026, sem ganho comprovado).
+- Só entra em `idiomas-testados.md` o que foi executado aqui; o que veio de vídeo fica em `hipoteses-a-validar.md`. Medidas de componente sem fonte são marcadas como provisórias.
+- Caso-piloto: `modelos/suporte_celular_moto.scad` (medidas do celular são marcadores; fixação na moto não projetada; sem impressão real).
