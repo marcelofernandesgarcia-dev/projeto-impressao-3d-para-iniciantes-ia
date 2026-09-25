@@ -95,15 +95,26 @@ class TestLint(unittest.TestCase):
 
 
 class TestPiloto(unittest.TestCase):
-    def test_maquete_fora_da_peca_impressa(self):
+    def test_maquetes_fora_da_peca_impressa(self):
         texto = (RAIZ / "modelos" / "suporte_celular_moto.scad").read_text(encoding="utf-8")
-        self.assertIn('%maquete_celular()', texto)
+        self.assertIn("%maquete_celular()", texto)
+        self.assertIn("%maquete_guidao()", texto)
         self.assertIn("PROVISÓRIO", texto)
 
     def test_esperado_coerente_com_parametros(self):
         esperado = json.loads((RAIZ / "params" / "suporte_celular_moto.esperado.json").read_text(encoding="utf-8"))
-        largura = 76.8 + 2 * 1 + 2 * 2.4  # cel_largura + folga por lado + paredes
-        self.assertAlmostEqual(esperado["tudo"]["medidas"][0], largura, places=6)
+        largura_berco = 82.8 + 2 * 1 + 2 * 2.4  # capa robusta + folga por lado + paredes
+        self.assertAlmostEqual(esperado["berco"]["medidas"][0], largura_berco, places=6)
+        raio = (45 + 1) / 2
+        corda = 2 * (raio ** 2 - (raio - 9) ** 2) ** 0.5
+        self.assertAlmostEqual(esperado["apoio"]["medidas"][1], corda + 16, places=1)
+        self.assertEqual(esperado["tudo"]["componentes"], 2)
+
+    def test_ranhura_do_guidao_livre_do_apoio(self):
+        raio = (45 + 1) / 2
+        corda = 2 * (raio ** 2 - (raio - 9) ** 2) ** 0.5
+        borda_ranhura = raio + 6 - 3.5 / 2
+        self.assertGreater(borda_ranhura, (corda + 16) / 2)
 
 
 if __name__ == "__main__":

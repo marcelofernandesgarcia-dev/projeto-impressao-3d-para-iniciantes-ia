@@ -2,23 +2,9 @@
   "fileFormatVersion": "1",
   "parameterSets": {
     "padrao": {},
-    "a57_capa_fina": {
-      "cel_altura": 164,
-      "cel_largura": 79,
-      "cel_espessura": 9.3
-    },
-    "a57_capa_media": {
-      "cel_altura": 165.5,
-      "cel_largura": 80.8,
-      "cel_espessura": 10.9
-    },
-    "a57_capa_robusta": {
-      "cel_altura": 167.5,
-      "cel_largura": 82.8,
-      "cel_espessura": 12.9
-    },
-    "conferencia": {
-      "parte": "conferencia"
-    }
+    "sem_capa": {"cel_altura": 161.5, "cel_largura": 76.8, "cel_espessura": 6.9},
+    "capa_fina": {"cel_altura": 164, "cel_largura": 79, "cel_espessura": 9.3},
+    "capa_media": {"cel_altura": 165.5, "cel_largura": 80.8, "cel_espessura": 10.9},
+    "conferencia": {"parte": "conferencia"}
   }
 }

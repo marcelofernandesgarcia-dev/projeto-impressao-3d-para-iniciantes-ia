@@ -10,4 +10,4 @@ Só entra aqui o que foi rodado nesta máquina. O que veio de vídeo e não foi 
 | Objeto com `%` na exportação | Ignorado no STL (a peça exportada não contém a maquete); aparece transparente na imagem. |
 | `-D parte="..."` por parâmetro | Funciona; `-p/-P` ignora variável não literal em silêncio (visto neste projeto). |
 | Corte cilíndrico de -1 mm a +1 mm além da face | Sem artefato de face coincidente (usado no piloto `suporte_celular_moto`). |
-| Maquete com `if (parte == "conferencia") %maquete()` | STL de `tudo` e de `conferencia` idênticos; a imagem mostra o celular transparente. |
+| Maquetes com `%` na parte "conferencia" | O STL traz só o que não tem `%` (berço e apoio montados); a imagem mostra celular e guidão transparentes. |
