@@ -13,6 +13,7 @@
     },
     "B_bloco": {
       "coracao_x": 92,
+      "coracao_largura": 88,
       "nomes_x": 97
     },
     "B_cursiva": {
