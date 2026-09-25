@@ -27,3 +27,6 @@ ebook/saida/
 
 # Parâmetros com dados pessoais (nomes de familiares): nunca versionar
 params/*.local.json
+
+# Pranchas comparativas (podem conter a referencia do autor)
+stl/pranchas/

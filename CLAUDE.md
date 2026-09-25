@@ -89,3 +89,7 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - `params/<modelo>.local.json` (fora do Git) guarda dados pessoais, como os nomes de familiares. Um conjunto local pode herdar de um versionado com `"_base"`; nos arquivos versionados só há marcadores (NOME1 a NOME4).
 - No `letreiro_familia`, a faixa de linha de base sob a palavra e sob cada nome une as letras; o acento do Í é desenhado à parte, preso ao I. Palavra mais funda (44 mm) que o coração para o letreiro parar em pé (ângulo de tombamento mínimo 15°, provisório).
 - Imagens de IA enviadas pelo usuário são só referência: não guardar no repositório nem copiar.
+
+## Skill `ideia-para-peca-3d` (`.claude/skills/`)
+- Use ao receber ideia, rascunho, imagem de IA ou vídeo de referência para virar peça, ou quando uma peça "não ficou como esperado". Fluxo: entender (dizer o que entendeu e esperar confirmação) → classificar → traduzir em restrições físicas → 2 ou 3 alternativas → verificar com o ciclo → comparar com a referência (prancha e checklist) → registrar e aprender.
+- O catálogo `referencias/catalogo-problemas.md` cresce a cada problema novo. Imagens de IA e de terceiros são só referência: não guardar no repositório. Pranchas saem em `stl/pranchas/` (fora do Git).
