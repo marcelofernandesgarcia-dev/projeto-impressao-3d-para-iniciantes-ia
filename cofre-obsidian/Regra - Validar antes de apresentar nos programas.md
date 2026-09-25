@@ -1,0 +1,13 @@
+---
+tags: [impressao-3d, regra, validacao]
+data: 2026-09-24
+---
+# Regra: validar antes de apresentar nos programas
+
+Definida pelo usuário em 24/09/2026, logo após a [[Suporte de celular para moto v2]]. Segue a [[Regra do projeto - Uso pessoal]].
+
+**Depois da análise de um produto** (ciclo, requisitos e verificação espacial, ver [[Skill uso-e-viabilidade-3d]]), o assistente **pergunta se a peça deve ser apresentada nos sistemas (OpenSCAD e Bambu Studio) para o usuário validar**. Só abre, importa ou fatia depois de um "sim" explícito. Um pedido explícito de abrir nos programas, na própria mensagem do usuário, já vale como "sim".
+
+A pergunta resume o resultado: o que passou, o que reprovou, o que está pendente e a maturidade (M0 a M5). A resposta (sim, não, ajustar antes) é registrada na nota do modelo. A validação é do usuário: a análise não a substitui e não sobe a maturidade além do provado.
+
+Onde está escrita: `CLAUDE.md`, skill `acompanhamento-visual` (regra e passo 0 do ritual) e skill `uso-e-viabilidade-3d` (portão G6b). Ver [[Impressão 3D com IA - MOC]].

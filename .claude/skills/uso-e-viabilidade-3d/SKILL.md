@@ -26,10 +26,12 @@ Detalhes de cada portão em `referencias/gates.md`.
 | G4 Conceito | 2 a 3 alternativas comparadas contra os requisitos | `modelos-de-documento/pugh.md` |
 | G5 Risco (C2 e C3) | modos de falha, severidade, ocorrência, detecção, ação | `modelos-de-documento/fmea-leve.md` |
 | G6 Cena e verificação espacial | maquetes dos componentes reais e verificações automáticas | skill `openscad-parametrico`, `scripts/espacial.py` |
+| G6b Apresentação para validação | pergunta ao usuário se a peça deve ser apresentada nos programas; só apresenta com "sim" | `.claude/skills/acompanhamento-visual` |
 | G7 Provas baratas | gabarito 1:1 em papel, fatia de teste do encaixe, cupom de folga | `referencias/ajustes-e-tolerancias.md` |
 | G8 Protótipo e uso | impressão, teste de uso, registro | ficha de teste no cofre |
 
 ## Regras de honestidade
+0. **Depois da análise, peça a decisão do usuário antes de apresentar a peça nos programas** (portão G6b, regra de 24/09/2026): resuma o resultado (passou, reprovou, pendente, maturidade) e pergunte se deve abrir no OpenSCAD e no Bambu Studio para ele validar. Sem "sim", não abra, não importe, não fatie.
 1. **Nunca chame de "produto", "aprovado" ou "pronto" o que está abaixo do nível de maturidade exigido** (ver `referencias/maturidade.md`). O ciclo barra isso (`params/<modelo>.meta.json`).
 2. **Função primeiro:** peça funcional sem requisito de função verificável é rascunho (M2), mesmo com o ciclo verde.
 3. **Confirme unidade e plausibilidade** de toda medida recebida. Se parecer errada (zero a mais, milímetro por centímetro), pergunte antes de usar. Nunca use o valor duvidoso "para ver".

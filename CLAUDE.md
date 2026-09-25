@@ -110,3 +110,9 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - Limites: geometria apenas (sem simulação de vibração, fadiga, fluência ou calor); retenção mede translações e basculamentos até o ângulo do requisito. Uso de celular em moto, alimentos, pele e crianças: `Informação normativa não localizada na base de conhecimento atualizada.`
 - Estado do piloto: `suporte_celular_moto` é M2, C3, e o ciclo o **reprova em R1** (o celular sai livre por +Z e por levantar o lado -Y). Isso é o comportamento correto até o redesenho (F7).
 - **Versão 2 do suporte (24/09/2026):** `modelos/suporte_celular_moto_v2.scad` (garras, trava por parafuso M4, canal da cinta). O ciclo a aprova (R1 retido em todos os modos com o parafuso); M2, C3, nunca impresso. A v1 continua reprovando em R1 de propósito, como registro. A tolerância de interseção é 0,01 mm3: com 1 mm3 um contato fino e longo passava despercebido (teste de regressão).
+
+## Regra de validação: perguntar antes de apresentar nos programas (usuário, 24/09/2026)
+- **Depois de analisar um produto** (ciclo, requisitos, verificação espacial), **pergunte ao usuário se a peça deve ser apresentada nos sistemas (OpenSCAD e Bambu Studio) para ele validar. Só abra, importe ou fatie depois de um "sim" explícito.**
+- A pergunta traz o resumo da análise: o que passou, o que reprovou, o que está pendente e a maturidade (M0 a M5). Um pedido explícito do usuário para abrir nos programas, na própria mensagem, já vale como "sim".
+- Registre a resposta na nota do modelo no cofre. A validação é do usuário; a análise do assistente não a substitui e não sobe a maturidade além do provado.
+- Onde está: skill `acompanhamento-visual` (regra de validação e passo 0 do ritual) e skill `uso-e-viabilidade-3d` (portão G6b).

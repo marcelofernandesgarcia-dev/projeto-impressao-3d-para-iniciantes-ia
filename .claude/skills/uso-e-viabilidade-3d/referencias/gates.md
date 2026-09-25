@@ -31,6 +31,12 @@ Cada portão tem **entrada**, **saída** e **critério de passagem**. Não passe
 - **Saída:** modelo com partes de maquete (`maquete_<componente>`), `.esperado.json` com as maquetes como partes não imprimíveis, requisitos automáticos executados pelo ciclo.
 - **Passa quando:** o ciclo não reprova nenhum requisito automático e os pendentes (teste, demonstração) estão listados. Maturidade sobe a M3.
 
+## G6b Apresentação para validação (regra do usuário, 24/09/2026)
+- **Entrada:** análise concluída (ciclo, requisitos automáticos, pendências listadas, maturidade).
+- **Saída:** a pergunta ao usuário: "Deseja que eu apresente a peça no OpenSCAD e no Bambu Studio para você validar?", com o resumo do resultado. A resposta (sim, não, ajustar antes) vai para a nota do modelo no cofre.
+- **Passa quando:** há resposta do usuário. **Sem "sim" explícito, nada é aberto, importado ou fatiado nos programas.** Um pedido explícito de abrir nos programas, feito na própria mensagem do usuário, conta como "sim".
+- A apresentação não substitui a validação: quem valida é o usuário, olhando a peça. Só depois da resposta dele o nível de maturidade pode avançar além do que a análise provou.
+
 ## G7 Provas baratas
 - **Saída:** gabarito 1:1 em papel conferido com o componente real; fatia de teste do encaixe impressa; cupom de folga medido.
 - **Passa quando:** as medições entram no catálogo de componentes ou nos parâmetros, com data e método.

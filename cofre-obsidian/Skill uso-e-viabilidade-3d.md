@@ -8,7 +8,7 @@ Criada em 24/09/2026 em `.claude/skills/uso-e-viabilidade-3d/`, a partir do [[Es
 
 **Para que serve:** definir o que a peça tem de fazer, para quem, onde e por quanto tempo, e como provar; classificar criticidade (C0 a C3) e maturidade (M0 a M5); decidir material e fixação; verificar retenção, folga, interferência e acesso do componente real.
 
-**Fluxo:** G0 contexto de uso, G1 criticidade, G2 requisitos, G3 viabilidade, G4 conceito (Pugh), G5 risco (FMEA leve), G6 cena e verificação espacial, G7 provas baratas, G8 protótipo e uso.
+**Fluxo:** G0 contexto de uso, G1 criticidade, G2 requisitos, G3 viabilidade, G4 conceito (Pugh), G5 risco (FMEA leve), G6 cena e verificação espacial, G6b apresentação para validação (pergunta ao usuário antes de abrir nos programas, ver [[Regra - Validar antes de apresentar nos programas]]), G7 provas baratas, G8 protótipo e uso.
 
 **Regras:** nunca chamar de produto o que está abaixo do nível exigido; função primeiro; confirmar plausibilidade de toda medida; todo critério tem fonte e natureza; norma não localizada é declarada; sem simulação física; peça C3 exige revisão externa e base normativa.
 
