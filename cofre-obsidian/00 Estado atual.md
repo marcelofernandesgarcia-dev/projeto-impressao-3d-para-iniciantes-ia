@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-25 12:26: Pesquisada a licença da Segoe Script (fonte oficial Microsoft Learn): imprimir/fabricar e vender com a fonte parece permitido, restrição é sobre redistribuir o arquivo da fonte; registrado como decisão do assistente com fonte, pendência marcada resolvida (decisão final de venda continua à parte, por regra do projeto)
 - 2026-09-25 12:24: Letreiro FAMÍLIA v2: mesmo ajuste do B_bloco aplicado ao B_cursiva (coracao_largura 116 para 88mm), por simetria e mesma aritmética (180 - coracao_x 92); ainda sem render/verificação
 - 2026-09-25 12:23: Letreiro FAMÍLIA v2: gravado rascunho em params/letreiro_familia.json (conjunto B_bloco, coracao_largura=88mm = 180 - coracao_x 92, aritmética, não verificado por render); ainda falta: rodar ciclo.py localmente com OpenSCAD para confirmar bounding box real e colisão com os nomes, e o mesmo ajuste falta em B_cursiva (mesmo coracao_x=92, ainda com coracao_largura=116 herdado)
 - 2026-09-25 12:20: Letreiro FAMÍLIA v2: resolvida a pendência de largura máxima e cor do coração (translúcido, decisão do usuário; largura máxima 180 mm, decisão do assistente com base no limite físico da A1 mini, a pedido do usuário para um teste)
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 07:13: V7 e fechamento do plano: scripts/medir_sessao.py, Metricas de sessao com linha de base (carga fixa 37007 B para 30465 B); plano V0 a V7 concluido
 - 2026-09-25 07:11: V6: scripts/referencias.py (listar, capturar, registrar, verificar), meta.json com origem_da_ideia e referencias exigidos pelo ciclo, tabela referencia no ebook e etapa 0 na skill ideia-para-peca-3d
 - 2026-09-25 07:06: V3 a V5: protocolo de sessao e regra anti-alucinacao no CLAUDE.md (17302 B para 9257 B), Guia tecnico movido para o cofre sem perda, Regra - Proibido alucinar e 22 fatos verificaveis em 5 notas
-- 2026-09-25 07:04: V0 a V2 do plano do cofre: referencias arquivadas; Estado atual, Indice, Decisoes e Pendencias criados; resumo em todas as notas; scripts/cofre.py (buscar, indice, verificar, metadados, checkpoint, decisao, pendencia) com 33 testes
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.

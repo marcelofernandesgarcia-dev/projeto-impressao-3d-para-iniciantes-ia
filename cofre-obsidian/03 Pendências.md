@@ -26,7 +26,7 @@ Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `pyth
 - [x] Plano do cofre: V3 a V7 (regras de sessão, enxugar o CLAUDE.md do projeto, anti-alucinação, referências completas, métricas) (quem responde: assistente; desde 2026-09-25; resolvida em 2026-09-25)
 
 ## Técnicas e de licença
-- [ ] Licença da fonte Segoe Script antes de qualquer venda (variantes cursivas) (quem responde: usuário; desde 2026-09-24)
+- [x] Licença da fonte Segoe Script antes de qualquer venda (variantes cursivas) (quem responde: usuário; desde 2026-09-24; resolvida em 2026-09-25)
 - [ ] Folga de encaixe, tombamento mínimo e camada de cor mínima seguem provisórios até haver peça impressa (bloqueia: validar valores; desde 2026-09-24)
 - [x] Conector do Obsidian sem conexão (ECONNREFUSED); os arquivos são gravados direto no cofre (desde 2026-09-25; resolvida em 2026-09-25)
 - [ ] Conector do Obsidian: atualizar a chave na configuração do MCP (guia, passo 4) e reabrir a conversa; rodar python scripts/verificar_obsidian.py (quem responde: usuario; bloqueia: ferramentas do Obsidian na conversa (não é dependência: o cofre é gravado direto); desde 2026-09-25)
