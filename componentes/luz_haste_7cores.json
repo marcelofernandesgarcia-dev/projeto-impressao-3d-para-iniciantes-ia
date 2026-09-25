@@ -1,0 +1,31 @@
+{
+  "nome": "luz_haste_7cores",
+  "categoria": "luz_haste",
+  "descricao": "Luminária USB de 7 cores com cabeça redonda e haste (imagem enviada pelo usuário em 25/09/2026, arquivada em Referências). Nenhuma dimensão foi informada: os valores abaixo são hipótese só para dimensionar o rebaixo e o furo.",
+  "dimensoes": {
+    "cabeca_diametro": {
+      "valor": 25,
+      "unidade": "mm",
+      "natureza": "hipotese",
+      "fonte": "hipótese do assistente em 25/09/2026, sem medida nem informação do usuário; medir o objeto real",
+      "data": "2026-09-25",
+      "confirmado": false
+    },
+    "cabeca_altura": {
+      "valor": 20,
+      "unidade": "mm",
+      "natureza": "hipotese",
+      "fonte": "hipótese do assistente em 25/09/2026, sem medida nem informação do usuário; medir o objeto real",
+      "data": "2026-09-25",
+      "confirmado": false
+    },
+    "haste_diametro": {
+      "valor": 8,
+      "unidade": "mm",
+      "natureza": "hipotese",
+      "fonte": "hipótese do assistente em 25/09/2026, sem medida nem informação do usuário; medir o objeto real",
+      "data": "2026-09-25",
+      "confirmado": false
+    }
+  }
+}

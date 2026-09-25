@@ -1,0 +1,23 @@
+{
+  "nome": "luz_disco_bambu",
+  "categoria": "luz_disco",
+  "descricao": "Disco de LED do kit para impressora Bambu Lab (anúncio do AliExpress enviado pelo usuário em 25/09/2026; USB 5 V, brilho regulável). O anúncio não informa dimensões: os valores abaixo são hipótese só para dimensionar o rebaixo.",
+  "dimensoes": {
+    "diametro": {
+      "valor": 30,
+      "unidade": "mm",
+      "natureza": "hipotese",
+      "fonte": "hipótese do assistente em 25/09/2026, sem medida nem informação do usuário; medir o objeto real",
+      "data": "2026-09-25",
+      "confirmado": false
+    },
+    "espessura": {
+      "valor": 6,
+      "unidade": "mm",
+      "natureza": "hipotese",
+      "fonte": "hipótese do assistente em 25/09/2026, sem medida nem informação do usuário; medir o objeto real",
+      "data": "2026-09-25",
+      "confirmado": false
+    }
+  }
+}

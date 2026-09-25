@@ -8,3 +8,4 @@ resumo: Uma nota por modelo concluído (parâmetros, bounding box, fatiamento, r
 ---
 # Modelos
 Uma nota por modelo concluído (parâmetros, bounding box, fatiamento, resultado). Índice geral: [[Impressão 3D com IA - MOC]].
+- [[Letreiro FAMÍLIA v2 (disco e haste)]]: dois produtos com luz interna, base redonda, 150 mm (25/09/2026)

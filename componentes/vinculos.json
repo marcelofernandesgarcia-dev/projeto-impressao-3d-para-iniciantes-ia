@@ -12,5 +12,14 @@
     "cel_espessura": "galaxy_a57_capa_robusta.espessura",
     "diam_guidao": "guidao_moto.diametro",
     "largura_cinta": "cinta_velcro.largura"
+  },
+  "letreiro_familia_v2_disco": {
+    "luz_diametro": "luz_disco_bambu.diametro",
+    "luz_altura": "luz_disco_bambu.espessura"
+  },
+  "letreiro_familia_v2_haste": {
+    "luz_diametro": "luz_haste_7cores.cabeca_diametro",
+    "luz_altura": "luz_haste_7cores.cabeca_altura",
+    "haste_diametro": "luz_haste_7cores.haste_diametro"
   }
 }

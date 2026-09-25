@@ -16,3 +16,4 @@ Toda ideia, desenho ou imagem que o usuário envia deve ser arquivada aqui **na 
 | [[Referências Gemini FAMÍLIA (IA)]] | Três referências geradas por IA (Gemini) para o letreiro FAMÍLIA | imagens geradas por IA (Gemini), enviadas pelo usuário como inspiração | 2026-09-24 | [[Letreiro FAMÍLIA]] |
 
 Distinção: **obra do autor ou da família** = sempre arquivar; **imagem de IA** = arquivar local como referência, sem redistribuir; **imagem de terceiros com direitos** = só link e descrição.
+| [[Imagem do LED para luz interna (FAMÍLIA v2)]] | Imagem do LED para luz interna (FAMÍLIA v2) | terceiros | 2026-09-25 | letreiro_familia_v2 |

@@ -1,0 +1,11 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "palavra": "FAMILIA"
+    },
+    "largo_demais": {
+      "coracao_largura": 92
+    }
+  }
+}

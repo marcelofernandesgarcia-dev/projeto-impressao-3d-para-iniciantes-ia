@@ -1,0 +1,60 @@
+{
+  "base": {
+    "medidas": [
+      170,
+      170,
+      5
+    ],
+    "componentes": 1
+  },
+  "escrita": {
+    "medidas": [
+      149.96,
+      38.618,
+      10
+    ],
+    "componentes": 1
+  },
+  "coracao": {
+    "medidas": [
+      82.61,
+      45,
+      31.3
+    ],
+    "componentes": 1
+  },
+  "tampa": {
+    "medidas": [
+      79.91,
+      43.65,
+      22.1
+    ],
+    "componentes": 1
+  },
+  "montado": {
+    "medidas": [
+      null,
+      null,
+      null
+    ],
+    "imprimivel": false,
+    "em_pe": true
+  },
+  "montagem_sem_luz": {
+    "medidas": [
+      null,
+      null,
+      null
+    ],
+    "imprimivel": false,
+    "em_pe": true
+  },
+  "maquete_luz": {
+    "medidas": [
+      null,
+      null,
+      null
+    ],
+    "imprimivel": false
+  }
+}

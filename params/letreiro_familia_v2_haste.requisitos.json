@@ -1,0 +1,72 @@
+{
+  "modelo": "letreiro_familia_v2_haste",
+  "observacao": "Versão 2 (25/09/2026). Critérios hipotese precisam da confirmação do usuário; medidas da luz em hipótese.",
+  "requisitos": [
+    {
+      "id": "R1",
+      "texto": "O cabeça e haste da luminária não deve interferir com a base, a tampa nem a bandeja do coração na posição de uso.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "volume de interseção entre a montagem sem luz e a maquete da luz de no máximo 0,5 mm3",
+      "natureza_criterio": "hipotese",
+      "fonte": "as medidas da luz são hipótese até serem medidas (luz_haste_7cores); a análise só vale para elas",
+      "verificacao": {
+        "tipo": "interferencia",
+        "a": "montagem_sem_luz",
+        "b": "maquete_luz",
+        "maximo_mm3": 0.5
+      }
+    },
+    {
+      "id": "R2",
+      "texto": "O rebaixo da tampa deve deixar folga lateral ao cabeça e haste da luminária para que ele entre e saia.",
+      "tipo": "espacial",
+      "metodo": "analise",
+      "criterio": "distância livre de pelo menos 0,4 mm em +X e em -X",
+      "natureza_criterio": "hipotese",
+      "fonte": "folga provisória; depende das medidas reais da luz e de calibração de impressão",
+      "verificacao": {
+        "tipo": "folga_minima",
+        "peca": "montagem_sem_luz",
+        "componente": "maquete_luz",
+        "direcao": [
+          "+X",
+          "-X"
+        ],
+        "minimo_mm": 0.4,
+        "limite_mm": 5,
+        "passo_mm": 0.25
+      }
+    },
+    {
+      "id": "R3",
+      "texto": "A parede frontal do coração deve deixar passar a luz com o filamento vermelho translúcido.",
+      "tipo": "uso",
+      "metodo": "teste",
+      "criterio": "com a luz acesa e o ambiente sem luz forte, a cor vermelha do coração é vista por inteiro, sem manchas escuras nem pontos de luz separados",
+      "natureza_criterio": "hipotese",
+      "fonte": "espessura da parede frontal (1,2 mm) escolhida sem teste; depende do filamento e da impressão",
+      "estado_manual": "pendente"
+    },
+    {
+      "id": "R4",
+      "texto": "O letreiro deve ficar em pé sobre a mesa sem tombar.",
+      "tipo": "uso",
+      "metodo": "demonstracao",
+      "criterio": "em pé sobre a mesa, o letreiro resiste a um toque leve na lateral sem cair",
+      "natureza_criterio": "hipotese",
+      "fonte": "o ciclo só confirma que o centro de massa fica dentro da base; o toque real depende da peça impressa",
+      "estado_manual": "pendente"
+    },
+    {
+      "id": "R5",
+      "texto": "A luz deve poder ser trocada sem desmontar a escrita.",
+      "tipo": "acesso",
+      "metodo": "inspecao",
+      "criterio": "a tampa sai por trás, sem tocar na escrita, e libera o rebaixo da luz",
+      "natureza_criterio": "hipotese",
+      "fonte": "projeto desta versão; verificar na peça impressa",
+      "estado_manual": "pendente"
+    }
+  ]
+}

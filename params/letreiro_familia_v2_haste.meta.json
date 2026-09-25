@@ -1,0 +1,12 @@
+{
+  "maturidade": "M2",
+  "criticidade": "C0",
+  "apresentado_como": "rascunho",
+  "observacao": "Rascunho geométrico com luz interna em HIPÓTESE (medidas do módulo de luz não informadas); nunca impresso; alterações desta versão só valem após validação do usuário.",
+  "origem_da_ideia": "rascunho_do_autor",
+  "referencias": [
+    "Rascunho FAMÍLIA (autor)",
+    "Referências Gemini FAMÍLIA (IA)",
+    "Imagem do LED para luz interna (FAMÍLIA v2)"
+  ]
+}

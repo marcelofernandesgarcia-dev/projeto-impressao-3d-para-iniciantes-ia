@@ -33,6 +33,7 @@ Gerado por `python scripts/cofre.py indice` a partir do campo `resumo` de cada n
 | [[Calibração de folga]] | modelo | preparado-nao-executado | Duas placas de 82 x 26 mm que imprimem deitadas, sem suporte, para descobrir qual folga faz um pino de 5 mm entrar no furo sem ficar frouxo. |
 | [[Índice de modelos]] | modelo | ativo | Uma nota por modelo concluído (parâmetros, bounding box, fatiamento, resultado). Índice geral: Impressão 3D com IA - MOC. |
 | [[Letreiro FAMÍLIA]] | modelo | ativo | Letreiro FAMÍLIA em duas cores, em pé: palavra preta como base, coração vermelho e quatro nomes; aprovado no ciclo e nunca impresso; o autor avaliou que não ficou como esperado. |
+| [[Letreiro FAMÍLIA v2 (disco e haste)]] | modelo | ativo | Letreiro FAMÍLIA v2 em dois produtos, um com luz de disco e outro com luz de haste; base redonda preta, escrita preta, coração vermelho translúcido com luz interna; 150 mm de largura; aprovado no ciclo com as medidas da luz em hipótese; nunca impresso nem apresentado nos programas. |
 | [[Letreiro PAPAI]] | modelo | modelado-e-verificado-nao-impresso | Primeiro letreiro do projeto, feito de um rascunho do usuário: PAPAI grande e "é fo#a!" menor, emendada na base à direita. Texto confirmado pelo usuário como PAPAI (a mensagem trazia "PAPSA"). |
 | [[Letreiro PAPAI v2]] | modelo | ativo | Letreiro PAPAI v2, duas cores: a frase sobreposta à palavra PAPAI; evolução do Letreiro PAPAI, que foi mantido. |
 | [[Placa de teste]] | modelo | modelado-e-verificado | Placa de identificação paramétrica com texto "TESTE" em relevo e dois furos escareados para parafuso M4. Primeiro modelo do projeto (Fase 2). |
@@ -41,6 +42,7 @@ Gerado por `python scripts/cofre.py indice` a partir do campo `resumo` de cada n
 | [[03 Pendências]] | pendencias | ativo | Lista viva das pendências do projeto 3D (o que falta, quem responde e o que bloqueia); acrescentar e resolver com scripts/cofre.py pendencia. |
 | [[Plano - Cofre como memória do projeto]] | plano | aprovado em 25/09/2026; V0 a V7 concluídos; pendências de decisão do usuário (backup do cofre, conector do Obsidian) | Plano para usar o cofre Obsidian como memória principal do projeto 3D (menos tokens, busca rápida, contexto curto por conversa, sem alucinação), incluindo o arquivamento de referências. |
 | [[Plano de Ação - Impressão 3D]] | plano | ativo | Plano de ação do projeto Impressão 3D com IA (fases e escopo); regra: só designs genéricos criados por nós. |
+| [[Imagem do LED para luz interna (FAMÍLIA v2)]] | referencia | arquivada | Imagem do LED para luz interna (FAMÍLIA v2); terceiros. |
 | [[Rascunho FAMÍLIA (autor)]] | referencia | arquivada | Rascunho do letreiro FAMÍLIA (três variações); obra do autor (rascunho manuscrito fotografado). |
 | [[Rascunho PAPAI (autor)]] | referencia | arquivada | Rascunho do letreiro PAPAI; obra do autor (rascunho manuscrito fotografado). |
 | [[Referências Gemini FAMÍLIA (IA)]] | referencia | arquivada | Três referências geradas por IA (Gemini) para o letreiro FAMÍLIA; imagens geradas por IA (Gemini), enviadas pelo usuário como inspiração. |
