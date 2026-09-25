@@ -23,11 +23,12 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 ## Onde estamos
 - Repositório local `C:\Users\marce\Projetos\impressao-3d`; GitHub privado `marcelofernandesgarcia-dev/projeto-impressao-3d-para-iniciantes-ia`.
 - Ciclo `python scripts/ciclo.py <modelo>` verifica fabricação, maturidade, requisitos de uso e retenção espacial.
-- Todos os modelos estão em **M2** (rascunho geométrico); nada foi impresso. Suporte de celular para moto v2 (C3): [[Suporte de celular para moto v2]]. Letreiro FAMÍLIA (C0): [[Letreiro FAMÍLIA]].
+- Todos os modelos estão em **M2** (rascunho geométrico); nada foi impresso. Suporte de celular para moto v2 (C3): **descontinuado** em 2026-09-25 por decisão do usuário, nenhum trabalho adicional ([[Suporte de celular para moto v2]]). Letreiro FAMÍLIA (C0): [[Letreiro FAMÍLIA]].
 - Skills do projeto: [[Skill ideia-para-peca-3d]], [[Skill openscad-parametrico]], [[Skill uso-e-viabilidade-3d]] e `acompanhamento-visual` (ritual de telas).
 
 ## Últimas atividades
 
+- 2026-09-25 12:59: Atualizado Estado atual: seções Onde estamos e Próximo passo ainda citavam o suporte de celular v2 como ativo/aguardando validação; corrigido para refletir a descontinuação já registrada em Decisões e Pendências
 - 2026-09-25 12:56: Consolidada pendência do conector do Obsidian e backup automático na main, confirmando (verificar_obsidian.py rodado em sessão remota) que só é resolvível em sessão local; PR #1 fechado sem merge por conter outras mudanças fora de escopo (letreiro FAMÍLIA, licença de fonte)
 - 2026-09-25 12:40: Descontinuado o suporte de celular para moto v2 por decisão do usuário; pendências relacionadas ao produto marcadas como resolvidas (registro na cópia versionada cofre-obsidian/, a reconciliar com o cofre local)
 - 2026-09-25 08:52: Encerramento: conector do Obsidian reconfigurado pelo usuario (falta reabrir o Claude e rodar scripts/verificar_obsidian.py); backup no Drive feito; proximo passo: extrair a proporcao do rascunho FAMILIA e refazer o letreiro (v2), em conversa nova
@@ -40,7 +41,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
 2. Refazer o letreiro FAMÍLIA (v2) com a proporção extraída do rascunho arquivado; depende das respostas listadas em [[03 Pendências]].
-3. Suporte de celular v2: aguarda a validação do usuário e os dados do componente.
+3. ~~Suporte de celular v2: aguarda a validação do usuário e os dados do componente.~~ Descontinuado em 2026-09-25; não tratar mais sobre esse suporte.
 
 ## Onde está cada coisa
 - Código e testes: `scripts/`, `lib/`, `modelos/`, `params/`, `componentes/`, `tests/`. Skills: `.claude/skills/`.
