@@ -318,7 +318,36 @@ def normalizar_meta(valor):
     if origem in ("rascunho_do_autor", "imagem_de_ia") and not referencias:
         raise ErroConfiguracao(f"origem_da_ideia '{origem}' exige 'referencias': arquive o rascunho ou a imagem no cofre "
                                "(scripts/referencias.py) e cite a nota")
+    if origem in ("rascunho_do_autor", "imagem_de_ia") and int(valor["maturidade"][1]) >= 3:
+        _exigir_fidelidade(valor, origem)
     return {**valor, "apresentado_como": apresentado}
+
+
+RESULTADOS_DE_FIDELIDADE = ("aprovada", "ajustar", "voltar")
+
+
+def _exigir_fidelidade(valor, origem):
+    """Portão de design: peça que nasce de rascunho ou imagem só passa de M2 depois de comparada com a referência.
+
+    Nasceu do letreiro FAMÍLIA v2 (25/09/2026): passou em todas as verificações físicas e o usuário o achou abaixo do que
+    imaginava, porque a comparação com a referência e as alternativas foram puladas. Exige: pelo menos 2 alternativas geradas,
+    a prancha comparativa e o resultado do checklist de fidelidade preenchido com o usuário, e resultado 'aprovada'.
+    """
+    fid = valor.get("fidelidade")
+    base = (f"maturidade {valor['maturidade']} com origem_da_ideia '{origem}' exige o bloco 'fidelidade' "
+            "(skill ideia-para-peca-3d, etapas 4 e 6)")
+    if not isinstance(fid, dict):
+        raise ErroConfiguracao(base + ": {'alternativas': n, 'prancha': arquivo, 'checklist': nota, 'resultado': 'aprovada'}")
+    alternativas = fid.get("alternativas")
+    if not (isinstance(alternativas, int) and not isinstance(alternativas, bool) and alternativas >= 2):
+        raise ErroConfiguracao(base + ": 'alternativas' deve ser um inteiro >= 2 (variantes geradas e comparadas)")
+    for campo in ("prancha", "checklist"):
+        if not (isinstance(fid.get(campo), str) and fid[campo].strip()):
+            raise ErroConfiguracao(base + f": '{campo}' ausente (arquivo da prancha comparativa; nota do checklist preenchido)")
+    if fid.get("resultado") not in RESULTADOS_DE_FIDELIDADE:
+        raise ErroConfiguracao(base + f": 'resultado' deve ser um de {', '.join(RESULTADOS_DE_FIDELIDADE)}")
+    if fid["resultado"] != "aprovada":
+        raise ErroConfiguracao(base + f": resultado '{fid['resultado']}' não libera M3 ou acima; ajuste o design e refaça a comparação")
 
 
 def rotulo_permitido(meta, produto_minimo):

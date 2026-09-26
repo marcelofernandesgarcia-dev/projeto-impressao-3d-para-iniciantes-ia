@@ -47,6 +47,9 @@ Gere variantes paramétricas com rótulo e diga **a diferença de cada uma em um
 - Preencha `referencias/checklist-fidelidade.md` **com o usuário**: ele aponta o que difere. Registre a resposta literal.
 - Se a distância for de estilo (letra, acabamento) e o modelo não alcançar, diga isso: proponha vetorização do traço (Bloco 3) ou outro processo, em vez de fingir que resolveu.
 
+### 6b. Portão de design (obrigatório antes de apresentar e antes de M3)
+Responda por escrito, na nota do modelo, às perguntas de `referencias/criterios-de-design.md` (silhueta, volume, composição, estilo da letra, acabamento visível, base, detalhes, cor e material), olhando a prancha. Só depois apresente a peça nos programas e narre as decisões. Para ideias de `rascunho_do_autor` ou `imagem_de_ia`, o `params/<modelo>.meta.json` só aceita maturidade M3 ou acima com o bloco `fidelidade` (`alternativas` >= 2, `prancha`, `checklist`, `resultado: "aprovada"`); o ciclo reprova sem ele. Ciclo verde **não** é sinal de que o design está bom.
+
 ### 7. Registrar e aprender
 - Nota no cofre `Impressão 3D/` e cópia para `cofre-obsidian/` no repositório; commit e push.
 - Todo problema novo entra em `referencias/catalogo-problemas.md` com sintoma, causa e solução, e no banco do ebook (`ebook/erros.json`).
@@ -62,7 +65,8 @@ Gere variantes paramétricas com rótulo e diga **a diferença de cada uma em um
 
 ## Arquivos desta skill
 - `referencias/catalogo-problemas.md`: sintoma, causa, solução (todos vividos neste projeto).
-- `referencias/checklist-fidelidade.md`: perguntas para comparar peça e referência.
+- `referencias/checklist-fidelidade.md`: perguntas para comparar peça e referência (com o usuário).
+- `referencias/criterios-de-design.md`: critérios de aparência, volume e fidelidade que o ciclo não verifica (portão 6b).
 - `referencias/cores-e-acabamentos.md`: como traduzir "bronze", "vidro", "madeira" em decisões reais.
 - `modelos-de-documento/entendimento.md` e `variantes.md`: gabaritos das etapas 1 e 4.
 - `scripts/prancha_comparativa.py`: gera a página lado a lado (só biblioteca padrão do Python).

@@ -89,5 +89,12 @@
     "causa": "O include relativo do modelo quebrou fora da pasta do projeto e o OpenSCAD não gera arquivo quando a cena falha; ausência de arquivo foi lida como 'sem colisão'.",
     "correcao": "Cena vazia por erro do OpenSCAD é falha da verificação, nunca aprovação; sentinelas: componente parado dá volume zero e o sentido da placa deve bater.",
     "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Peça aprovada em todas as verificações, mas abaixo do esperado no design",
+    "o_que_deu_errado": "O letreiro FAMÍLIA v2 passou no ciclo, na verificação espacial e nos testes, e o usuário o avaliou como bom porém abaixo do que imaginava (coração sem volume e cortado, nomes fora do coração, faixa de ligação visível).",
+    "causa": "As etapas de alternativas, prancha comparativa e checklist de fidelidade da skill ideia-para-peca-3d foram puladas; a peça foi apresentada sem comparar com as imagens de referência.",
+    "correcao": "Portão de design: critérios em referencias/criterios-de-design.md e bloco 'fidelidade' no meta.json, exigido para maturidade M3 ou acima quando a ideia vem de rascunho ou imagem (scripts/regras.py).",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
   }
 ]

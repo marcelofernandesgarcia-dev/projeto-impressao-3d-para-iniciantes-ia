@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 00:19: Plano de melhoria de design executado: comparacao v2 x referencia, criterios de design, portao 6b na skill, gate de fidelidade no meta (regras.py, 5 testes), catalogo e ebook atualizados; proxima versao do letreiro aguarda decisao do usuario
 - 2026-09-26 00:11: Atividade do letreiro FAMILIA v2 encerrada a pedido; A1 e A2 fatiados no Bambu Studio; avaliacao do usuario: bom, mas abaixo do imaginado, melhorar tecnicas de criacao e design; uso dos programas melhora o aprendizado do usuario
 - 2026-09-25 23:57: Filamento definido por projeto (cor no project_settings de cada 3MF em stl/placas): preto A1 A2 B1 B2, vermelho translucido A3 B3; perfil translucido a confirmar na interface; scripts/definir_filamento_3mf.py com testes
 - 2026-09-25 17:42: Placas por cor montadas no Bambu Studio: 6 projetos salvos em stl/placas (A1 a A3, B1 a B3), gerados por scripts/placas_3mf.py --stl-por-placa; A2 e B2 juntam escrita e tampa numa placa
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 17:05: Letreiro FAMILIA v2 criado em dois produtos (luz de disco e luz de haste): base redonda, escrita, coracao translucido e tampa; ciclo aprovado com medidas das luzes em hipotese; 11 testes novos; nao apresentado nos programas (aguarda pergunta e medidas do usuario)
 - 2026-09-25 12:59: Atualizado Estado atual: seções Onde estamos e Próximo passo ainda citavam o suporte de celular v2 como ativo/aguardando validação; corrigido para refletir a descontinuação já registrada em Decisões e Pendências
 - 2026-09-25 12:56: Consolidada pendência do conector do Obsidian e backup automático na main, confirmando (verificar_obsidian.py rodado em sessão remota) que só é resolvível em sessão local; PR #1 fechado sem merge por conter outras mudanças fora de escopo (letreiro FAMÍLIA, licença de fonte)
-- 2026-09-25 12:40: Descontinuado o suporte de celular para moto v2 por decisão do usuário; pendências relacionadas ao produto marcadas como resolvidas (registro na cópia versionada cofre-obsidian/, a reconciliar com o cofre local)
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.

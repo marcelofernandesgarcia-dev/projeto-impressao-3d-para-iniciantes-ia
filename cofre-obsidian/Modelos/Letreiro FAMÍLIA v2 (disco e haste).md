@@ -39,3 +39,6 @@ As dimensões das duas luzes não foram informadas nem constam nos anúncios: di
 
 ## Verificação no ciclo (25/09/2026)
 Aprovado nos dois produtos. R1 (sem interferência da luz) e R2 (folga lateral de 0,4 mm) verificados **para as medidas em hipótese**; R3 (luz atravessa a parede), R4 (estabilidade em pé) e R5 (troca da luz por trás) pendentes de peça impressa. Ver [[03 Pendências]] e [[02 Decisões]].
+
+## Avaliação do usuário e melhoria
+Bom, mas abaixo do imaginado (25/09/2026). Análise e regras novas em [[Melhoria de design - lições do letreiro FAMÍLIA v2]].

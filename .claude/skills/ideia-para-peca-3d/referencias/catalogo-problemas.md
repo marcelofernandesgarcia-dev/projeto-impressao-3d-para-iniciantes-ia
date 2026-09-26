@@ -24,3 +24,8 @@ Cada linha é um problema já vivido neste projeto. **Acrescente** um item sempr
 | Medida implausível aceita (450 mm, 250 mm) | Sem faixa plausível nem confirmação de unidade | Faixas parametrizadas e confirmação explícita fora da faixa | `suporte_celular_moto` |
 | Rascunho apresentado como aprovado | Sem rótulo de maturidade | `params/<modelo>.meta.json` (M0 a M5, C0 a C3); o ciclo barra o rótulo de produto | `suporte_celular_moto` |
 | Verificação espacial 'livre em tudo' por erro silencioso | Cena falhou e a falta de arquivo foi lida como sem colisão | Cena vazia é falha; sentinelas de sentido conhecido | varredura de retenção |
+| Design abaixo do esperado com todas as verificações verdes | Etapas de alternativas e de comparação com a referência foram puladas; dimensões vieram de estimativa de foto | Portão 6b, critérios de design e bloco `fidelidade` exigido no meta para M3 ou acima | `letreiro_familia_v2` |
+| Coração sem volume, cortado na base, com nomes fora dele | Forma reduzida a bandeja achatada por facilidade de impressão e da luz; referência tem coração cheio e nomes dentro | Declarar ao usuário a troca entre fidelidade e impressão; modelar volume com `hull` de esferas ou `rotate_extrude`; nomes na superfície do coração | `letreiro_familia_v2` |
+| Faixa de ligação e fendas da base ficam visíveis como degrau | Encaixe pensado só para montar, sem desenho da aparência | Esconder a ligação ou desenhá-la como placa ou plinto; fenda com moldura | `letreiro_familia_v2` |
+| Nomes em letra estreita com sublinhado e espinha | Solução de conectividade da v1 repetida sem revisar o estilo pedido (cursiva, dentro do coração) | Perguntar o estilo; para nomes em relevo sobre o coração, peça separada de inserção | `letreiro_familia_v2` |
+

@@ -1,7 +1,7 @@
 ---
 tipo: indice
 status: gerado
-data: 2026-09-25
+data: 2026-09-26
 resumo: Índice gerado das notas do projeto 3D, com tipo, status e resumo de uma linha; use a busca (scripts/cofre.py buscar) antes de abrir notas inteiras.
 ---
 # Índice das notas
@@ -21,6 +21,7 @@ Gerado por `python scripts/cofre.py indice` a partir do campo `resumo` de cada n
 | [[Estudo de OpenSCAD e plano da skill - 24-09-2026]] | estudo | ativo | Estudo de vídeos sobre OpenSCAD, teste do PythonSCAD e plano da skill openscad-parametrico (versão 3). |
 | [[Estudo de quatro vídeos e plano da skill - 24-09-2026]] | estudo | ativo | Estudo de quatro vídeos de referência e o plano que originou a skill ideia-para-peca-3d. |
 | [[Estudo de uso e viabilidade - 24-09-2026]] | estudo | ativo | Estudo de uso, análise espacial e viabilidade de peças 3D: diagnóstico, teste de retenção, 12 temas, categorias de peça e plano de fases F0 a F8. |
+| [[Melhoria de design - lições do letreiro FAMÍLIA v2]] | estudo | ativo | Comparação do letreiro FAMÍLIA v2 com as referências (rascunho do autor e imagens de IA), lista do que faltou no design, causas de processo e técnica, e as regras criadas (critérios de design, portão 6b e bloco fidelidade exigido pelo ciclo). |
 | [[Vídeos de referência - 24-09-2026]] | estudo | para-validacao | Aprendizados de vídeos de referência sobre letreiros e OpenSCAD; as transcrições são legendas automáticas e os valores citados não foram confirmados por fonte oficial. |
 | [[Bambu Lab A1 mini - Restrições de projeto]] | guia | parcialmente-verificado | Restrições da impressora Bambu Lab A1 mini usadas no projeto; valores vêm de resultados de busca das páginas oficiais (bloqueadas ao acesso direto), a reconferir antes da compra. |
 | [[Ferramentas integradas ao Claude - Impressão 3D]] | guia | ativo | Nenhum MCP de OpenSCAD nesta fase. O Claude Code chama o executável pelo terminal: menos dependências e nenhum código de terceiros. |

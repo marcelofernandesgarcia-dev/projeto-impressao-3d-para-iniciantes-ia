@@ -36,6 +36,38 @@ class TestNormalizarMeta(unittest.TestCase):
                     regras.normalizar_meta(caso)
 
 
+class TestPortaoDeFidelidade(unittest.TestCase):
+    BASE = {"maturidade": "M3", "criticidade": "C0", "origem_da_ideia": "rascunho_do_autor", "referencias": ["Nota"]}
+    FIDELIDADE = {"alternativas": 2, "prancha": "stl/pranchas/x.png", "checklist": "Checklist x", "resultado": "aprovada"}
+
+    def test_m2_nao_exige_fidelidade(self):
+        regras.normalizar_meta({**self.BASE, "maturidade": "M2"})
+
+    def test_m3_com_fidelidade_completa_passa(self):
+        regras.normalizar_meta({**self.BASE, "fidelidade": self.FIDELIDADE})
+
+    def test_m3_sem_fidelidade_ou_incompleta_reprova(self):
+        ruins = [None, "x", {}, {**self.FIDELIDADE, "alternativas": 1}, {**self.FIDELIDADE, "alternativas": True},
+                 {**self.FIDELIDADE, "prancha": " "}, {**self.FIDELIDADE, "checklist": None},
+                 {**self.FIDELIDADE, "resultado": "talvez"}, {**self.FIDELIDADE, "resultado": "ajustar"},
+                 {**self.FIDELIDADE, "resultado": "voltar"}]
+        for fid in ruins:
+            with self.subTest(fid=fid):
+                meta = dict(self.BASE)
+                if fid is not None:
+                    meta["fidelidade"] = fid
+                with self.assertRaises(regras.ErroConfiguracao):
+                    regras.normalizar_meta(meta)
+
+    def test_origem_sem_rascunho_ou_imagem_nao_exige(self):
+        regras.normalizar_meta({"maturidade": "M4", "criticidade": "C0", "origem_da_ideia": "proprio"})
+
+    def test_mensagem_aponta_a_skill(self):
+        with self.assertRaises(regras.ErroConfiguracao) as ctx:
+            regras.normalizar_meta(self.BASE)
+        self.assertIn("ideia-para-peca-3d", str(ctx.exception))
+
+
 class TestRotuloPermitido(unittest.TestCase):
     def meta(self, maturidade, criticidade, apresentado="produto"):
         return {"maturidade": maturidade, "criticidade": criticidade, "apresentado_como": apresentado}
