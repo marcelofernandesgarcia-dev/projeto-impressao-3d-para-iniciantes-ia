@@ -28,4 +28,7 @@ Cada linha é um problema já vivido neste projeto. **Acrescente** um item sempr
 | Coração sem volume, cortado na base, com nomes fora dele | Forma reduzida a bandeja achatada por facilidade de impressão e da luz; referência tem coração cheio e nomes dentro | Declarar ao usuário a troca entre fidelidade e impressão; modelar volume com `hull` de esferas ou `rotate_extrude`; nomes na superfície do coração | `letreiro_familia_v2` |
 | Faixa de ligação e fendas da base ficam visíveis como degrau | Encaixe pensado só para montar, sem desenho da aparência | Esconder a ligação ou desenhá-la como placa ou plinto; fenda com moldura | `letreiro_familia_v2` |
 | Nomes em letra estreita com sublinhado e espinha | Solução de conectividade da v1 repetida sem revisar o estilo pedido (cursiva, dentro do coração) | Perguntar o estilo; para nomes em relevo sobre o coração, peça separada de inserção | `letreiro_familia_v2` |
+| Prancha comparativa gravada como .png não abre | O script gera página HTML; extensão errada gravada por mim | Usar `--saida arquivo.html`; o script agora recusa outra extensão | `prancha_comparativa.py` |
+| Texto claro sobre placa escura impossível com duas cores | Só há preto e vermelho; texto preto sobre base preta não se lê | Usar a outra cor no relevo (nomes vermelhos sobre placa preta) | alternativa B do letreiro |
+| Ruído e falha com inserção coplanar | Face do inserto coincide com a face da peça | Começar o inserto 0,05 mm antes da face | alternativa C do letreiro |
 

@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 00:37: Melhorias de design adotadas como aprendizado: tecnicas-de-design.md na skill, nota de tecnicas no cofre, catalogo, ebook (capitulo 10 e erros), prancha recusa extensao diferente de .html
 - 2026-09-26 00:28: Alternativas de coracao e nomes geradas (A cheio e cursiva no relevo; B oco com luz e placa; C plano e gravado) em modelos/letreiro_familia_v3_alternativas.scad, prancha comparativa com a referencia, aberto no OpenSCAD; aguarda checklist de fidelidade e escolha do usuario
 - 2026-09-26 00:19: Plano de melhoria de design executado: comparacao v2 x referencia, criterios de design, portao 6b na skill, gate de fidelidade no meta (regras.py, 5 testes), catalogo e ebook atualizados; proxima versao do letreiro aguarda decisao do usuario
 - 2026-09-26 00:11: Atividade do letreiro FAMILIA v2 encerrada a pedido; A1 e A2 fatiados no Bambu Studio; avaliacao do usuario: bom, mas abaixo do imaginado, melhorar tecnicas de criacao e design; uso dos programas melhora o aprendizado do usuario
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 17:15: Impressao por cor registrada: 3 impressoes por produto (base preta; escrita e tampa pretas juntas; coracao vermelho translucido); teste de encaixe na mesa
 - 2026-09-25 17:12: Letreiro FAMILIA v2 (disco e haste) aberto no OpenSCAD (2 janelas no notebook) e montado do disco importado no Bambu Studio (janela unica na AOC da direita); regra passa a ser usar sempre os programas sem perguntar
 - 2026-09-25 17:05: Letreiro FAMILIA v2 criado em dois produtos (luz de disco e luz de haste): base redonda, escrita, coracao translucido e tampa; ciclo aprovado com medidas das luzes em hipotese; 11 testes novos; nao apresentado nos programas (aguarda pergunta e medidas do usuario)
-- 2026-09-25 12:59: Atualizado Estado atual: seções Onde estamos e Próximo passo ainda citavam o suporte de celular v2 como ativo/aguardando validação; corrigido para refletir a descontinuação já registrada em Decisões e Pendências
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.

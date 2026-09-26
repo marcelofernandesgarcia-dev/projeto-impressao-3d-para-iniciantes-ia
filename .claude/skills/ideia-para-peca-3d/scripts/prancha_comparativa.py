@@ -113,6 +113,9 @@ def principal(argv=None):
         return 2
     if args.saida:
         saida = Path(args.saida)
+        if saida.suffix.lower() != ".html":
+            print(f"ERRO: a prancha é uma página HTML; use --saida com a extensão .html (recebido: {saida.name})", file=sys.stderr)
+            return 2
     else:
         nome = "".join(c if c.isalnum() else "_" for c in args.titulo).strip("_") or "prancha"
         saida = RAIZ / "stl" / "pranchas" / f"{nome}.html"

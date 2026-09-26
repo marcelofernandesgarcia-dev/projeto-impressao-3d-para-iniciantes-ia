@@ -98,6 +98,21 @@ class TestLinhaDeComando(unittest.TestCase):
             self.assertEqual(codigo, 2)
 
 
+class TestSaidaSoHtml(unittest.TestCase):
+    def test_saida_png_e_recusada_com_mensagem_clara(self):
+        # erro real de 26/09/2026: a prancha foi gravada como .png e era HTML; agora a extensão errada é recusada
+        with tempfile.TemporaryDirectory() as pasta:
+            ref = escrever(pasta, "r.png")
+            destino = Path(pasta) / "prancha.png"
+            buf_out, buf_err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(buf_out), contextlib.redirect_stderr(buf_err):
+                codigo = p.principal(["--ref", str(ref), "--legenda-ref", "a", "--modelo", str(ref), "--legenda-modelo", "b",
+                                      "--titulo", "T", "--saida", str(destino)])
+            self.assertEqual(codigo, 2)
+            self.assertIn(".html", buf_err.getvalue())
+            self.assertFalse(destino.exists())
+
+
 class TestIntegridadeDaSkill(unittest.TestCase):
     def test_arquivos_previstos_existem(self):
         for relativo in ("SKILL.md", "referencias/catalogo-problemas.md", "referencias/checklist-fidelidade.md",

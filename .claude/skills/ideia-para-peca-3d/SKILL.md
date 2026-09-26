@@ -66,6 +66,7 @@ Responda por escrito, na nota do modelo, às perguntas de `referencias/criterios
 ## Arquivos desta skill
 - `referencias/catalogo-problemas.md`: sintoma, causa, solução (todos vividos neste projeto).
 - `referencias/checklist-fidelidade.md`: perguntas para comparar peça e referência (com o usuário).
+- `referencias/tecnicas-de-design.md`: como fazer no OpenSCAD (chanfro, superfície bombeada, espiga escondida, forma inteira, comparação na mesma vista).
 - `referencias/criterios-de-design.md`: critérios de aparência, volume e fidelidade que o ciclo não verifica (portão 6b).
 - `referencias/cores-e-acabamentos.md`: como traduzir "bronze", "vidro", "madeira" em decisões reais.
 - `modelos-de-documento/entendimento.md` e `variantes.md`: gabaritos das etapas 1 e 4.

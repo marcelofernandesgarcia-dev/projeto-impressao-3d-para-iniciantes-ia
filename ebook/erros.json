@@ -96,5 +96,12 @@
     "causa": "As etapas de alternativas, prancha comparativa e checklist de fidelidade da skill ideia-para-peca-3d foram puladas; a peça foi apresentada sem comparar com as imagens de referência.",
     "correcao": "Portão de design: critérios em referencias/criterios-de-design.md e bloco 'fidelidade' no meta.json, exigido para maturidade M3 ou acima quando a ideia vem de rascunho ou imagem (scripts/regras.py).",
     "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Prancha comparativa gravada com extensão de imagem",
+    "o_que_deu_errado": "A prancha foi salva como .png e o arquivo não abria como imagem.",
+    "causa": "O script gera uma página HTML; a extensão foi escolhida sem ler o uso do script.",
+    "correcao": "O script recusa --saida que não termine em .html (com teste).",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
   }
 ]

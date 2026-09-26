@@ -38,3 +38,6 @@ Parecer do usuário (25/09/2026): "a criação ficou boa, porém abaixo do que i
 4. Apresentar nos programas, narrando cada decisão.
 
 Nada disso foi modelado ainda.
+
+## Atualização de 26/09/2026
+O usuário pediu que as melhorias sejam adotadas como aprendizado: ver [[Técnicas de design - aprendidas no letreiro FAMÍLIA]]. Alternativas geradas em [[Letreiro FAMÍLIA - alternativas de coração e nomes]].

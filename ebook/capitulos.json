@@ -94,6 +94,17 @@
       "padroes": [
         "Licenciamento"
       ]
+    },
+    {
+      "ordem": 10,
+      "slug": "do-desenho-ao-design",
+      "titulo": "Do desenho ao design: comparar com a referência",
+      "padroes": [
+        "Melhoria de design",
+        "alternativas de coração",
+        "Técnicas de design",
+        "Letreiro FAMÍLIA v2"
+      ]
     }
   ]
 }
