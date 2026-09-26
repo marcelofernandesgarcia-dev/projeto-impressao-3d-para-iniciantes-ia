@@ -44,3 +44,5 @@ Pedido do usuário depois de ver a versão em relevo no Bambu Studio ("ficou bom
 - **Não foi feito:** filamento branco e preto reais; a montagem depende de colar a figura no bolso e de colar as 3 peças pequenas; a cor "preto/branco" no Bambu aparece igual (perfil único PLA Basic).
 - **Outra leitura possível do pedido, não construída:** empilhar o branco sobre uma base preta na mesma impressão, com pausa de troca de filamento por altura (não serve para cores no mesmo nível, como a viseira).
 - **Lição do dia:** abrir o `.scad` no OpenSCAD não mostra o modelo; é preciso F5 e conferir por captura. Uma janela travada do Lenovo Vantage (processo sem resposta) cobria a área de visualização do OpenSCAD no notebook; foi minimizada sem sucesso (janela fantasma). Depende de o usuário fechar esse programa.
+
+- **Atualização 26/09/2026 (mesma tarde):** o usuário autorizou encerrar o Lenovo Vantage travado; o processo foi encerrado e o OpenSCAD passou a mostrar o conjunto montado (F5, vista de topo) sem janela por cima. No conjunto, o verde é o preto do fundo aparecendo pela viseira e pelos pneus.
