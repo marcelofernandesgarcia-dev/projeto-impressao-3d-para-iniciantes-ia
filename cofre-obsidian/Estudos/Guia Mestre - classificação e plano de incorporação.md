@@ -40,8 +40,8 @@ Texto de origem: [[Fonte - Guia Mestre de impressão 3D (pesquisa do usuário, t
 | 1 | Registro: fonte integral, esta classificação, tabela de folgas em `ajustes-e-tolerancias.md`, memória do assistente | **concluída em 26/09/2026** |
 | 2 | Técnicas de código: escultor e épsilon, folgas por tipo de encaixe na config, `furo_gota`, `vistas.py`, `comparar_malhas.py`, regra da face voltada para a mesa | **concluída em 26/09/2026** (detalhes abaixo) |
 | 3 | Briefing de peça | **concluída em 26/09/2026** (detalhes abaixo) |
-| 4 | Fatiamento avançado nos projetos A1, A2 e A3 | aguardando |
-| 5 | Repertório de estilos e backlog | aguardando |
+| 4 | Fatiamento avançado nos projetos A1, A2 e A3 | **agendada para mais tarde** (sem data, a pedido do usuário em 26/09/2026) |
+| 5 | Repertório de estilos e backlog | **agendada para mais tarde** (sem data) |
 
 ## Como serão usadas as informações
 Ver a tabela "Como cada incorporação será usada" na página de apresentação; em resumo: regras e valores entram como **informado** e sobem para **confirmado** com peça impressa e medida; ferramentas novas só com plano e verificação de licença, manutenção e segurança; dado pessoal da família nunca vai a serviço externo.
