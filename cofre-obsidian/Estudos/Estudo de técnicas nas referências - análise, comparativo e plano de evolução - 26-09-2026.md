@@ -129,3 +129,6 @@ Cada etapa segue o protocolo do projeto: plano antes de alterar arquivos, cofre 
 - Relatos de tolerância vêm de comentários de terceiros e não valem para a impressora do usuário.
 - Litofania: o recurso de leitura de imagem do OpenSCAD instalado ainda não foi conferido.
 - Nada aqui altera as skills; as propostas só entram depois da validação.
+
+## Atualização de 26/09/2026: estudo de 6 modelos CC0 em arquivo
+O plano E1 a E8 foi aprovado e o usuário pediu o estudo completo de modelos de domínio público abertos no Bambu Studio. Resultado, achados, comparativo e efeito no plano: [[Estudo de 5 modelos CC0 no Bambu Studio - análise e lições - 26-09-2026]]. Confirmado em arquivo: cor por peças em placas separadas e cor por volumes com filamento próprio (com custo de 47% em descarte medido no fatiador). **Em aberto:** a pausa de camada não aparece em nenhum dos 6 arquivos.

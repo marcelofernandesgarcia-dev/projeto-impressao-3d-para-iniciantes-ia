@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 16:29: 5 modelos CC0 + exemplo estudados por completo: 3MF lidos, fatiados na A1 mini, fichas 00 a 05 e sintese no cofre, ferramenta estudar_3mf com testes; capitulo 16 do ebook atualizado
 - 2026-09-26 15:45: Estudo de tecnicas nas referencias: 21 modelos lidos, analise por familia, comparativo antes e agora, plano E1-E8, material do ebook (capitulo 16) e Artifact para revisao
 - 2026-09-26 15:26: Acervo de referencias web: 220 imagens em 22 temas (MakerWorld e Pinterest), script referencias_web.py com testes, ficha de estudo e mapa de tecnicas; Printables bloqueado por verificacao anti-robo; classificacao de cor por busca (hipotese)
 - 2026-09-26 14:40: Escudo v2 (robo 35 mm, linhas vazadas): ciclo aprovado M2, aberto no OpenSCAD e Bambu, pausa na camada 13, fatiado 4,84 g e 17 min; prancha v1 x v2 enviada
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 13:27: Chaveiro do robozinho (teste): referencia arquivada, camadas SVG, modelo em relevo 50 mm, ciclo aprovado em M2, aberto no OpenSCAD e Bambu Studio; falta validacao do usuario, variante e prancha
 - 2026-09-26 02:47: Licoes validadas pelo usuario: 2 transversais na memoria do assistente, 2 do projeto no CLAUDE.md; nota Aprendizados validados criada
 - 2026-09-26 02:42: Encerramento da sessao de 24 a 26/09/2026: notebook Fronteiras (fases 1 a 4), ebook (reimportado, 15 capitulos, revisao assistida de 286 licoes), apresentacao do projeto; 638 testes; metricas registradas; backup feito; proximo passo: conversa nova
-- 2026-09-26 02:33: Revisao assistida das licoes do ebook: folga 0,3 corrigida em 7 fontes, mascara de caminho pessoal no importador, notas operacionais e duplicatas fora do ebook, banco recriado (280 licoes, 15 capitulos); revisao humana continua com o usuario
 
 ## Próximo passo
 1. **Abrir conversa nova** (a sessão de 24 a 26/09/2026 teve 43 h, 6 compactações e contexto de 965 mil tokens; ver [[Métricas de sessão]]) e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.

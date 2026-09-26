@@ -39,3 +39,6 @@ fonte: mensagens do usuário em 26/09/2026; títulos e imagens do acervo em Refe
 
 ## Aprofundamento (26/09/2026)
 Análise por família de técnica, ganho com as imagens, comparativo antes e agora, plano de evolução e material para o ebook: [[Estudo de técnicas nas referências - análise, comparativo e plano de evolução - 26-09-2026]].
+
+## Confirmado em arquivo (26/09/2026)
+Seis 3MF de domínio público foram lidos por completo: [[Estudo de 5 modelos CC0 no Bambu Studio - análise e lições - 26-09-2026]]. As técnicas 3 (peças separadas) e 4 e 1 (cor por volumes com filamento próprio) têm agora exemplo em arquivo; a técnica 1 por **pausa de camada** continua só por descrição.
