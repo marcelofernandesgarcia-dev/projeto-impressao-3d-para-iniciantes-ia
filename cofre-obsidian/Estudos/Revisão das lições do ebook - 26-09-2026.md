@@ -2,12 +2,12 @@
 tipo: registro
 status: ativo
 data: 2026-09-26
-resumo: Revisão assistida por IA das lições do banco do ebook (321 antes, 280 depois): achados, correções feitas nas fontes e no importador, o que ficou de fora do ebook e o que continua dependendo da revisão humana do usuário.
+resumo: Revisão assistida por IA das lições do banco do ebook (321 antes, 286 depois, contando esta nota): achados, correções feitas nas fontes e no importador, o que ficou de fora do ebook e o que continua dependendo da revisão humana do usuário.
 fonte: varredura automatizada do banco ebook/ebook.sqlite em 26/09/2026 e correções nos arquivos de origem; conferência com config/projeto.json
 ---
 # Revisão das lições do ebook (26/09/2026)
 
-Contexto: [[Registro - Banco de dados do ebook]], [[Guia Mestre - classificação e plano de incorporação]] e [[Notebook Fronteiras - classificação e plano de incorporação]]. **Limite importante:** esta é uma **revisão assistida por IA**. Ela **não** marca nenhuma lição como `revisado_por_humano`; a marca continua em 0 nas 280 lições, e o ebook segue com o aviso "aguardando revisão humana antes de publicar". Só o usuário pode dar essa revisão.
+Contexto: [[Registro - Banco de dados do ebook]], [[Guia Mestre - classificação e plano de incorporação]] e [[Notebook Fronteiras - classificação e plano de incorporação]]. **Limite importante:** esta é uma **revisão assistida por IA**. Ela **não** marca nenhuma lição como `revisado_por_humano`; a marca continua em 0 nas 286 lições, e o ebook segue com o aviso "aguardando revisão humana antes de publicar". Só o usuário pode dar essa revisão.
 
 ## O que foi verificado (por varredura do banco)
 Dado pessoal (nome de familiar, CPF, e-mail), termos institucionais, caminho pessoal, segredo ou credencial, números desatualizados (folga), suporte v2 tratado como ativo, hipótese sem marca, lições duplicadas, muito curtas ou muito longas, e marca de IA.
@@ -27,7 +27,7 @@ Dado pessoal (nome de familiar, CPF, e-mail), termos institucionais, caminho pes
 | Lições muito curtas (menos de 80 caracteres) | 5 | só títulos de índice; sem ação |
 
 ## Situação depois da revisão
-280 lições, todas com capítulo; 15 capítulos; 7 fontes de links; 28 pendências extraídas; 21 medições (3 não verificadas: folga, camada de cor e tombamento). Banco recriado do zero e conferido por teste (`tests/test_ebook_curadoria.py`).
+286 lições, todas com capítulo; 15 capítulos; 7 fontes de links; 28 pendências extraídas; 21 medições (3 não verificadas: folga, camada de cor e tombamento). Banco recriado do zero e conferido por teste (`tests/test_ebook_curadoria.py`).
 
 | Capítulo | Lições |
 |---|---|
@@ -44,11 +44,11 @@ Dado pessoal (nome de familiar, CPF, e-mail), termos institucionais, caminho pes
 | 11 Pensar no uso antes de modelar | 37 |
 | 12 OpenSCAD com IA: estudos, skills e guia técnico | 28 |
 | 13 Letreiros da família | 35 |
-| 14 O cofre como memória do projeto | 21 |
+| 14 O cofre como memória do projeto | 27 |
 | 15 Aprender com fontes externas | 17 |
 
 ## O que continua dependendo do usuário
-1. **Revisão humana das 280 lições** (marcar cada uma). Sugestão: revisar por capítulo, começando pelos de conteúdo mais estável (1 a 9); os capítulos 10 a 15 refletem decisões recentes.
+1. **Revisão humana das 286 lições** (marcar cada uma). Sugestão: revisar por capítulo, começando pelos de conteúdo mais estável (1 a 9); os capítulos 10 a 15 refletem decisões recentes.
 2. Decidir se o ebook publicado mantém a **regra de uso pessoal** e as menções à família.
 3. **Trechos de código e figuras**: tabelas vazias.
 4. Os números com natureza "informado" (folgas, valores de fatiamento do notebook) só viram "confirmado" com peça impressa.
