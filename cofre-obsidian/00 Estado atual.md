@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 02:42: Encerramento da sessao de 24 a 26/09/2026: notebook Fronteiras (fases 1 a 4), ebook (reimportado, 15 capitulos, revisao assistida de 286 licoes), apresentacao do projeto; 638 testes; metricas registradas; backup feito; proximo passo: conversa nova
 - 2026-09-26 02:33: Revisao assistida das licoes do ebook: folga 0,3 corrigida em 7 fontes, mascara de caminho pessoal no importador, notas operacionais e duplicatas fora do ebook, banco recriado (280 licoes, 15 capitulos); revisao humana continua com o usuario
 - 2026-09-26 02:26: Curadoria dos capitulos do ebook: 15 capitulos (5 novos), 321 licoes todas com capitulo, nenhum capitulo vazio; texto integral do guia do usuario excluido do banco; banco recriado do zero; teste de curadoria
 - 2026-09-26 02:21: Banco do ebook reimportado (ebook/importar.py): 10 capitulos, 335 licoes (198 sem capitulo), 21 medicoes, 17 erros e correcoes, 4 referencias; testes do ebook passam; curadoria de capitulos pendente
@@ -37,12 +38,12 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 01:32: Fases 4 e 5 do Guia Mestre agendadas para mais tarde (sem data); proximo: estudo de um novo material a ser apresentado pelo usuario
 - 2026-09-26 01:26: Guia Mestre Fase 3 concluida: briefing de peça (5 elementos + restricoes do projeto) na skill ideia-para-peca-3d, ligado a etapa 1, com teste que amarra os numeros a config; aguarda confirmacao da Fase 4
 - 2026-09-26 01:12: Guia Mestre Fase 2 concluida: folgas por tipo de encaixe (config, padroes.scad, validacao), furo_gota, teste do epsilon, vistas.py, comparar_malhas.py (IoU), criterio da face voltada para a mesa; testes novos; aguarda confirmacao da Fase 3
-- 2026-09-26 01:03: Guia Mestre Fase 1 concluida: texto integral e classificacao no cofre, tabela de folgas em ajustes-e-tolerancias.md como referencia informada (config so muda na Fase 2), decisoes e pendencias registradas, memoria atualizada
 
 ## Próximo passo
-1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
-2. Letreiro FAMÍLIA v2 criado em dois produtos ([[Letreiro FAMÍLIA v2 (disco e haste)]]); falta o usuário decidir se abre nos programas e medir as luzes (ver [[03 Pendências]]).
-3. ~~Suporte de celular v2: aguarda a validação do usuário e os dados do componente.~~ Descontinuado em 2026-09-25; não tratar mais sobre esse suporte.
+1. **Abrir conversa nova** (a sessão de 24 a 26/09/2026 teve 43 h, 6 compactações e contexto de 965 mil tokens; ver [[Métricas de sessão]]) e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
+2. **Com o usuário:** revisão humana das 286 lições do ebook ([[Revisão das lições do ebook - 26-09-2026]]); medir o disco de LED e a luminária ([[Letreiro FAMÍLIA v2 (disco e haste)]]); escolher o perfil de filamento translúcido em A3 e B3; instalar o Google Drive para o backup automático e reabrir o conector do Obsidian ([[Guia - Backup e conector do Obsidian]]).
+3. **Agendadas sem data:** Guia Mestre, Fase 4 (fatiamento avançado em A1, A2 e A3, com o monitor da direita livre de Teams e Chrome) e Fase 5 (repertório e backlog) ([[Guia Mestre - classificação e plano de incorporação]]); notebook Fronteiras concluído ([[Notebook Fronteiras - classificação e plano de incorporação]]).
+4. ~~Suporte de celular v2~~ descontinuado em 2026-09-25; não tratar mais sobre esse suporte.
 
 ## Onde está cada coisa
 - Código e testes: `scripts/`, `lib/`, `modelos/`, `params/`, `componentes/`, `tests/`. Skills: `.claude/skills/`.
