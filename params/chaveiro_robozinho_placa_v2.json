@@ -1,0 +1,14 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "altura_base": 2.4
+    },
+    "relevo_fino_demais": {
+      "altura_relevo": 0.4
+    },
+    "filete_fino_demais": {
+      "filete_largura": 0.6
+    }
+  }
+}

@@ -33,6 +33,8 @@ ARGOLA_DIAM_FURO_MM = 5.0
 ARGOLA_ACIMA_MM = 3.5         # centro do furo acima do topo da cabeça
 PAREDE_MIN_MM = 1.2           # mesma regra de config/projeto.json
 MARGEM_MM = 1.5
+LARGURA_LINHA_MM = 0.8        # largura mínima de uma linha vazada (2 filetes de 0,4 mm de bico, provisório)
+AREA_MIN_LINHA_MM2 = 1.0      # linhas com menos área que isto são descartadas
 AREA_MIN_PECA_MM2 = 1.5       # peças brancas menores que isto são descartadas (o preto do fundo aparece no lugar)
 
 # Recorte do robô na imagem original (x, y, largura, altura em pixels): exclui balões, ícones e plataforma.
@@ -49,6 +51,15 @@ BARBA = [(283, 330), (290, 400), (330, 470), (400, 510), (470, 538), (520, 542),
 GRAVATA = [(430, 525), (488, 545), (525, 545), (580, 525), (580, 572), (525, 555), (490, 555), (430, 572)]
 FONES = [((783, 292), (40, 78)), ((272, 275), (24, 62))]      # (centro, semieixos)
 PNEUS = [((315, 745), (52, 62)), ((700, 752), (52, 66))]
+
+# Linhas pretas vazadas (coordenadas da imagem 3x, como as regiões acima): (pontos, fechado).
+LINHAS_MAO = [
+    ([(397, 612), (397, 690), (430, 720), (620, 720), (655, 690), (655, 612)], False),                            # painel do peito (aberto em cima, sob a gravata)
+    ([(148, 575), (178, 588), (210, 565), (216, 532)], False),                                                     # punho esquerdo
+    ([(828, 522), (862, 548), (905, 548), (915, 520)], False),                                                     # punho direito
+]
+FONES_LINHA = [((783, 292), (28, 58))]                                            # anel dentro do fone da direita (o da esquerda fica escondido)
+PNEUS_LINHA = [((315, 745), (42, 52), (12, 16)), ((700, 752), (42, 56), (12, 17))]  # (centro, anel, cubo)
 
 
 def z(ponto):
@@ -97,7 +108,7 @@ def regioes(forma_img):
     return viseira, olhos, barba, gravata, fones, pneus
 
 
-def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro_robozinho", reserva_inferior=0.0, placa=None):
+def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro_robozinho", reserva_inferior=0.0, placa=None, linhas=False):
     """placa: None (chaveiro solto) ou dict com quadro_mm=(largura, altura), largura_robo_mm, centro_x_mm e base_y_mm (y para baixo):
     o robô é reduzido para essa largura e apoiado nessa linha, dentro de um enquadramento do tamanho da placa."""
     # imdecode: o cv2.imread não abre caminhos com acento no Windows (o cofre tem acentos).
@@ -176,9 +187,45 @@ def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro
     # Figura branca (versão de duas cores): silhueta sem viseira e sem pneus (o corte dos pneus cresce 0,9 mm para não
     # deixar lascas), barba de volta por cima da viseira, olhos e sorriso. Abertura de 0,5 mm e filtro de área tiram lascas.
     cortes = cv2.bitwise_or(preto_visor, cv2.dilate(pneus_f, disco(0.9)))
+    if linhas:      # com linhas: o pneu fica branco, contornado por um anel preto e com um cubo preto no centro
+        cortes = preto_visor
     branco = cv2.bitwise_and(base, cv2.bitwise_not(cortes))
     branco = cv2.bitwise_or(branco, barba_f)
-    branco = cv2.morphologyEx(branco, cv2.MORPH_OPEN, disco(0.5))
+    linhas_f = np.zeros_like(branco)
+    if linhas:
+        # Linhas pretas vazadas, marcadas à mão sobre a imagem (a extração automática dos contornos da ilustração ficou
+        # ruidosa: manchas no peito, restos do texto CHATBOT). Cada traço é desenhado na grade fina, com LARGURA_LINHA_MM.
+        def tracar(pontos, fechado=False):
+            pts = np.array([matriz @ np.array([*z(p), 1.0]) for p in pontos], np.float64)
+            cv2.polylines(linhas_f, [pts.round().astype(np.int32)], fechado, 255, int(round(LARGURA_LINHA_MM * fator)), cv2.LINE_AA)
+
+        def elipse_pontos(centro, eixos, n=48):
+            return [(centro[0] + eixos[0] * np.cos(t), centro[1] + eixos[1] * np.sin(t)) for t in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+
+        for tracado, fechado in LINHAS_MAO:
+            tracar(tracado, fechado)
+        for centro, eixos in FONES_LINHA:
+            tracar(elipse_pontos(centro, eixos), True)
+        for centro, eixos, cubo in PNEUS_LINHA:
+            tracar(elipse_pontos(centro, eixos), True)
+            cx, cy = (matriz @ np.array([*z(centro), 1.0])).round().astype(int)
+            cv2.ellipse(linhas_f, (int(cx), int(cy)), (int(cubo[0] / 3 * escala * fator), int(cubo[1] / 3 * escala * fator)), 0, 0, 360, 255, -1)
+        hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(int)
+        h_, s_, v_ = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+        laranja = (((h_ >= 8) & (h_ <= 28) & (s_ >= 150) & (v_ >= 170)).astype(np.uint8)) * 255
+        gravata_px = np.zeros_like(laranja)
+        poligono(gravata_px, GRAVATA)
+        laranja = cv2.bitwise_and(laranja, gravata_px)
+        gravata_f = cv2.morphologyEx(fina(laranja), cv2.MORPH_CLOSE, disco(0.5))
+        gravata_f = cv2.dilate(gravata_f, disco(0.3))
+        linhas_f = cv2.bitwise_and(cv2.bitwise_or(linhas_f, gravata_f), base)
+        nl_, rot_, est_, _ = cv2.connectedComponentsWithStats(linhas_f, connectivity=8)
+        for i in range(1, nl_):
+            if est_[i, cv2.CC_STAT_AREA] < AREA_MIN_LINHA_MM2 * fator * fator:
+                linhas_f[rot_ == i] = 0
+        linhas_f = suavizar(linhas_f)
+        branco = cv2.bitwise_and(branco, cv2.bitwise_not(linhas_f))
+    branco = cv2.morphologyEx(branco, cv2.MORPH_OPEN, disco(0.4 if linhas else 0.5))
     branco = cv2.bitwise_or(branco, olhos_f)
     n, rotulos, estat, _ = cv2.connectedComponentsWithStats(branco, connectivity=8)
     for i in range(1, n):
@@ -187,6 +234,8 @@ def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro
     pecas_brancas = int(sum(1 for i in range(1, n) if estat[i, cv2.CC_STAT_AREA] >= AREA_MIN_PECA_MM2 * fator * fator))
     camadas = {"camada_1": base, "camada_2": camada2, "camada_3": camada3,
                "visor": preto_visor, "pneus": pneus_f, "barba": barba_f, "olhos": olhos_f, "branco": branco}
+    if linhas:
+        camadas["linhas"] = linhas_f
     saida.mkdir(parents=True, exist_ok=True)
     for nome, m in camadas.items():
         (saida / f"{prefixo}_{nome}.svg").write_text(svg(m, fator, largura_mm, altura_mm), encoding="utf-8")
@@ -207,6 +256,10 @@ def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro
         rgb[base > 0] = (210, 210, 210)
         rgb[camada2 > 0] = (150, 150, 150)
         rgb[camada3 > 0] = (60, 60, 60)
+        if placa is not None:      # modo placa: fundo preto, figura branca (como será impressa), linhas vazadas em vermelho
+            rgb[:] = (20, 20, 20)
+            rgb[branco > 0] = (245, 245, 245)
+            rgb[linhas_f > 0] = (60, 60, 200)
         cv2.imwrite(str(previa), rgb)
     log.info("camadas geradas", extra={"contexto": info})
     return info
@@ -238,6 +291,7 @@ def main(argv=None):
     p.add_argument("--prefixo", default="chaveiro_robozinho", help="prefixo dos arquivos gerados")
     p.add_argument("--placa", nargs=5, type=float, metavar=("QUADRO_L", "QUADRO_A", "LARGURA_ROBO", "CENTRO_X", "BASE_Y"),
                    help="modo placa: enquadramento (mm), largura do robô, centro x e linha de apoio y (para baixo)")
+    p.add_argument("--linhas", action="store_true", help="recorta linhas pretas vazadas a partir dos contornos escuros da imagem")
     p.add_argument("--reserva-inferior", type=float, default=0.0, help="mm reservados sob o robô (borda de outra peça)")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, stream=sys.stderr,
@@ -245,7 +299,7 @@ def main(argv=None):
     try:
         placa = None if not args.placa else {"quadro_mm": (args.placa[0], args.placa[1]), "largura_robo_mm": args.placa[2],
                                               "centro_x_mm": args.placa[3], "base_y_mm": args.placa[4]}
-        gerar(args.imagem, args.saida, args.previa, args.argola_acima, args.prefixo, args.reserva_inferior, placa)
+        gerar(args.imagem, args.saida, args.previa, args.argola_acima, args.prefixo, args.reserva_inferior, placa, args.linhas)
     except (FileNotFoundError, ValueError, cv2.error) as erro:
         log.error("falha ao gerar as camadas: %s", erro)
         print(f"Não foi possível gerar as camadas: {erro}", file=sys.stderr)
