@@ -55,7 +55,7 @@ fonte: "6 arquivos 3MF do MakerWorld baixados pelo Bambu Studio com autorizaçã
 - **E1:** 6 fichas prontas e com base em arquivo; as 21 fichas superficiais anteriores passam a ser opcionais.
 - **E2 (cores discretas):** o Class of 2026 dá o **critério de custo**: medir número de trocas e fração de descarte de cada versão.
 - **E4 (placa de teste):** usar o gato e o Class of 2026 como comparativo de custo de cor.
-- **Novo E1b:** achar um modelo CC0 com pausa de camada no arquivo e estudá-lo da mesma forma.
+- **E1b concluído em 26/09/2026 (parte do modelo):** o chaveiro Steelers ([[Ficha 3MF 06 - Chaveiro Steelers (cor pintada nas faces)]]) usa **cor pintada nas faces**, não pausa; a Figura de anjo ([[Ficha 3MF 07 - Anjo com pausa de camada]]) traz a **pausa de camada real** (`M400 U1` em 2,4 mm) e foi fatiada para a A1 mini. Falta a segunda parte: refazer a classificação de cor do acervo web com o filtro do MakerWorld.
 - **Nova melhoria da ferramenta:** confirmar a licença por script e listar o custo de cor (trocas, descarga) direto do fatiamento; hoje esse número vem do aplicativo.
 - **Correção do acervo:** refazer a classificação de cor dos 132 registros do MakerWorld com o filtro de cor.
 

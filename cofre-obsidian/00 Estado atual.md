@@ -45,7 +45,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Próximo passo
 1. **Com o usuário (validação):** plano E1 a E8 e lições candidatas ([[Aprendizados validados - projeto 3D]]); checklist de fidelidade do escudo v2 olhando a prancha; qual etapa começar (E1 fichas restantes ou E2 ferramenta de cores discretas).
-2. **Assistente (E1b):** achar um modelo CC0 com pausa ou troca de cor por camada no 3MF e estudá-lo; refazer a classificação de cor do acervo web com o filtro de cor do MakerWorld (`multiColor=false` ou `true`).
+2. **Assistente (E1b, parte 2):** refazer a classificação de cor do acervo web com o filtro de cor do MakerWorld (`multiColor=false` ou `true`). A parte 1 foi concluída: [[Ficha 3MF 07 - Anjo com pausa de camada]] confirma a pausa de camada em arquivo real.
 3. **Depende da impressora (E7):** medir folgas, linha mínima e validar a pausa de camada em peça impressa.
 4. **Pendências antigas com o usuário:** revisão humana das 286 lições do ebook; licença da fonte Segoe Script (só se houver venda); Google Drive para o backup automático e conector do Obsidian ([[Guia - Backup e conector do Obsidian]]).
 5. **Agendadas sem data:** Guia Mestre, Fases 4 e 5 ([[Guia Mestre - classificação e plano de incorporação]]).
