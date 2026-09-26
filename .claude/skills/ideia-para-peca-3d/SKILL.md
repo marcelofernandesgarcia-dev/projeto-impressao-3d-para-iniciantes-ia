@@ -23,6 +23,7 @@ Todo rascunho, desenho, ideia ou imagem que o usuário enviar vai para o cofre *
 5. Imagens ficam só no cofre local; sincronize com `python scripts/sincronizar_cofre.py` (o espelho do repositório exclui imagens).
 
 ### 1. Entender (antes de criar qualquer arquivo)
+- **Comece pelo briefing de peça** (`modelos-de-documento/briefing.md`, uma página com os cinco elementos: papel, contexto, dimensões, saída e restrições, já com as restrições do projeto preenchidas). O usuário diz o que sabe; você completa o padrão e **lista as suposições**.
 - Descreva a referência **elemento por elemento** e separe o que é **estrutural** (segura a peça) do que é **decorativo** (dá caráter): estilo da letra, volume, acabamento, posição, cor.
 - Se houver mais de uma referência (rascunho e imagem de IA, por exemplo), diga qual manda em cada aspecto e onde elas divergem.
 - Devolva ao usuário, usando `modelos-de-documento/entendimento.md`: **o que entendi**, **o que assumi** e **no máximo quatro dúvidas**. Espere a resposta. Nunca resolva uma dúvida por suposição em silêncio: se houver dois sentidos possíveis, ou pergunte, ou construa os dois e diga que são as duas leituras.
@@ -69,7 +70,7 @@ Responda por escrito, na nota do modelo, às perguntas de `referencias/criterios
 - `referencias/tecnicas-de-design.md`: como fazer no OpenSCAD (chanfro, superfície bombeada, espiga escondida, forma inteira, comparação na mesma vista).
 - `referencias/criterios-de-design.md`: critérios de aparência, volume e fidelidade que o ciclo não verifica (portão 6b).
 - `referencias/cores-e-acabamentos.md`: como traduzir "bronze", "vidro", "madeira" em decisões reais.
-- `modelos-de-documento/entendimento.md` e `variantes.md`: gabaritos das etapas 1 e 4.
+- `modelos-de-documento/briefing.md`, `entendimento.md` e `variantes.md`: gabaritos do pedido de peça, da etapa 1 e da etapa 4.
 - `scripts/prancha_comparativa.py`: gera a página lado a lado (só biblioteca padrão do Python).
 
 ## Origem

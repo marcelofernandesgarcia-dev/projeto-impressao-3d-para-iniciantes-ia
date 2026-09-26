@@ -2,7 +2,7 @@
 tipo: plano
 status: ativo
 data: 2026-09-26
-resumo: Classificação item a item do Guia Mestre do usuário contra o sistema (classes A a F), decisões aprovadas em 26/09/2026 e plano em cinco fases; as Fases 1 (registro) e 2 (técnicas de código) estão concluídas, as demais aguardam confirmação ao fim de cada fase.
+resumo: Classificação item a item do Guia Mestre do usuário contra o sistema (classes A a F), decisões aprovadas em 26/09/2026 e plano em cinco fases; as Fases 1 (registro), 2 (técnicas de código) e 3 (briefing de peça) estão concluídas, as demais aguardam confirmação ao fim de cada fase.
 fonte: análise de 26/09/2026 do texto integral e dos arquivos do projeto; decisões do usuário na conversa de 26/09/2026
 ---
 # Guia Mestre: classificação e plano de incorporação
@@ -39,7 +39,7 @@ Texto de origem: [[Fonte - Guia Mestre de impressão 3D (pesquisa do usuário, t
 |---|---|---|
 | 1 | Registro: fonte integral, esta classificação, tabela de folgas em `ajustes-e-tolerancias.md`, memória do assistente | **concluída em 26/09/2026** |
 | 2 | Técnicas de código: escultor e épsilon, folgas por tipo de encaixe na config, `furo_gota`, `vistas.py`, `comparar_malhas.py`, regra da face voltada para a mesa | **concluída em 26/09/2026** (detalhes abaixo) |
-| 3 | Briefing de peça | aguardando confirmação |
+| 3 | Briefing de peça | **concluída em 26/09/2026** (detalhes abaixo) |
 | 4 | Fatiamento avançado nos projetos A1, A2 e A3 | aguardando |
 | 5 | Repertório de estilos e backlog | aguardando |
 
@@ -54,3 +54,8 @@ Ver a tabela "Como cada incorporação será usada" na página de apresentação
 - **`scripts/vistas.py`:** quatro vistas (iso, frente, direita, topo) com câmera fixa e página HTML opcional. Ao rodar na alternativa A do coração, a vista frontal ortográfica mostrou de imediato como os elementos se sobrepõem.
 - **`scripts/comparar_malhas.py`:** IoU pelo motor da verificação espacial, com `--alinhar` e `--minimo`.
 - **Critérios de design:** nona pergunta, "face voltada para a mesa" (chanfro de 45°, não raio). Achado: a frente bombeada das alternativas do coração ficaria virada para a mesa se impressa com a frente para baixo.
+
+## Fase 3 concluída (26/09/2026)
+- **Briefing de peça:** `.claude/skills/ideia-para-peca-3d/modelos-de-documento/briefing.md`, uma página com os cinco elementos do Guia Mestre (papel, contexto, dimensões, saída, restrições) e as restrições do projeto já preenchidas (impressora, bico, cama de 180 mm, parede de 1,2 mm, 45°, folgas por tipo de encaixe, `furo_gota`, extra de 1 mm, chanfro nas faces da mesa, uma cor por impressão).
+- **Uso:** preenchido no início de cada peça nova, antes da etapa "entender". O usuário diz o que sabe; o assistente completa o padrão e lista as suposições (modo rápido) e no máximo quatro dúvidas. A etapa 1 da skill agora manda começar pelo briefing.
+- **Proteção contra desatualização:** `tests/test_briefing.py` confere que os números do briefing são iguais aos da config e da lib, que os arquivos citados existem e que não há nome de familiar.

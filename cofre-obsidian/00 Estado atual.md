@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 01:26: Guia Mestre Fase 3 concluida: briefing de peça (5 elementos + restricoes do projeto) na skill ideia-para-peca-3d, ligado a etapa 1, com teste que amarra os numeros a config; aguarda confirmacao da Fase 4
 - 2026-09-26 01:12: Guia Mestre Fase 2 concluida: folgas por tipo de encaixe (config, padroes.scad, validacao), furo_gota, teste do epsilon, vistas.py, comparar_malhas.py (IoU), criterio da face voltada para a mesa; testes novos; aguarda confirmacao da Fase 3
 - 2026-09-26 01:03: Guia Mestre Fase 1 concluida: texto integral e classificacao no cofre, tabela de folgas em ajustes-e-tolerancias.md como referencia informada (config so muda na Fase 2), decisoes e pendencias registradas, memoria atualizada
 - 2026-09-26 00:42: Alternativas A B C encerradas como teste de aprendizado por decisao do usuario (sem escolha, sem ciclo); pendencia de escolha resolvida
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 00:11: Atividade do letreiro FAMILIA v2 encerrada a pedido; A1 e A2 fatiados no Bambu Studio; avaliacao do usuario: bom, mas abaixo do imaginado, melhorar tecnicas de criacao e design; uso dos programas melhora o aprendizado do usuario
 - 2026-09-25 23:57: Filamento definido por projeto (cor no project_settings de cada 3MF em stl/placas): preto A1 A2 B1 B2, vermelho translucido A3 B3; perfil translucido a confirmar na interface; scripts/definir_filamento_3mf.py com testes
 - 2026-09-25 17:42: Placas por cor montadas no Bambu Studio: 6 projetos salvos em stl/placas (A1 a A3, B1 a B3), gerados por scripts/placas_3mf.py --stl-por-placa; A2 e B2 juntam escrita e tampa numa placa
-- 2026-09-25 17:28: Plano de placas por cor (params/letreiro_familia_v2.placas.json) e scripts/placas_3mf.py criados; Bambu Studio abriu o 3MF so com geometria (placas nao respeitadas); janela do Teams passou a cobrir o Bambu na AOC da direita, automacao da interface pausada
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
