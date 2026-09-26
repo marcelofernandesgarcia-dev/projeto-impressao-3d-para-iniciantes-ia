@@ -57,3 +57,6 @@ Decisão do usuário: nenhum produto iniciado prossegue (ver [[02 Decisões]]). 
 - Fatiar A3, B1, B2 e B3 e estimar tempo e peso.
 - Folga de encaixe, tombamento mínimo e camada de cor mínima seguem provisórios; sem peça impressa, não há como validá-los.
 - Licença da fonte Segoe Script: só relevante se houver venda; sem produto, não há venda.
+- [x] Base de referencias e estudos de referencia para chaveiros e pecas em duas cores: definir fontes, tema e ficha de estudo; consultar Pinterest, Printables e MakerWorld pelo navegador do aplicativo so com autorizacao (sem baixar arquivos) (quem responde: usuario; bloqueia: aprimoramento das tecnicas de cor, relevo e arte de linha; desde 2026-09-26; resolvida em 2026-09-26)
+- [ ] Conferir modelo a modelo a classificacao de cor (uma cor x multicolor) das 220 imagens do acervo web, hoje feita so pelo termo de busca; validar o mapa de tecnicas antes de levar qualquer regra as skills (quem responde: usuario; bloqueia: regras de cor nas skills; desde 2026-09-26)
+- [ ] Printables ficou fora do acervo: o site exibe verificacao anti-robo (Cloudflare) que nao sera contornada; decidir se o usuario quer enviar capturas ou links de la (quem responde: usuario; desde 2026-09-26)

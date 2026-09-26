@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 15:26: Acervo de referencias web: 220 imagens em 22 temas (MakerWorld e Pinterest), script referencias_web.py com testes, ficha de estudo e mapa de tecnicas; Printables bloqueado por verificacao anti-robo; classificacao de cor por busca (hipotese)
 - 2026-09-26 14:40: Escudo v2 (robo 35 mm, linhas vazadas): ciclo aprovado M2, aberto no OpenSCAD e Bambu, pausa na camada 13, fatiado 4,84 g e 17 min; prancha v1 x v2 enviada
 - 2026-09-26 14:23: Caminho B do chaveiro: escudo preto e branco, ciclo aprovado M2, aberto no OpenSCAD (F5) e Bambu Studio, pausa na camada 13, fatiado 4,73 g e 16 min; nada enviado a impressora
 - 2026-09-26 14:12: Referencias de chaveiros em 2 cores arquivadas (escudo SUA LOGO AQUI e LOTUS); estudo de tecnicas registrado; aguardando escolha do caminho para o robozinho
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 02:42: Encerramento da sessao de 24 a 26/09/2026: notebook Fronteiras (fases 1 a 4), ebook (reimportado, 15 capitulos, revisao assistida de 286 licoes), apresentacao do projeto; 638 testes; metricas registradas; backup feito; proximo passo: conversa nova
 - 2026-09-26 02:33: Revisao assistida das licoes do ebook: folga 0,3 corrigida em 7 fontes, mascara de caminho pessoal no importador, notas operacionais e duplicatas fora do ebook, banco recriado (280 licoes, 15 capitulos); revisao humana continua com o usuario
 - 2026-09-26 02:26: Curadoria dos capitulos do ebook: 15 capitulos (5 novos), 321 licoes todas com capitulo, nenhum capitulo vazio; texto integral do guia do usuario excluido do banco; banco recriado do zero; teste de curadoria
-- 2026-09-26 02:21: Banco do ebook reimportado (ebook/importar.py): 10 capitulos, 335 licoes (198 sem capitulo), 21 medicoes, 17 erros e correcoes, 4 referencias; testes do ebook passam; curadoria de capitulos pendente
 
 ## Próximo passo
 1. **Abrir conversa nova** (a sessão de 24 a 26/09/2026 teve 43 h, 6 compactações e contexto de 965 mil tokens; ver [[Métricas de sessão]]) e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
