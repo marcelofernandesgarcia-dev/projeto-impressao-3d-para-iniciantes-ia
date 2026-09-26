@@ -13,6 +13,7 @@ python -m unittest tests.test_ebook
 ```
 Para ler direto do cofre Obsidian: `python ebook/importar.py --cofre "C:\Users\marce\Cerebro Pessoal\Impressão 3D"`.
 O banco (`ebook/ebook.sqlite`) e a saída (`ebook/saida/`) não são versionados: regeneram-se com os comandos acima.
+**Depois de mudar `capitulos.json` (padrões ou exclusões), apague `ebook/ebook.sqlite` e importe de novo:** a importação é idempotente mas não remove lições que deixaram de valer (uma lição excluída ou reclassificada ficaria no banco).
 
 ## O que tem no banco
 | Tabela | Conteúdo |

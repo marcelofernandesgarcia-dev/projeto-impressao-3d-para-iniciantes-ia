@@ -1,7 +1,8 @@
 {
   "publico": "iniciante",
   "excluir_arquivos": [
-    "Pessoal"
+    "Pessoal",
+    "Fonte - Guia Mestre de impressão 3D"
   ],
   "capitulos": [
     {
@@ -103,7 +104,77 @@
         "Melhoria de design",
         "alternativas de coração",
         "Técnicas de design",
-        "Letreiro FAMÍLIA v2"
+        "Letreiro FAMÍLIA v2",
+        "Trilha de aprendizagem"
+      ]
+    },
+    {
+      "ordem": 11,
+      "slug": "uso-e-viabilidade-da-peca",
+      "titulo": "Pensar no uso antes de modelar: viabilidade, requisitos e maturidade",
+      "padroes": [
+        "Estudo de uso e viabilidade",
+        "estudo-uso-viabilidade",
+        "F0 a F3",
+        "docs/uso/",
+        "Suporte de celular",
+        "Skill uso-e-viabilidade"
+      ]
+    },
+    {
+      "ordem": 12,
+      "slug": "openscad-com-ia-estudos-e-skills",
+      "titulo": "OpenSCAD com IA: estudos, skills e guia técnico",
+      "padroes": [
+        "Estudo de OpenSCAD",
+        "estudo-openscad",
+        "Estudo de quatro v",
+        "estudo-videos",
+        "Skill ideia-para-peca",
+        "Skill openscad",
+        "Guia técnico do projeto"
+      ]
+    },
+    {
+      "ordem": 13,
+      "slug": "letreiros-da-familia",
+      "titulo": "Letreiros da família: do rascunho à referência",
+      "padroes": [
+        "docs/letreiro-familia.md",
+        "Modelos/Letreiro FAMÍLIA.md",
+        "Rascunho FAMÍLIA",
+        "Rascunho PAPAI",
+        "Referências Gemini",
+        "Imagem do LED",
+        "Referências/00 Índice"
+      ]
+    },
+    {
+      "ordem": 14,
+      "slug": "o-cofre-como-memoria",
+      "titulo": "O cofre como memória do projeto",
+      "padroes": [
+        "Plano - Cofre",
+        "Estado atual",
+        "Regra - Proibido",
+        "Regra - Validar",
+        "Pendências",
+        "Guia - Backup",
+        "01 Índice",
+        "02 Decisões",
+        "Métricas de sessão",
+        "Registro - Banco de dados do ebook",
+        "Índice de modelos"
+      ]
+    },
+    {
+      "ordem": 15,
+      "slug": "aprender-com-fontes-externas",
+      "titulo": "Aprender com fontes externas: Guia Mestre e notebook",
+      "padroes": [
+        "Guia Mestre",
+        "Notebook Fronteiras",
+        "Fonte - Notebook"
       ]
     }
   ]

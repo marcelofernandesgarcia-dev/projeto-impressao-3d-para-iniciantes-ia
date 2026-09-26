@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 02:26: Curadoria dos capitulos do ebook: 15 capitulos (5 novos), 321 licoes todas com capitulo, nenhum capitulo vazio; texto integral do guia do usuario excluido do banco; banco recriado do zero; teste de curadoria
 - 2026-09-26 02:21: Banco do ebook reimportado (ebook/importar.py): 10 capitulos, 335 licoes (198 sem capitulo), 21 medicoes, 17 erros e correcoes, 4 referencias; testes do ebook passam; curadoria de capitulos pendente
 - 2026-09-26 02:08: Confirmado pelo usuario: A1 mini so de uma cor, sem AMS lite; itens de cor e 3MF multicolorido do notebook na classe E; pendencia resolvida
 - 2026-09-26 02:05: Notebook Fronteiras Fases 2 a 4 concluidas: relatorio de falha fisica, licoes (funil PETG, 3MF externo, parede x perimetros), regra de publicacao M5, convencao STL/3MF, prancha --invertida e checklist de percepcao, trilha de aprendizagem; fatiamento segue com Fase 4 do Guia Mestre
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 01:12: Guia Mestre Fase 2 concluida: folgas por tipo de encaixe (config, padroes.scad, validacao), furo_gota, teste do epsilon, vistas.py, comparar_malhas.py (IoU), criterio da face voltada para a mesa; testes novos; aguarda confirmacao da Fase 3
 - 2026-09-26 01:03: Guia Mestre Fase 1 concluida: texto integral e classificacao no cofre, tabela de folgas em ajustes-e-tolerancias.md como referencia informada (config so muda na Fase 2), decisoes e pendencias registradas, memoria atualizada
 - 2026-09-26 00:42: Alternativas A B C encerradas como teste de aprendizado por decisao do usuario (sem escolha, sem ciclo); pendencia de escolha resolvida
-- 2026-09-26 00:37: Melhorias de design adotadas como aprendizado: tecnicas-de-design.md na skill, nota de tecnicas no cofre, catalogo, ebook (capitulo 10 e erros), prancha recusa extensao diferente de .html
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
