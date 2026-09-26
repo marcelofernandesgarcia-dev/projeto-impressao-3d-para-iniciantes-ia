@@ -21,3 +21,9 @@ uma peça decorativa; complementa `criterios-de-design.md` (o que perguntar) com
 - Ciclo verde não é design bom: aplicar `criterios-de-design.md` e o portão 6b antes de apresentar.
 - Gerar **2 ou 3 alternativas** baratas (parâmetro `alt`) e compará-las na mesma vista é mais rápido e mais claro para o usuário do que refinar uma só.
 - Usar os programas para mostrar as etapas ensina o usuário: abra o modelo no OpenSCAD e narre.
+
+## Orientação de impressão e curvas (Guia Mestre, Fase 2)
+- **Raio na mesa vira problema:** a superfície bombeada de `bombeado()` (alternativas do coração) ficaria virada para a mesa se a peça fosse impressa com a frente para baixo, contra a regra do chanfro de 45° nas arestas voltadas para a mesa. Ao decidir como a peça deita, confirme antes qual face vai para baixo e, se for a curva, troque por chanfro, vire a peça ou aceite suporte.
+- **Furo horizontal:** use `furo_gota()` (lib/furos.scad) em vez de círculo quando o eixo é horizontal.
+- **Folgas:** escolha pelo tipo de encaixe com `folga_do_tipo()`.
+

@@ -15,3 +15,6 @@ Só entra aqui o que foi rodado nesta máquina. O que veio de vídeo e não foi 
 | `import()` de arquivo inexistente | Código 1, sem arquivo, com `WARNING: Can't open import file`: **não é** interseção vazia; a verificação espacial trata como falha |
 | `include` de arquivo inexistente | Código **0**, gera geometria e só avisa (`WARNING: Can't open include file`) |
 | Erro de sintaxe | Código 1, sem arquivo, com `ERROR: Parser error` |
+| Subtração com sobreposição `eps` de 0, 0,01 e 1 mm (cubo furado de lado a lado) | Nos motores Manifold e CGAL o volume saiu igual ao teórico nos três casos (`tests/test_furos_e_epsilon.py`, 26/09/2026): a exportação fecha a malha mesmo sem sobreposição. A convenção do épsilon continua (Guia Mestre): protege a pré-visualização e não depende do comportamento do motor. |
+| `furo_gota` (círculo + ponta a 45°) | Área da seção = r²(1 + 3π/4). Com o eixo ao longo de y e a ponta para +z, a largura é d, o comprimento é h + 2·extra e a altura vai de -r até r·√2 acima do eixo (medido em `tests/test_furos_e_epsilon.py`). |
+

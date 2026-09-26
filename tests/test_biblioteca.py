@@ -23,6 +23,8 @@ TEM_OPENSCAD = Path(CFG["openscad"]["executavel"]).exists()
 LIB = (ciclo.RAIZ / "lib").as_posix()
 PI = math.pi
 FN = 64  # $fn de lib/padroes.scad
+FOLGA = CFG["regras"]["folga_encaixe_mm"]        # folga padrão de encaixe (tipo close na tabela do usuário); os testes acompanham a config
+PAREDE = CFG["regras"]["parede_minima_mm"]
 # Um círculo com FN lados tem área menor que o círculo ideal por este fator (0,99839 para FN = 64).
 FATOR_POLIGONO = FN / (2 * PI) * math.sin(2 * PI / FN)
 
@@ -65,6 +67,27 @@ class TestPadroes(unittest.TestCase):
         self.assertEqual(valores["folga_furo"], r["folga_furo_mm"])
         self.assertEqual(valores["folga_encaixe"], r["folga_encaixe_mm"])
         self.assertEqual(valores["angulo_balanco_max"], r["angulo_balanco_max_graus"])
+        for tipo, valor in r["folgas_encaixe_mm"].items():
+            self.assertEqual(valores[f"folga_{tipo}"], valor, tipo)
+        self.assertEqual(valores["folga_furo"], r["folgas_encaixe_mm"]["close"])       # folga de furo e de encaixe valem o tipo close
+        self.assertEqual(valores["folga_encaixe"], r["folgas_encaixe_mm"]["close"])
+
+
+@unittest.skipUnless(TEM_OPENSCAD, "OpenSCAD não instalado")
+class TestFolgaPorTipo(Base):
+    def test_cada_tipo_devolve_o_valor_da_tabela(self):
+        for tipo, valor in CFG["regras"]["folgas_encaixe_mm"].items():
+            with self.subTest(tipo=tipo):
+                codigo, texto, medidas, _ = renderizar(f'cube([10 + folga_do_tipo("{tipo}"), 1, 1]);')
+                self.assertEqual(codigo, 0, texto)
+                self.assertAlmostEqual(medidas[0], 10 + valor, places=3)
+
+    def test_tipo_desconhecido_interrompe_com_mensagem_clara(self):
+        self.falha_com('cube([10 + folga_do_tipo("frouxo"), 1, 1]);', "tipo de encaixe desconhecido")
+
+    def test_tipo_vazio_e_numero_tambem_interrompem(self):
+        self.falha_com('cube([10 + folga_do_tipo(""), 1, 1]);', "tipo de encaixe desconhecido")
+        self.falha_com('cube([10 + folga_do_tipo(3), 1, 1]);', "tipo de encaixe desconhecido")
 
 
 @unittest.skipUnless(TEM_OPENSCAD, "OpenSCAD não instalado")
@@ -150,7 +173,7 @@ class TestStandee(Base):
         self.assertEqual(codigo, 0)
         for obtido, esperado in zip(medidas, [70, 20, 10]):
             self.assertAlmostEqual(obtido, esperado, places=2)
-        proximo(self, volume, 70 * 20 * 10 - (60 + 0.3) * (3 + 0.3) * 6, 0.0005)
+        proximo(self, volume, 70 * 20 * 10 - (60 + FOLGA) * (3 + FOLGA) * 6, 0.0005)
 
     def test_chanfro_reduz_o_volume(self):
         _, _, _, v0 = renderizar("base_standee(chanfro = 0);")
@@ -158,11 +181,13 @@ class TestStandee(Base):
         self.assertLess(v1, v0)
 
     def test_borda_largura_um_centesimo_acima_do_minimo_e_aceita(self):
-        codigo, _, _, _ = renderizar("base_standee(largura_base = 62.71);")   # mínimo 62,7 mm
+        minimo = 60 + FOLGA + 2 * PAREDE                                       # ranhura + folga + duas paredes
+        codigo, _, _, _ = renderizar(f"base_standee(largura_base = {minimo + 0.01:.2f});")
         self.assertEqual(codigo, 0)
 
     def test_erro_largura_um_centesimo_abaixo_do_minimo(self):
-        self.falha_com("base_standee(largura_base = 62.69);", "largura da base")
+        minimo = 60 + FOLGA + 2 * PAREDE
+        self.falha_com(f"base_standee(largura_base = {minimo - 0.01:.2f});", "largura da base")
 
     def test_erro_profundidade_insuficiente(self):
         self.falha_com("base_standee(profundidade_base = 5);", "profundidade da base")
@@ -230,7 +255,8 @@ class TestPlacaDividida(unittest.TestCase):
         volumes = {p["parte"]: p["volume_mm3"] for p in manifesto[-1]["partes"]}
         tronco = lambda h, r1, r2: PI * h / 3 * (r1 ** 2 + r1 * r2 + r2 ** 2)
         pino = PI * 2.5 ** 2 * 1.9 + tronco(0.6, 2.5, 1.9)
-        soquete = tronco(0.6, 3.25, 2.65) + PI * 2.65 ** 2 * (2.8 - 0.6)         # profundidade = 2,5 + 0,3 = 2,8
+        r_soq = (5 + FOLGA) / 2                                                   # soquete = pino + folga diametral
+        soquete = tronco(0.6, r_soq + 0.6, r_soq) + PI * r_soq ** 2 * (2.5 + FOLGA - 0.6)   # profundidade = 2,5 + folga
         esperado = 300 * 50 * 8 - 2 * (soquete - pino) * FATOR_POLIGONO
         proximo(self, volumes["montado"], esperado, 0.00002)   # 0,002%: um soquete com 0,4 mm a mais de fundo reprovaria
         proximo(self, volumes["A"] + volumes["B"], esperado, 0.00002)

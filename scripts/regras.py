@@ -43,6 +43,8 @@ def validar_configuracao(cfg):
         raise ErroConfiguracao("angulo_balanco_max_graus deve estar entre 0 e 90 e balanco_area_tolerada_mm2 não pode ser negativa")
     if cfg["openscad"]["motor_padrao"] not in ("manifold", "cgal"):
         raise ErroConfiguracao("motor_padrao deve ser 'manifold' ou 'cgal'")
+    if "folgas_encaixe_mm" in cfg["regras"]:
+        validar_folgas_encaixe(cfg["regras"]["folgas_encaixe_mm"])
     if "maturidade" in cfg:
         validar_tabela_produto_minimo(cfg["maturidade"].get("produto_minimo"))
     if "espacial" in cfg:
@@ -51,6 +53,24 @@ def validar_configuracao(cfg):
             if isinstance(valor, bool) or not isinstance(valor, (int, float)) or valor <= 0:
                 raise ErroConfiguracao(f"espacial.{chave} deve ser um número positivo")
     return cfg
+
+
+TIPOS_DE_ENCAIXE = ("press", "close", "slide", "loose")
+
+
+def validar_folgas_encaixe(tabela):
+    """Tabela de folgas diametrais por tipo de encaixe: quatro tipos, números positivos e em ordem crescente (press < close < slide < loose)."""
+    if not isinstance(tabela, dict) or set(tabela) != set(TIPOS_DE_ENCAIXE):
+        raise ErroConfiguracao(f"regras.folgas_encaixe_mm deve ter exatamente as chaves {', '.join(TIPOS_DE_ENCAIXE)}")
+    valores = []
+    for tipo in TIPOS_DE_ENCAIXE:
+        v = tabela[tipo]
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0:
+            raise ErroConfiguracao(f"regras.folgas_encaixe_mm.{tipo} deve ser um número positivo (mm)")
+        valores.append(v)
+    if valores != sorted(valores) or len(set(valores)) != len(valores):
+        raise ErroConfiguracao("regras.folgas_encaixe_mm deve crescer na ordem press < close < slide < loose")
+    return tabela
 
 
 def normalizar_esperado(valor):

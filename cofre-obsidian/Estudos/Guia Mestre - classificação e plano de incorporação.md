@@ -2,7 +2,7 @@
 tipo: plano
 status: ativo
 data: 2026-09-26
-resumo: Classificação item a item do Guia Mestre do usuário contra o sistema (classes A a F), decisões aprovadas em 26/09/2026 e plano em cinco fases; a Fase 1 (registro) está concluída, as demais aguardam confirmação ao fim de cada fase.
+resumo: Classificação item a item do Guia Mestre do usuário contra o sistema (classes A a F), decisões aprovadas em 26/09/2026 e plano em cinco fases; as Fases 1 (registro) e 2 (técnicas de código) estão concluídas, as demais aguardam confirmação ao fim de cada fase.
 fonte: análise de 26/09/2026 do texto integral e dos arquivos do projeto; decisões do usuário na conversa de 26/09/2026
 ---
 # Guia Mestre: classificação e plano de incorporação
@@ -38,10 +38,19 @@ Texto de origem: [[Fonte - Guia Mestre de impressão 3D (pesquisa do usuário, t
 | Fase | Conteúdo | Situação |
 |---|---|---|
 | 1 | Registro: fonte integral, esta classificação, tabela de folgas em `ajustes-e-tolerancias.md`, memória do assistente | **concluída em 26/09/2026** |
-| 2 | Técnicas de código: escultor e épsilon, folgas por tipo de encaixe na config, `furo_gota`, `vistas.py`, `comparar_malhas.py`, regra da face voltada para a mesa | aguardando confirmação |
-| 3 | Briefing de peça | aguardando |
+| 2 | Técnicas de código: escultor e épsilon, folgas por tipo de encaixe na config, `furo_gota`, `vistas.py`, `comparar_malhas.py`, regra da face voltada para a mesa | **concluída em 26/09/2026** (detalhes abaixo) |
+| 3 | Briefing de peça | aguardando confirmação |
 | 4 | Fatiamento avançado nos projetos A1, A2 e A3 | aguardando |
 | 5 | Repertório de estilos e backlog | aguardando |
 
 ## Como serão usadas as informações
 Ver a tabela "Como cada incorporação será usada" na página de apresentação; em resumo: regras e valores entram como **informado** e sobem para **confirmado** com peça impressa e medida; ferramentas novas só com plano e verificação de licença, manutenção e segurança; dado pessoal da família nunca vai a serviço externo.
+
+## Fase 2 concluída (26/09/2026)
+- **Folgas por tipo de encaixe:** `config/projeto.json` (`regras.folgas_encaixe_mm`: press 0,15, close 0,25, slide 0,30, loose 0,40 mm, diametrais) e `lib/padroes.scad` (`folga_do_tipo("close")`, tipo desconhecido interrompe). `folga_furo_mm` e `folga_encaixe_mm` passaram de 0,3 para 0,25 (tipo close). Validação da tabela em `scripts/regras.py` (4 tipos, positivos, crescentes). Os testes que tinham 0,3 fixo passaram a ler a config.
+- **Diametral:** o texto diz "radial / diametral"; adotei diametral porque o próprio exemplo do texto soma 0,25 ao diâmetro do furo. A confirmar com a placa de calibração.
+- **`lib/furos.scad`:** `furo_gota(d, h, extra)` com testes de medidas, área teórica, orientação e erros.
+- **Épsilon:** teste nos motores Manifold e CGAL com sobreposição de 0, 0,01 e 1 mm: mesmo furo limpo nos três casos. Convenção mantida (`extra`, padrão 1 mm); registrada em `idiomas-testados.md`. A "abordagem do escultor" já estava descrita na skill e foi nomeada.
+- **`scripts/vistas.py`:** quatro vistas (iso, frente, direita, topo) com câmera fixa e página HTML opcional. Ao rodar na alternativa A do coração, a vista frontal ortográfica mostrou de imediato como os elementos se sobrepõem.
+- **`scripts/comparar_malhas.py`:** IoU pelo motor da verificação espacial, com `--alinhar` e `--minimo`.
+- **Critérios de design:** nona pergunta, "face voltada para a mesa" (chanfro de 45°, não raio). Achado: a frente bombeada das alternativas do coração ficaria virada para a mesa se impressa com a frente para baixo.

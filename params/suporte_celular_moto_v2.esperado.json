@@ -2,7 +2,7 @@
   "berco": {
     "medidas": [
       89.6,
-      178.45,
+      178.425,
       22.05
     ],
     "imprimivel": true,
@@ -20,7 +20,7 @@
   "tudo": {
     "medidas": [
       155.6,
-      178.45,
+      178.425,
       22.05
     ],
     "imprimivel": true,
@@ -53,7 +53,7 @@
   "berco_travado": {
     "medidas": [
       105.6,
-      178.45,
+      178.425,
       22.05
     ],
     "imprimivel": false,

@@ -11,7 +11,7 @@ fatos:
   - diâmetro do guidão (valor de teste) = 22 <- componentes/guidao_moto.json#dimensoes.diametro.valor
   - largura da cinta = 25 <- componentes/cinta_velcro.json#dimensoes.largura.valor
   - berço, largura = 89.6 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.0
-  - berço, comprimento = 178.45 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.1
+  - berço, comprimento = 178.425 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.1
   - berço, altura = 22.05 <- params/suporte_celular_moto_v2.esperado.json#berco.medidas.2
   - apoio, comprimento = 38.45 <- params/suporte_celular_moto_v2.esperado.json#apoio.medidas.1
   - maturidade = M2 <- params/suporte_celular_moto_v2.meta.json#maturidade
@@ -27,7 +27,7 @@ Versão 2 do [[Registro - F0 a F3 - Uso e viabilidade]], gerada depois que o cic
 - **Garras** (cunhas) nas laterais e no batente inferior cobrem 3 mm da face do celular; a parte de baixo é inclinada 41° da vertical para imprimir sem suporte.
 - **Trava:** parafuso M4 passante (marcador provisório) na extremidade aberta, em furo em forma de gota (imprime sem suporte). O celular entra com o parafuso retirado.
 - **Cinta do guidão:** ranhuras + canal raso de 2 mm na placa (5 mm), para o celular apoiar plano; apoio separado com canal em arco de 23 mm.
-- Medidas: berço 89,6 x 178,45 x 22,05 mm (cabe nos 180 mm com folga de 1,55 mm); apoio 60 x 38,45 x 14 mm.
+- Medidas: berço 89,6 x 178,425 x 22,05 mm (cabe nos 180 mm com folga de 1,575 mm; o comprimento mudou de 178,45 para 178,425 quando a folga de encaixe passou de 0,3 para 0,25 mm em 26/09/2026); apoio 60 x 38,45 x 14 mm.
 
 ## Verificação (medida no ciclo)
 R1 retido em todos os modos com o parafuso instalado; R3 folga lateral 0,5 mm; R4 sem interferência; R6 e R7 e R8 pelo pior caso de tolerância; R11 folga de 1 mm até o parafuso. Pendentes: R2 (inserção e retirada), R5 (câmera, USB, botões), R9 (calor), R10 (tempo de instalar com luva).

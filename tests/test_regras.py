@@ -184,5 +184,27 @@ class TestConfiguracao(unittest.TestCase):
             regras.validar_configuracao(cfg)
 
 
+class TestFolgasDeEncaixe(unittest.TestCase):
+    OK = {"press": 0.15, "close": 0.25, "slide": 0.30, "loose": 0.40}
+
+    def test_tabela_valida_e_a_da_config_real(self):
+        self.assertEqual(regras.validar_folgas_encaixe(dict(self.OK)), self.OK)
+        import json
+        from pathlib import Path
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "projeto.json").read_text(encoding="utf-8"))
+        regras.validar_configuracao(cfg)
+        self.assertEqual(cfg["regras"]["folgas_encaixe_mm"], self.OK)
+
+    def test_recusa_chaves_erradas_valores_ruins_e_ordem_trocada(self):
+        ruins = [None, [], {}, {"press": 0.15}, {**self.OK, "extra": 1.0},
+                 {**self.OK, "press": 0}, {**self.OK, "close": -0.1}, {**self.OK, "slide": "0,3"}, {**self.OK, "loose": True},
+                 {**self.OK, "press": 0.30},                     # press igual a slide: fora de ordem
+                 {"press": 0.4, "close": 0.3, "slide": 0.2, "loose": 0.1}]
+        for tabela in ruins:
+            with self.subTest(tabela=tabela):
+                with self.assertRaises(regras.ErroConfiguracao):
+                    regras.validar_folgas_encaixe(tabela)
+
+
 if __name__ == "__main__":
     unittest.main()

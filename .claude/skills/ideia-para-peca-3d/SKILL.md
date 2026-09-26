@@ -48,7 +48,7 @@ Gere variantes paramétricas com rótulo e diga **a diferença de cada uma em um
 - Se a distância for de estilo (letra, acabamento) e o modelo não alcançar, diga isso: proponha vetorização do traço (Bloco 3) ou outro processo, em vez de fingir que resolveu.
 
 ### 6b. Portão de design (obrigatório antes de apresentar e antes de M3)
-Responda por escrito, na nota do modelo, às perguntas de `referencias/criterios-de-design.md` (silhueta, volume, composição, estilo da letra, acabamento visível, base, detalhes, cor e material), olhando a prancha. Só depois apresente a peça nos programas e narre as decisões. Para ideias de `rascunho_do_autor` ou `imagem_de_ia`, o `params/<modelo>.meta.json` só aceita maturidade M3 ou acima com o bloco `fidelidade` (`alternativas` >= 2, `prancha`, `checklist`, `resultado: "aprovada"`); o ciclo reprova sem ele. Ciclo verde **não** é sinal de que o design está bom.
+Responda por escrito, na nota do modelo, às perguntas de `referencias/criterios-de-design.md` (silhueta, volume, composição, estilo da letra, acabamento visível, base, detalhes, cor e material, face voltada para a mesa), olhando a prancha. Só depois apresente a peça nos programas e narre as decisões. Para ideias de `rascunho_do_autor` ou `imagem_de_ia`, o `params/<modelo>.meta.json` só aceita maturidade M3 ou acima com o bloco `fidelidade` (`alternativas` >= 2, `prancha`, `checklist`, `resultado: "aprovada"`); o ciclo reprova sem ele. Ciclo verde **não** é sinal de que o design está bom.
 
 ### 7. Registrar e aprender
 - Nota no cofre `Impressão 3D/` e cópia para `cofre-obsidian/` no repositório; commit e push.
