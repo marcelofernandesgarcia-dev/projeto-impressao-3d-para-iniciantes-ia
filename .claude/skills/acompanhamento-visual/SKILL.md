@@ -10,6 +10,13 @@ O usuário quer ver cada ação na tela, com os programas abertos e operados por
 ## Regra de apresentação (definida pelo usuário; a de 25/09/2026 substitui a de 24/09/2026)
 **Use sempre os sistemas.** A cada criação ou alteração de um modelo, abra ou atualize o modelo no OpenSCAD e importe o resultado no Bambu Studio, para o usuário acompanhar. **Não pergunte antes**: o pedido de 25/09/2026 ("Utilize sempre os sistemas, quero acompanhar a criação e alterações") vale como "sim" permanente. Depois do ciclo, resuma o resultado da análise (o que passou, o que reprovou, o que está pendente e a maturidade). A validação da peça continua sendo do usuário e só ela sobe a maturidade além do que a análise provou. Registre na nota do modelo no cofre o que foi apresentado.
 
+## Ao abrir o projeto (usuário, 26/09/2026)
+Toda vez que o projeto for aberto, os dois programas sobem **juntos** e ficam **disponíveis para os testes**, sem perguntar e sem esperar um modelo:
+1. `Get-Process bambu-studio,openscad -ErrorAction SilentlyContinue`: se já houver instância, reaproveitar (foco por `AppActivate(<PID>)`); nunca abrir segunda.
+2. Só o que faltar: `Start-Process` do OpenSCAD (`C:\Program Files\OpenSCAD (Nightly)\openscad.exe`, sem arquivo ou com o modelo em uso) e do Bambu Studio (`C:\Program Files\Bambu Studio\bambu-studio.exe`), uma vez cada.
+3. Conferir por título de janela ou captura: OpenSCAD no notebook, Bambu Studio numa única janela no AOC da direita, janela do Claude intacta.
+4. Informar em uma frase o que abriu ou reaproveitou. Não fechar os programas ao fim da etapa; ficam abertos para os testes.
+
 ## Ritual (repetir em toda etapa)
 0. Aplicar a regra de apresentação acima (sempre usar os sistemas, sem perguntar).
 1. **Anunciar** em uma frase o que será feito e em qual programa.

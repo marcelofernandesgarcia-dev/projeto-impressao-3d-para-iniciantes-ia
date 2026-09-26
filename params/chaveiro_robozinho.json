@@ -1,0 +1,14 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "altura_camada_1": 3.0
+    },
+    "relevo_fino_demais": {
+      "altura_camada_3": 0.4
+    },
+    "furo_grande_demais": {
+      "argola_diam_furo": 9
+    }
+  }
+}

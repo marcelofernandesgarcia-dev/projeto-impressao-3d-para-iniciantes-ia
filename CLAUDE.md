@@ -13,6 +13,7 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 
 ## Protocolo de sessão: cofre primeiro (usuário, 25/09/2026)
 - **Início:** ler só `00 Estado atual` e `03 Pendências` (`python scripts/cofre.py estado`). Não reconstruir o contexto relendo o histórico do chat nem arquivos inteiros.
+- **Programas abertos ao abrir o projeto (usuário, 26/09/2026):** toda vez que o projeto for aberto, abrir **juntos** o OpenSCAD e o Bambu Studio e deixá-los disponíveis para os testes, sem perguntar. Listar as instâncias antes (`Get-Process bambu-studio,openscad`); reaproveitar a que existir e nunca abrir uma segunda. Bambu Studio: uma única janela, nunca `open_application`. Layout e passos: skill `acompanhamento-visual`, seção "Ao abrir o projeto".
 - **Consulta:** buscar antes de ler. `python scripts/cofre.py buscar termo1 termo2` devolve trechos com número de linha; abrir a nota inteira só se preciso. Referência técnica (fatos verificados, ciclo, biblioteca, arte em camadas, ebook, FAMÍLIA, skills): nota `Guia técnico do projeto (movido do CLAUDE.md)`.
 - **Registro:** ao terminar cada unidade de trabalho, `python scripts/cofre.py checkpoint "o que foi feito"`; decisão do usuário: `decisao`; pendência: `pendencia`. Referência do usuário (imagem, desenho, ideia): arquivar na hora.
 - **Fim de fase:** atualizar o Estado atual, rodar `python scripts/cofre.py verificar` (deve dar 0 erros) e `python scripts/sincronizar_cofre.py`, e recomendar conversa nova. Conversa longa custa mais tokens e favorece erro.

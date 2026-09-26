@@ -49,3 +49,11 @@ Formato: `- [ ] texto (quem responde; bloqueia; desde data)`. Resolver com `pyth
 - [x] Ebook: revisão humana das 321 lições (nenhuma revisada) e preenchimento de trechos de código e figuras (quem responde: usuario; bloqueia: publicação do ebook; desde 2026-09-26; resolvida em 2026-09-26)
 - [x] Ebook: revisão HUMANA das 280 lições (a revisão assistida por IA de 26/09/2026 não marca nenhuma como revisada); decidir se o ebook publicado mantém a regra de uso pessoal; preencher trechos de código e figuras (quem responde: usuario; bloqueia: publicação do ebook; desde 2026-09-26; resolvida em 2026-09-26)
 - [ ] Ebook: revisão HUMANA das 286 lições (a revisão assistida por IA de 26/09/2026 não marca nenhuma como revisada); decidir se o ebook publicado mantém a regra de uso pessoal; preencher trechos de código e figuras (quem responde: usuario; bloqueia: publicação do ebook; desde 2026-09-26)
+
+## Encerradas por decisão de 2026-09-26 (produtos em arquivo)
+Decisão do usuário: nenhum produto iniciado prossegue (ver [[02 Decisões]]). As pendências abaixo, listadas acima como abertas, ficam **sem efeito** e não bloqueiam nada. Nada foi apagado.
+- Medir o disco de LED e a luminária de 7 cores (letreiro FAMÍLIA v2).
+- Escolher o perfil de filamento translúcido de A3 e B3.
+- Fatiar A3, B1, B2 e B3 e estimar tempo e peso.
+- Folga de encaixe, tombamento mínimo e camada de cor mínima seguem provisórios; sem peça impressa, não há como validá-los.
+- Licença da fonte Segoe Script: só relevante se houver venda; sem produto, não há venda.

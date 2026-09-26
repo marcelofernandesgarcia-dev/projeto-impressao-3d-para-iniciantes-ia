@@ -17,3 +17,4 @@ Toda ideia, desenho ou imagem que o usuário envia deve ser arquivada aqui **na 
 
 Distinção: **obra do autor ou da família** = sempre arquivar; **imagem de IA** = arquivar local como referência, sem redistribuir; **imagem de terceiros com direitos** = só link e descrição.
 | [[Imagem do LED para luz interna (FAMÍLIA v2)]] | Imagem do LED para luz interna (FAMÍLIA v2) | terceiros | 2026-09-25 | letreiro_familia_v2 |
+| [[Robozinho chatbot com barba (referência de chaveiro)]] | Robozinho chatbot com barba (referência de chaveiro) | imagem de ia | 2026-09-26 | chaveiro-robozinho |
