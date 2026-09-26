@@ -23,11 +23,16 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 ## Onde estamos
 - Repositório local `C:\Users\marce\Projetos\impressao-3d`; GitHub privado `marcelofernandesgarcia-dev/projeto-impressao-3d-para-iniciantes-ia`.
 - Ciclo `python scripts/ciclo.py <modelo>` verifica fabricação, maturidade, requisitos de uso e retenção espacial.
-- Todos os modelos estão em **M2** (rascunho geométrico); nada foi impresso. Suporte de celular para moto v2 (C3): **descontinuado** em 2026-09-25 por decisão do usuário, nenhum trabalho adicional ([[Suporte de celular para moto v2]]). Letreiro FAMÍLIA (C0): [[Letreiro FAMÍLIA]].
+- Todos os modelos estão em **M2** (rascunho geométrico); **nada foi impresso** e a impressora ainda não foi adquirida. Produtos anteriores (suporte de celular v2, letreiro FAMÍLIA) estão **em arquivo** por decisão do usuário.
+- **Chaveiro do robozinho (26/09/2026):** quatro versões, todas M2 e fatiadas só no Bambu Studio: relevo em uma cor, duas etapas preto e branco, escudo v1 e escudo v2 (robô de 35 mm com linhas vazadas); os escudos usam pausa de camada (a validar). Ver [[Chaveiro robozinho]] e [[Chaveiro robozinho - escudo preto e branco]].
+- **Acervo de referências:** 220 imagens em 22 temas (MakerWorld e Pinterest), só consulta ([[Referências web - índice]]); ficha e mapa de técnicas em `Estudos/`.
+- **Estudo de técnicas e de 6 modelos CC0 lidos em 3MF:** [[Estudo de técnicas nas referências - análise, comparativo e plano de evolução - 26-09-2026]] e [[Estudo de 5 modelos CC0 no Bambu Studio - análise e lições - 26-09-2026]]. Plano de evolução E1 a E8 aprovado pelo usuário.
+- Regra de abertura (26/09/2026): ao abrir o projeto, OpenSCAD e Bambu Studio sobem juntos, em uma instância cada.
 - Skills do projeto: [[Skill ideia-para-peca-3d]], [[Skill openscad-parametrico]], [[Skill uso-e-viabilidade-3d]] e `acompanhamento-visual` (ritual de telas).
 
 ## Últimas atividades
 
+- 2026-09-26 16:38: Atualizacao geral: README, Estado atual, Guia tecnico, indice; licoes propostas P1-P8; backup local verificado; push para o GitHub
 - 2026-09-26 16:29: 5 modelos CC0 + exemplo estudados por completo: 3MF lidos, fatiados na A1 mini, fichas 00 a 05 e sintese no cofre, ferramenta estudar_3mf com testes; capitulo 16 do ebook atualizado
 - 2026-09-26 15:45: Estudo de tecnicas nas referencias: 21 modelos lidos, analise por familia, comparativo antes e agora, plano E1-E8, material do ebook (capitulo 16) e Artifact para revisao
 - 2026-09-26 15:26: Acervo de referencias web: 220 imagens em 22 temas (MakerWorld e Pinterest), script referencias_web.py com testes, ficha de estudo e mapa de tecnicas; Printables bloqueado por verificacao anti-robo; classificacao de cor por busca (hipotese)
@@ -37,18 +42,20 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 13:51: Chaveiro robozinho em duas etapas (preto/branco): 3 partes, ciclo aprovado, fatiado no Bambu (placa 1 preto 2,57 g; placa 2 branco 1,73 g); OpenSCAD com F5; janela travada do Lenovo Vantage cobre o viewport
 - 2026-09-26 13:27: Chaveiro do robozinho (teste): referencia arquivada, camadas SVG, modelo em relevo 50 mm, ciclo aprovado em M2, aberto no OpenSCAD e Bambu Studio; falta validacao do usuario, variante e prancha
 - 2026-09-26 02:47: Licoes validadas pelo usuario: 2 transversais na memoria do assistente, 2 do projeto no CLAUDE.md; nota Aprendizados validados criada
-- 2026-09-26 02:42: Encerramento da sessao de 24 a 26/09/2026: notebook Fronteiras (fases 1 a 4), ebook (reimportado, 15 capitulos, revisao assistida de 286 licoes), apresentacao do projeto; 638 testes; metricas registradas; backup feito; proximo passo: conversa nova
 
 ## Próximo passo
-1. **Abrir conversa nova** (a sessão de 24 a 26/09/2026 teve 43 h, 6 compactações e contexto de 965 mil tokens; ver [[Métricas de sessão]]) e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
-2. **Com o usuário:** revisão humana das 286 lições do ebook ([[Revisão das lições do ebook - 26-09-2026]]); medir o disco de LED e a luminária ([[Letreiro FAMÍLIA v2 (disco e haste)]]); escolher o perfil de filamento translúcido em A3 e B3; instalar o Google Drive para o backup automático e reabrir o conector do Obsidian ([[Guia - Backup e conector do Obsidian]]).
-3. **Agendadas sem data:** Guia Mestre, Fase 4 (fatiamento avançado em A1, A2 e A3, com o monitor da direita livre de Teams e Chrome) e Fase 5 (repertório e backlog) ([[Guia Mestre - classificação e plano de incorporação]]); notebook Fronteiras concluído ([[Notebook Fronteiras - classificação e plano de incorporação]]).
-4. ~~Suporte de celular v2~~ descontinuado em 2026-09-25; não tratar mais sobre esse suporte.
+1. **Com o usuário (validação):** plano E1 a E8 e lições candidatas ([[Aprendizados validados - projeto 3D]]); checklist de fidelidade do escudo v2 olhando a prancha; qual etapa começar (E1 fichas restantes ou E2 ferramenta de cores discretas).
+2. **Assistente (E1b):** achar um modelo CC0 com pausa ou troca de cor por camada no 3MF e estudá-lo; refazer a classificação de cor do acervo web com o filtro de cor do MakerWorld (`multiColor=false` ou `true`).
+3. **Depende da impressora (E7):** medir folgas, linha mínima e validar a pausa de camada em peça impressa.
+4. **Pendências antigas com o usuário:** revisão humana das 286 lições do ebook; licença da fonte Segoe Script (só se houver venda); Google Drive para o backup automático e conector do Obsidian ([[Guia - Backup e conector do Obsidian]]).
+5. **Agendadas sem data:** Guia Mestre, Fases 4 e 5 ([[Guia Mestre - classificação e plano de incorporação]]).
+6. **Abrir conversa nova:** a sessão de 26/09/2026 foi longa; retomar por esta nota e por [[03 Pendências]].
 
 ## Onde está cada coisa
 - Código e testes: `scripts/`, `lib/`, `modelos/`, `params/`, `componentes/`, `tests/`. Skills: `.claude/skills/`.
 - Busca no cofre: `python scripts/cofre.py buscar termo`. Índice das notas: [[01 Índice]].
-- Referências arquivadas: `Referências/` (cofre local). Espelho versionado: `cofre-obsidian/` (sem imagens; `scripts/sincronizar_cofre.py`).
+- Referências arquivadas: `Referências/` e `Referências/Web/` (cofre local). Espelho versionado: `cofre-obsidian/` (sem imagens; `scripts/sincronizar_cofre.py`).
+- Acervo de imagens e 3MF de terceiros (fora do Git): `C:\Users\marce\OneDrive\Imagens\IMAGENS REFERENCIAS 3D` (OneDrive pessoal), com `_modelos_3mf\originais`, `estudos` e `projetos_a1mini`.
 
 ## Como ler o cofre (para a IA)
 Ler esta nota e [[03 Pendências]]; depois **buscar** por termo em vez de abrir notas inteiras; conferir números no arquivo de origem; registrar com `checkpoint` ao terminar cada unidade de trabalho.

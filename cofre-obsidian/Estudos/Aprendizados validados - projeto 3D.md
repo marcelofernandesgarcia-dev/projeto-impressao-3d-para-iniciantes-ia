@@ -18,3 +18,19 @@ Validadas pelo usuário em 26/09/2026 ("Validar as lições propostas"). Só li�
 
 ## Reincidências
 Nenhuma até agora. Se um gatilho voltar, some 1 e avise o usuário: a lição não está funcionando.
+
+## Lições propostas em 26/09/2026 (sessão do chaveiro, do acervo e dos 3MF) — aguardam validação
+Estado **proposta**: não são regras nem se aplicam até o usuário validar. Nenhuma guarda dado pessoal.
+
+| # | Gatilho | Regra proposta | Escopo | Evidência | Estado |
+|---|---|---|---|---|---|
+| P1 | O robozinho ficou "longe do objetivo" por ter sido modelado antes de estudar referências | Antes de modelar a partir de uma imagem, estudar referências e usar imagem gráfica; reduzir a poucas cores antes de extrudar | projeto | [[Chaveiro robozinho - escudo preto e branco]]; [[Estudo de técnicas nas referências - análise, comparativo e plano de evolução - 26-09-2026]] | proposta |
+| P2 | Duas extrações automáticas de contorno de uma ilustração deixaram manchas e estilhaçaram o branco em 21 peças | Em ilustração fotográfica, marcar à mão os poucos traços legíveis; não confiar em extração automática | projeto | escudo v2, `scripts/silhueta_svg.py` | proposta |
+| P3 | Salvar um projeto aberto sobrescreveria o 3MF original do autor com as minhas mudanças | Copiar o original de terceiro **antes** de qualquer salvamento e salvar com "Salvar como" numa pasta própria | transversal | 5 modelos CC0; `_modelos_3mf\originais` | proposta |
+| P4 | Uma captura da camada 13 do fatiador foi lida como o resultado final | Com um só filamento a pré-visualização pinta tudo igual e destaca a camada atual; conferir a arte pelo render colorido e dizer qual camada está na tela | projeto | escudo; captura do usuário | proposta |
+| P5 | O OpenSCAD abriu o arquivo e não mostrou nada; depois uma notificação do Chrome tomou o foco e bloqueou as teclas | Depois de abrir no OpenSCAD, dar F5 e conferir por captura; fechar notificações que roubam o foco antes de enviar teclas | projeto | sessão de 26/09/2026; skill `acompanhamento-visual` (já acrescentei o F5) | proposta |
+| P6 | Um site (MakerWorld) oferece filtro oficial de licença e de cor, e eu classificava a cor pelo termo de busca | Usar o filtro do próprio site quando existir, em vez de inferir por busca; registrar como hipótese o que veio de inferência | transversal | acervo web; `licenses=CC0`, `multiColor=false` ou `true` | proposta |
+| P7 | Os testes da ferramenta de 3MF revelaram um arquivo zip que ficava aberto no Windows | Ler arquivo com `with` e testar com pasta temporária: no Windows um arquivo aberto trava a limpeza | projeto | `scripts/estudar_3mf.py`; 6 testes | proposta |
+| P8 | Refino da lição 3: usei cliques por coordenada no Bambu Studio, com o monitor confirmado por captura, porque o navegador embutido só responde a clique | Teclado sempre que possível; clique por coordenada só depois de captura do monitor correto e em aplicativo aprovado; parar se o foco estiver no shell | projeto | sessão de 26/09/2026 | proposta (refina a lição 3) |
+
+**Reincidências:** nenhuma lição validada se repetiu nesta sessão; o gatilho da lição 3 (clique em monitor errado) não ocorreu.

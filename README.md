@@ -38,6 +38,15 @@ python scripts\ciclo.py placa_teste --conjunto escareado_8mm   # reprova de prop
 ```
 Limites e caminhos em `config/projeto.json`; conjuntos de parâmetros em `params/<modelo>.json`; medidas esperadas em `params/<modelo>.esperado.json`. Códigos de saída: 0 ok, 1 reprovado, 2 configuração ou uso inválido, 3 falha do OpenSCAD. Cada execução é registrada em `stl/manifesto.json`. Fatiamento por linha de comando: `docs/fatiamento-cli.md`.
 
+## Referências e estudo de modelos (26/09/2026)
+```powershell
+python scripts\silhueta_svg.py --imagem ref.png --saida assets\svg --prefixo nome --placa 44 50 35 22 42 --linhas   # camadas SVG em mm a partir de uma imagem de referência
+python scripts\referencias_web.py --tema 1 --itens itens.json     # baixa, valida e registra imagens de referência por tema (só consulta; fora do Git)
+python scripts\referencias_web.py --indice                         # regera as notas e o índice do acervo
+python scripts\estudar_3mf.py arquivo.3mf --json estudo.json       # lê um 3MF do Bambu Studio por completo (licença, peças, placas, filamentos, código por camada, configurações)
+```
+Imagens e 3MF de terceiros ficam **fora do Git** (uso pessoal, só estudo). Só se estuda por arquivo o que tem licença que permita (por exemplo, `License = CC0` no próprio 3MF).
+
 ## Testes
 Somente biblioteca padrão do Python 3.12, sem dependências:
 

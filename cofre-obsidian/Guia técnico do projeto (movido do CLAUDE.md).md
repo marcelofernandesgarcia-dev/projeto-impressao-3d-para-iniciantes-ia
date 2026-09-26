@@ -86,3 +86,11 @@ Geometria em **STL** (do OpenSCAD e do ciclo). O projeto do fatiador (cores, fil
 
 ## Parede modelada e perímetros do fatiador
 Parede modelada (no `.scad`): mínimo de 1,2 mm. Perímetros (wall loops, no fatiador): 2 bastam em peça decorativa e 3 a 5 em peça funcional ou grande (pesquisa do usuário, informado). São grandezas diferentes; ver `ajustes-e-tolerancias.md`.
+
+
+## Ferramentas de referência e estudo (26/09/2026)
+- `scripts/silhueta_svg.py`: gera camadas SVG em mm a partir de uma imagem (recorte GrabCut, regiões e linhas marcadas à mão). O modo `--placa` posiciona o robô num enquadramento de escudo; `--linhas` recorta linhas vazadas. **Extração automática de contorno de ilustração fotográfica não serviu** (manchas, branco estilhaçado); as linhas são marcadas à mão.
+- `scripts/referencias_web.py`: baixa, valida (Pillow) e registra imagens de referência por tema, gera notas `tipo: referencia` com SHA-256 (compatíveis com `referencias.verificar_integridade`) e o índice. 22 temas definidos. A classificação de cor vem do termo de busca (hipótese).
+- `scripts/estudar_3mf.py`: leitura somente leitura de um 3MF do Bambu Studio (licença, autor, objetos, volumes, placas, escalas, filamentos, código por camada, malhas embutidas ou em `3D/Objects/`, parâmetros). O 3MF de projeto **não contém G-code**; a estimativa vem do fatiamento no aplicativo. O código de troca ou pausa por camada fica em `Metadata/custom_gcode_per_layer.xml` (nenhum dos 6 modelos estudados o tem).
+- MakerWorld: filtros por URL `licenses=CC0` (domínio público) e `multiColor=false` ou `true`; o Bambu Studio baixa e abre pelo botão "Baixar e abrir" e grava o 3MF em Downloads. O Printables fica atrás de verificação anti-robô (não contornar).
+- Identificação de impressora no 3MF: `printer_model_id` `N1` = A1 mini, `C11` = P1P, `C12` = P1S (lidos dos arquivos estudados).
