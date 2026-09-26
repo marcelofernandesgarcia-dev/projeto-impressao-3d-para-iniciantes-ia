@@ -9,6 +9,18 @@
 - Outra regra: folga de 1 a 2 vezes a largura da linha de extrusão.
 - Ajuste de transição e de interferência exigem calibração, cupons e ajuste fino; costelas de esmagamento de 0,2 mm servem a peças de aperto.
 
+## Referência do projeto: tabela de folgas por tipo de encaixe (informada pelo usuário, 26/09/2026)
+Fonte: pesquisa do usuário em sites que ele julgou confiáveis (texto integral no cofre: "Fonte - Guia Mestre de impressão 3D"); natureza **informado**, não medida na nossa impressora. Decisão do usuário em 26/09/2026: adotar como referência do projeto no lugar dos valores provisórios abaixo. **A config e a `lib/padroes.scad` só mudam na Fase 2**; até lá os valores provisórios continuam valendo nos modelos.
+
+| Tipo de encaixe | Folga radial ou diametral | Aplicação |
+|---|---|---|
+| Press fit (sob pressão) | 0,15 mm | pinos e travas permanentes |
+| Close fit (justo, montagem manual) | 0,25 mm | tampas, rolamentos, parafusos de fixação sem folga tátil |
+| Slide fit (deslizante) | 0,30 mm | trilhos, guias e peças móveis |
+| Loose fit (livre) | 0,40 mm | eixos giratórios, dobradiças print-in-place, conectores folgados |
+
+Marca de confiança: **informado** até a placa `calibracao_folga` ser impressa e medida; depois, **confirmado** para a nossa impressora, bico e material. O texto de origem diz "radial / diametral" sem distinguir; ao parametrizar na Fase 2, declarar explicitamente o que a folga significa (por lado ou no diâmetro) e testar.
+
 ## Valores provisórios do projeto (em `config/projeto.json` e `lib/padroes.scad`)
 Folga de furo 0,3 mm; folga de encaixe 0,3 mm; folga por lado adotada nos modelos 0,15 mm (encaixe) e 1 mm (celular no berço). Todos provisórios, sem peça impressa.
 

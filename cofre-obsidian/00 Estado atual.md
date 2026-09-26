@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 01:03: Guia Mestre Fase 1 concluida: texto integral e classificacao no cofre, tabela de folgas em ajustes-e-tolerancias.md como referencia informada (config so muda na Fase 2), decisoes e pendencias registradas, memoria atualizada
 - 2026-09-26 00:42: Alternativas A B C encerradas como teste de aprendizado por decisao do usuario (sem escolha, sem ciclo); pendencia de escolha resolvida
 - 2026-09-26 00:37: Melhorias de design adotadas como aprendizado: tecnicas-de-design.md na skill, nota de tecnicas no cofre, catalogo, ebook (capitulo 10 e erros), prancha recusa extensao diferente de .html
 - 2026-09-26 00:28: Alternativas de coracao e nomes geradas (A cheio e cursiva no relevo; B oco com luz e placa; C plano e gravado) em modelos/letreiro_familia_v3_alternativas.scad, prancha comparativa com a referencia, aberto no OpenSCAD; aguarda checklist de fidelidade e escolha do usuario
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-25 17:42: Placas por cor montadas no Bambu Studio: 6 projetos salvos em stl/placas (A1 a A3, B1 a B3), gerados por scripts/placas_3mf.py --stl-por-placa; A2 e B2 juntam escrita e tampa numa placa
 - 2026-09-25 17:28: Plano de placas por cor (params/letreiro_familia_v2.placas.json) e scripts/placas_3mf.py criados; Bambu Studio abriu o 3MF so com geometria (placas nao respeitadas); janela do Teams passou a cobrir o Bambu na AOC da direita, automacao da interface pausada
 - 2026-09-25 17:15: Impressao por cor registrada: 3 impressoes por produto (base preta; escrita e tampa pretas juntas; coracao vermelho translucido); teste de encaixe na mesa
-- 2026-09-25 17:12: Letreiro FAMILIA v2 (disco e haste) aberto no OpenSCAD (2 janelas no notebook) e montado do disco importado no Bambu Studio (janela unica na AOC da direita); regra passa a ser usar sempre os programas sem perguntar
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
