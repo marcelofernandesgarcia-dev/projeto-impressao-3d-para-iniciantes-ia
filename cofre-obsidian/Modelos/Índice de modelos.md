@@ -11,3 +11,4 @@ Uma nota por modelo concluído (parâmetros, bounding box, fatiamento, resultado
 - [[Letreiro FAMÍLIA v2 (disco e haste)]]: dois produtos com luz interna, base redonda, 150 mm (25/09/2026)
 
 - [[Chaveiro robozinho]]: chaveiro em relevo, uma cor, 50 mm; teste de 26/09/2026, M2, nunca impresso.
+- [[Chaveiro robozinho - escudo preto e branco]]: caminho B, robô em relevo sobre escudo, preto e branco por pausa de camada, 50 mm; M2, fatiado, nunca impresso.

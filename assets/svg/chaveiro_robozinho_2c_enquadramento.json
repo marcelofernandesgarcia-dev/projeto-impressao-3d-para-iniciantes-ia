@@ -6,6 +6,7 @@
   "escala_mm_por_pixel": 0.15321,
   "argola_x_mm": 24.25,
   "argola_y_mm": 5.0,
+  "topo_do_robo_y_mm": null,
   "altura_do_robo_mm": 39.38,
   "pecas_brancas": 4,
   "aviso": "proporções estimadas sem escala, tiradas da imagem"

@@ -1,0 +1,30 @@
+{
+  "peca": {
+    "medidas": [
+      44,
+      50,
+      3.6
+    ],
+    "componentes": 1,
+    "soma_de_partes": [
+      "preto",
+      "branco"
+    ]
+  },
+  "preto": {
+    "medidas": [
+      44,
+      50,
+      2.4
+    ],
+    "componentes": 1
+  },
+  "branco": {
+    "medidas": [
+      40,
+      38.872,
+      1.2
+    ],
+    "imprimivel": false
+  }
+}

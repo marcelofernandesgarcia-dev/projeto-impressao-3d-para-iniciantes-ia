@@ -1,0 +1,13 @@
+{
+  "largura_mm": 44.0,
+  "altura_mm": 50.0,
+  "largura_da_peca_mm": 32.0,
+  "altura_da_peca_mm": 50.0,
+  "escala_mm_por_pixel": 0.10774,
+  "argola_x_mm": 17.5,
+  "argola_y_mm": 10.21,
+  "topo_do_robo_y_mm": 13.71,
+  "altura_do_robo_mm": 27.69,
+  "pecas_brancas": 4,
+  "aviso": "proporções estimadas sem escala, tiradas da imagem"
+}

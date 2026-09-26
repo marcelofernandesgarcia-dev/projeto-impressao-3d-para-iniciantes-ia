@@ -97,7 +97,9 @@ def regioes(forma_img):
     return viseira, olhos, barba, gravata, fones, pneus
 
 
-def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro_robozinho", reserva_inferior=0.0):
+def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro_robozinho", reserva_inferior=0.0, placa=None):
+    """placa: None (chaveiro solto) ou dict com quadro_mm=(largura, altura), largura_robo_mm, centro_x_mm e base_y_mm (y para baixo):
+    o robô é reduzido para essa largura e apoiado nessa linha, dentro de um enquadramento do tamanho da placa."""
     # imdecode: o cv2.imread não abre caminhos com acento no Windows (o cofre tem acentos).
     im = cv2.imdecode(np.fromfile(str(imagem), np.uint8), cv2.IMREAD_COLOR) if Path(imagem).is_file() else None
     if im is None:
@@ -105,18 +107,29 @@ def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro
     sil, (bx, by, bw, bh) = recortar(im)
     viseira, olhos, barba, gravata, fones, pneus = regioes(im.shape[:2])
 
-    # Escala: do topo da cabeça ao fundo do robô cabe a altura total menos a parte da argola acima da cabeça.
-    topo_da_argola_mm = argola_acima + ARGOLA_DIAM_EXT_MM / 2   # do topo da cabeça ao topo da argola
-    altura_robo_mm = ALTURA_TOTAL_MM - topo_da_argola_mm - reserva_inferior   # reserva: borda de outra peça sob o robô
-    escala = altura_robo_mm / bh                     # mm por pixel da imagem
-    largura_mm = bw * escala + 2 * MARGEM_MM
-    altura_mm = ALTURA_TOTAL_MM + MARGEM_MM                     # o enquadramento tem folga embaixo; a peça mede ALTURA_TOTAL_MM
     fator = 36                                       # pixels por mm da grade fina
+    if placa is None:
+        # Escala: do topo da cabeça ao fundo do robô cabe a altura total menos a parte da argola acima da cabeça.
+        topo_da_argola_mm = argola_acima + ARGOLA_DIAM_EXT_MM / 2   # do topo da cabeça ao topo da argola
+        altura_robo_mm = ALTURA_TOTAL_MM - topo_da_argola_mm - reserva_inferior   # reserva: borda de outra peça sob o robô
+        escala = altura_robo_mm / bh                     # mm por pixel da imagem
+        largura_mm = bw * escala + 2 * MARGEM_MM
+        altura_mm = ALTURA_TOTAL_MM + MARGEM_MM                     # o enquadramento tem folga embaixo; a peça mede ALTURA_TOTAL_MM
+        desloc_x = (-bx * escala + MARGEM_MM) * fator
+        deslocamento_y = topo_da_argola_mm * fator
+        desloc_y = (-by * escala) * fator + deslocamento_y
+    else:
+        largura_mm, altura_mm = placa["quadro_mm"]
+        escala = placa["largura_robo_mm"] / bw
+        altura_robo_mm = bh * escala
+        desloc_x = (placa["centro_x_mm"] - (bx + bw / 2) * escala) * fator
+        desloc_y = (placa["base_y_mm"] - (by + bh) * escala) * fator
+        deslocamento_y = desloc_y + by * escala * fator     # topo do robô, em pixels da grade fina
+        topo_da_argola_mm = deslocamento_y / fator
     nl, na = int(round(largura_mm * fator)), int(round(altura_mm * fator))
     a = escala * fator
-    deslocamento_y = topo_da_argola_mm * fator
-    matriz = np.float32([[a, 0, (-bx * escala + MARGEM_MM) * fator],
-                         [0, a, (-by * escala) * fator + deslocamento_y]])
+    matriz = np.float32([[a, 0, desloc_x],
+                         [0, a, desloc_y]])
 
     def fina(mascara):
         return (cv2.warpAffine(mascara, matriz, (nl, na), flags=cv2.INTER_CUBIC) > 127).astype(np.uint8) * 255
@@ -183,6 +196,7 @@ def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro
         "largura_mm": round(largura_mm, 2), "altura_mm": round(altura_mm, 2), "largura_da_peca_mm": round(bw * escala, 2), "altura_da_peca_mm": ALTURA_TOTAL_MM,
         "escala_mm_por_pixel": round(escala, 5), "argola_x_mm": round(centro_x, 2),
         "argola_y_mm": round(deslocamento_y / fator - argola_acima, 2),
+        "topo_do_robo_y_mm": round(deslocamento_y / fator, 2) if placa else None,
         "altura_do_robo_mm": round(altura_robo_mm, 2), "pecas_brancas": pecas_brancas,
         "aviso": "proporções estimadas sem escala, tiradas da imagem",
     }
@@ -222,12 +236,16 @@ def main(argv=None):
     p.add_argument("--previa", type=Path)
     p.add_argument("--argola-acima", type=float, default=ARGOLA_ACIMA_MM, help="mm do furo da argola acima do topo da cabeça")
     p.add_argument("--prefixo", default="chaveiro_robozinho", help="prefixo dos arquivos gerados")
+    p.add_argument("--placa", nargs=5, type=float, metavar=("QUADRO_L", "QUADRO_A", "LARGURA_ROBO", "CENTRO_X", "BASE_Y"),
+                   help="modo placa: enquadramento (mm), largura do robô, centro x e linha de apoio y (para baixo)")
     p.add_argument("--reserva-inferior", type=float, default=0.0, help="mm reservados sob o robô (borda de outra peça)")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, stream=sys.stderr,
                         format='{"nivel":"%(levelname)s","mensagem":"%(message)s","correlacao":"' + uuid.uuid4().hex[:8] + '"}')
     try:
-        gerar(args.imagem, args.saida, args.previa, args.argola_acima, args.prefixo, args.reserva_inferior)
+        placa = None if not args.placa else {"quadro_mm": (args.placa[0], args.placa[1]), "largura_robo_mm": args.placa[2],
+                                              "centro_x_mm": args.placa[3], "base_y_mm": args.placa[4]}
+        gerar(args.imagem, args.saida, args.previa, args.argola_acima, args.prefixo, args.reserva_inferior, placa)
     except (FileNotFoundError, ValueError, cv2.error) as erro:
         log.error("falha ao gerar as camadas: %s", erro)
         print(f"Não foi possível gerar as camadas: {erro}", file=sys.stderr)
