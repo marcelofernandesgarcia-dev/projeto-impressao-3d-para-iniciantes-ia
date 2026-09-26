@@ -34,3 +34,6 @@ Se a folga mínima for negativa, o componente pode não entrar; se a folga máxi
 2. Testar o encaixe com o componente real.
 3. Registrar a menor folga que desliza sem folgar demais, para o material e o bico usados.
 4. Atualizar os parâmetros e marcar a medição como verificada.
+
+## Parede modelada e perímetros do fatiador (não confundir)
+São duas grandezas. A **parede modelada** é a espessura do sólido no `.scad`; a regra do projeto é de no mínimo 1,2 mm (3 perímetros com bico de 0,4 mm). Os **perímetros (wall loops)** são um ajuste do fatiador: a pesquisa do usuário (notebook Fronteiras, informado) diz que 2 perímetros bastam em peça decorativa e que se usam 3 a 5 em peça funcional ou grande. A regra da parede mínima evita uma parede que o fatiador nem consegue preencher; os perímetros escolhem quanto dela vira extrusão sólida. Ao definir o perfil, escolha os perímetros pela função da peça e confira no fatiador se a parede modelada é preenchida.

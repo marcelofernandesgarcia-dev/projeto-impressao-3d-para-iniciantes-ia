@@ -53,8 +53,12 @@ def _figura(uri, legenda, papel):
     return (f'<figure class="{papel}"><img src="{uri}" alt="{texto}"><figcaption>{texto}</figcaption></figure>')
 
 
-def montar_prancha(titulo, referencias, modelos, aspectos=ASPECTOS, data=None):
-    """HTML da prancha. `referencias` e `modelos` são listas de (uri, legenda). Função pura."""
+def montar_prancha(titulo, referencias, modelos, aspectos=ASPECTOS, data=None, invertida=False):
+    """HTML da prancha. `referencias` e `modelos` são listas de (uri, legenda). Função pura.
+
+    `invertida=True` gira todas as imagens em 180 graus (exercício de percepção do notebook Fronteiras: comparar de ponta-cabeça
+    desliga o reconhecimento simbólico e mostra proporção, ângulo e espaço negativo). O texto e a tabela não giram.
+    """
     if not referencias:
         raise ErroPrancha("é preciso ao menos uma referência")
     if not modelos:
@@ -63,6 +67,9 @@ def montar_prancha(titulo, referencias, modelos, aspectos=ASPECTOS, data=None):
         if not legenda.strip():
             raise ErroPrancha("toda imagem precisa de legenda (ela vira o texto alternativo)")
     data = data or date.today().isoformat()
+    classe_corpo = ' class="inv"' if invertida else ""
+    aviso_inversao = ("<p class=\"aviso\">Imagens de ponta-cabeça: compare proporções, ângulos e o espaço vazio entre os elementos (espaço negativo) "
+                      "antes de responder ao checklist.</p>") if invertida else ""
     linhas = "".join(f"<tr><th scope=\"row\">{html.escape(a)}</th><td></td><td></td></tr>" for a in aspectos)
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -79,11 +86,12 @@ figcaption{{font-size:.85rem;color:#55676d;padding-top:6px}}
 table{{border-collapse:collapse;width:100%;background:#fff}} th,td{{border:1px solid #d5dedb;padding:.5rem;text-align:left}}
 td{{min-width:8rem;height:2.2rem}}
 .aviso{{font-size:.85rem;color:#55676d}}
+body.inv img{{transform:rotate(180deg)}}
 @media (prefers-color-scheme:dark){{body{{background:#111a1d;color:#e3ecea}}figure,table{{background:#182428}}th,td,figure{{border-color:#2b3c41}}figcaption,.aviso{{color:#9bb0b3}}}}
-</style></head><body><main>
+</style></head><body{classe_corpo}><main>
 <h1>Prancha comparativa: {html.escape(titulo)}</h1>
 <p class="aviso">{html.escape(data)} · produzido com apoio de IA · a referência é só para comparação e não deve ser versionada.</p>
-<h2>Referência</h2><div class="grade">{"".join(_figura(u, l, "ref") for u, l in referencias)}</div>
+{aviso_inversao}<h2>Referência</h2><div class="grade">{"".join(_figura(u, l, "ref") for u, l in referencias)}</div>
 <h2>Modelo</h2><div class="grade">{"".join(_figura(u, l, "modelo") for u, l in modelos)}</div>
 <h2>Checklist de fidelidade (preencher com o usuário)</h2>
 <div style="overflow-x:auto"><table><thead><tr><th scope="col">Aspecto</th><th scope="col">Resposta do usuário</th><th scope="col">Ajuste combinado</th></tr></thead><tbody>{linhas}</tbody></table></div>
@@ -98,6 +106,7 @@ def principal(argv=None):
     a.add_argument("--modelo", action="append", required=True, help="render do modelo (pode repetir)")
     a.add_argument("--legenda-modelo", action="append", help="legenda de cada render, na mesma ordem")
     a.add_argument("--titulo", required=True)
+    a.add_argument("--invertida", action="store_true", help="gira as imagens em 180 graus (comparar de ponta-cabeça)")
     a.add_argument("--saida", help="arquivo HTML de saída (padrão: stl/pranchas/<titulo>.html)")
     args = a.parse_args(argv)
     try:
@@ -107,7 +116,7 @@ def principal(argv=None):
             raise ErroPrancha("informe uma legenda para cada --ref e cada --modelo")
         refs = [(ler_imagem(p), l) for p, l in zip(args.ref, legendas_ref)]
         mods = [(ler_imagem(p), l) for p, l in zip(args.modelo, legendas_mod)]
-        pagina = montar_prancha(args.titulo, refs, mods)
+        pagina = montar_prancha(args.titulo, refs, mods, invertida=args.invertida)
     except ErroPrancha as erro:
         print(f"ERRO: {erro}", file=sys.stderr)
         return 2

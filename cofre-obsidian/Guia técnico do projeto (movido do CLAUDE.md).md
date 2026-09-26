@@ -80,3 +80,9 @@ Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 gra
 - Limites: geometria apenas (sem simulação de vibração, fadiga, fluência ou calor); retenção mede translações e basculamentos até o ângulo do requisito. Uso de celular em moto, alimentos, pele e crianças: `Informação normativa não localizada na base de conhecimento atualizada.`
 - Estado do piloto: `suporte_celular_moto` é M2, C3, e o ciclo o **reprova em R1** (o celular sai livre por +Z e por levantar o lado -Y). Isso é o comportamento correto até o redesenho (F7).
 - **Versão 2 do suporte (24/09/2026):** `modelos/suporte_celular_moto_v2.scad` (garras, trava por parafuso M4, canal da cinta). O ciclo a aprova (R1 retido em todos os modos com o parafuso); M2, C3, nunca impresso. A v1 continua reprovando em R1 de propósito, como registro. A tolerância de interseção é 0,01 mm3: com 1 mm3 um contato fino e longo passava despercebido (teste de regressão).
+
+## STL e 3MF (convenção de 26/09/2026)
+Geometria em **STL** (do OpenSCAD e do ciclo). O projeto do fatiador (cores, filamento, placas) em **3MF salvo pelo Bambu Studio**: um 3MF montado por script abriu só com a geometria e sem as placas. Para montar projetos por placa, `scripts/placas_3mf.py --stl-por-placa` gera um STL por placa. Ver [[Fonte - Notebook Fronteiras da Impressão 3D (pesquisa do usuário)]].
+
+## Parede modelada e perímetros do fatiador
+Parede modelada (no `.scad`): mínimo de 1,2 mm. Perímetros (wall loops, no fatiador): 2 bastam em peça decorativa e 3 a 5 em peça funcional ou grande (pesquisa do usuário, informado). São grandezas diferentes; ver `ajustes-e-tolerancias.md`.

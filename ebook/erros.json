@@ -103,5 +103,19 @@
     "causa": "O script gera uma página HTML; a extensão foi escolhida sem ler o uso do script.",
     "correcao": "O script recusa --saida que não termine em .html (com teste).",
     "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "Peça quebrou ao remover o suporte (funil em PETG)",
+    "o_que_deu_errado": "Relato do notebook do usuário: o funil de garrafa PET em PETG quebrou na junção do bocal ao remover o suporte.",
+    "causa": "Parede de 1,6 mm com degrau reto de 90°, que exigiu suporte; o PETG gruda no suporte e arranca a junção. Informado pelo usuário, sem peça impressa por nós.",
+    "correcao": "Parede de 2,0 mm e transição cônica inclinada, sem suporte; relatório de falha física na skill uso-e-viabilidade-3d.",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
+  },
+  {
+    "titulo": "3MF gerado fora do Bambu Studio abre só com a geometria",
+    "o_que_deu_errado": "Um projeto 3MF montado por script, com seis placas, foi aberto pelo Bambu Studio sem a divisão em placas.",
+    "causa": "O Bambu Studio carrega configuração só de 3MF que ele próprio salvou; o arquivo externo é lido como geometria.",
+    "correcao": "Gerar um STL por placa e salvar o projeto pelo próprio Bambu Studio; convenção STL para geometria e 3MF do Bambu para projeto.",
+    "fonte_arquivo": "docs/estudo-uso-viabilidade-2026-09-24.md"
   }
 ]

@@ -42,7 +42,10 @@ Detalhes de cada portão em `referencias/gates.md`.
 8. **Plano antes da ação**: apresente diagnóstico, arquivos, sequência e riscos e espere a aprovação antes de criar ou alterar arquivos. Leitura e inspeção são livres.
 9. **Marque o que teve apoio de IA** e o que ainda não foi impresso.
 
+- **Medida padrão de norma ou de fabricante** (rosca, bocal, parafuso): só com fonte citada e consultada na sessão, registrada no catálogo de componentes como "informado" (ou "medido", se você mediu). Sem fonte: "não localizado"; nunca de memória.
+- **Publicar um modelo** (MakerWorld, Printables ou qualquer outro lugar): só a partir de M5, com foto do produto **real** impresso e aviso de apoio de IA; renderização não vale como foto. Ver `referencias/maturidade.md`.
+
 ## Arquivos desta skill
 - `referencias/gates.md`, `categorias-e-criticidade.md`, `maturidade.md`, `materiais-e-ambiente.md`, `fixacoes.md`, `ajustes-e-tolerancias.md`, `ergonomia.md`
-- `modelos-de-documento/ficha-de-uso.md`, `requisitos.md`, `viabilidade.md`, `pugh.md`, `fmea-leve.md`
+- `modelos-de-documento/ficha-de-uso.md`, `requisitos.md`, `viabilidade.md`, `pugh.md`, `fmea-leve.md`, `relatorio-de-falha.md` (quando uma peça impressa falhar)
 - Código do projeto que esta skill usa: `scripts/requisitos.py` (validação), `scripts/componentes.py` (catálogo e plausibilidade), `scripts/espacial.py` (verificação espacial), `params/<modelo>.meta.json` e `params/<modelo>.requisitos.json`.

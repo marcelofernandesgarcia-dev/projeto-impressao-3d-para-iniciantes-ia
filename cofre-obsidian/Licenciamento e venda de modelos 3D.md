@@ -21,3 +21,6 @@ Voltar ao [[Impressão 3D com IA - MOC]].
 - Exposição de imagem e nome da criança (LGPD).
 
 Informação normativa não localizada na base de conhecimento atualizada. Nenhuma lei ou artigo foi citado.
+
+## Regra de publicação (26/09/2026, plano do notebook Fronteiras)
+Fonte: pesquisa do usuário (informado). A comunidade de criadores só considera válido um modelo gerado ou renderizado depois de **impresso e testado**; renderização de malha não é imagem de IA generativa. Regra do projeto: **nada é publicado abaixo de M5** (validado em uso), com **foto do produto real** e aviso de apoio de IA; conferir a licença de qualquer modelo de terceiros usado. Ver [[Trilha de aprendizagem - do parâmetro à peça fatiada]] e [[Notebook Fronteiras - classificação e plano de incorporação]].

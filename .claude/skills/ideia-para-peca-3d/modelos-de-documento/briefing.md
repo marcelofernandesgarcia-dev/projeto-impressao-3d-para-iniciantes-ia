@@ -23,10 +23,11 @@ O assistente atua como projetista de peças FDM e de código OpenSCAD paramétri
 |---|---|---|---|
 | | | | |
 
-Componentes reais (celular, cinta, luz, parafuso): medir ou pedir a medida; **nunca inventar**. Valor não conhecido vira "hipótese" no catálogo de componentes e limita a maturidade.
+Componentes reais (celular, cinta, luz, parafuso): medir ou pedir a medida; **nunca inventar**. Medida padrão de norma ou de fabricante (rosca, bocal): só com fonte citada e consultada na sessão, registrada como "informado". Valor não conhecido vira "hipótese" no catálogo de componentes e limita a maturidade.
 
 ## 4. Saída desejada
 - Arquivo `modelos/<nome>.scad` com parâmetros no topo (unidade em mm), partes selecionáveis por `parte`, `params/<nome>.json`, `.esperado.json`, `.meta.json` e, se houver função de uso, `.requisitos.json`.
+- Geometria em **STL** (do OpenSCAD); o projeto do fatiador (cores, filamento, placas) em **3MF salvo pelo Bambu Studio**: um 3MF gerado fora dele abre só com a geometria.
 - Nomes reais de pessoas só em `params/*.local.json` (fora do Git).
 - Apresentação nos programas (OpenSCAD e Bambu Studio), com narração, a cada criação ou alteração.
 

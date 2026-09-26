@@ -22,3 +22,6 @@ C0 e C1: M4. C2 e C3: M5.
 
 ## Como descer
 Se o contexto de uso mudar, a peça for alterada na geometria ou o componente mudar de medida, o nível volta ao último provado para a nova situação.
+
+## Publicação (regra de 26/09/2026, do plano do notebook Fronteiras)
+Fonte: pesquisa do usuário (informado): a comunidade de criadores só considera válido um modelo gerado ou renderizado depois de **impresso e testado fisicamente**; renderização de malha é diferente de imagem de IA generativa. Regra do projeto: **nada é publicado abaixo de M5** (validado em uso); use foto do produto real como capa; marque o apoio de IA; confira a licença (nota de licenciamento no cofre).

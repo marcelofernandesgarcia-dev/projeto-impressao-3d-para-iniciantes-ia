@@ -2,7 +2,7 @@
 tipo: plano
 status: ativo
 data: 2026-09-26
-resumo: Classificação por tema do notebook Fronteiras da Impressão 3D contra o sistema (classes A a F), decisões aprovadas em 26/09/2026 e plano em quatro fases mais o fatiamento junto à Fase 4 do Guia Mestre; a Fase 1 (registro) está concluída.
+resumo: Classificação por tema do notebook Fronteiras da Impressão 3D contra o sistema (classes A a F), decisões aprovadas em 26/09/2026 e plano em quatro fases mais o fatiamento junto à Fase 4 do Guia Mestre; as Fases 1 a 4 estão concluídas (o fatiamento segue com a Fase 4 do Guia Mestre, agendada).
 fonte: análise de 26/09/2026 da leitura do notebook e dos arquivos do projeto; decisões do usuário na conversa de 26/09/2026
 ---
 # Notebook Fronteiras: classificação e plano de incorporação
@@ -37,7 +37,7 @@ Fases 1 a 4 em sequência, com confirmação do usuário ao fim de cada uma; reg
 | Fase | Conteúdo | Situação |
 |---|---|---|
 | 1 | Registro: nota da fonte, esta classificação, decisões, pendências, memória | **concluída em 26/09/2026** |
-| 2 | Falha física, lições e regras: relatório de falha física, lições do funil e do PETG (catálogo e ebook), pesquisa de medida com fonte, convenção STL e 3MF, regra de publicação, distinção parede modelada e perímetros | aguardando confirmação |
-| 3 | Técnicas de percepção no checklist de fidelidade e opção `--invertida` na prancha | aguardando |
-| 4 | Trilha de aprendizagem guiada (documentação) | aguardando |
+| 2 | Falha física, lições e regras: relatório de falha física, lições do funil e do PETG (catálogo e ebook), pesquisa de medida com fonte, convenção STL e 3MF, regra de publicação, distinção parede modelada e perímetros | **concluída em 26/09/2026** |
+| 3 | Técnicas de percepção no checklist de fidelidade e opção `--invertida` na prancha | **concluída em 26/09/2026** |
+| 4 | Trilha de aprendizagem guiada (documentação) | **concluída em 26/09/2026** ([[Trilha de aprendizagem - do parâmetro à peça fatiada]]) |
 | (fatiamento) | Perfil de fatiamento nos projetos A1, A2 e A3 | junto à Fase 4 do Guia Mestre, agendada sem data |

@@ -28,6 +28,8 @@ Motor padrão do projeto: **OpenSCAD 2025.09 (Manifold)**. O PythonSCAD é só o
 ## Customizer e variantes
 Conjuntos em `params/<nome>.json` (parameterSets). Passe cada parâmetro com `-D` (nunca `-p/-P`: ignora variável não literal em silêncio). Grupos com `/* [Nome] */`; `/* [Hidden] */` para derivados.
 
+- **STL e 3MF:** exporte a geometria em STL (`ciclo.py` já faz). O 3MF com cores, filamento e placas deve ser **salvo pelo Bambu Studio**: um 3MF montado por script abriu só com a geometria e sem as placas (26/09/2026). `scripts/placas_3mf.py --stl-por-placa` gera um STL por placa para importar.
+
 ## Ferramentas prontas do projeto (Guia Mestre, Fase 2)
 - **Folga por tipo de encaixe:** `folga_do_tipo("press" | "close" | "slide" | "loose")` em `lib/padroes.scad` (0,15 / 0,25 / 0,30 / 0,40 mm, diametral, informada pelo usuário; tabela em `config/projeto.json`). `folga_furo` e `folga_encaixe` valem o tipo `close`. Tipo desconhecido interrompe a geração.
 - **Furo horizontal sem suporte:** `furo_gota(d, h, extra)` em `lib/furos.scad` (círculo com ponta a 45°); some a folga ao diâmetro.

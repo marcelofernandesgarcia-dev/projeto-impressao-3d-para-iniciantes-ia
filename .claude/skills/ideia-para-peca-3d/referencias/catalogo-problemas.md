@@ -31,4 +31,6 @@ Cada linha é um problema já vivido neste projeto. **Acrescente** um item sempr
 | Prancha comparativa gravada como .png não abre | O script gera página HTML; extensão errada gravada por mim | Usar `--saida arquivo.html`; o script agora recusa outra extensão | `prancha_comparativa.py` |
 | Texto claro sobre placa escura impossível com duas cores | Só há preto e vermelho; texto preto sobre base preta não se lê | Usar a outra cor no relevo (nomes vermelhos sobre placa preta) | alternativa B do letreiro |
 | Ruído e falha com inserção coplanar | Face do inserto coincide com a face da peça | Começar o inserto 0,05 mm antes da face | alternativa C do letreiro |
-
+| Peça quebra ao remover o suporte (funil em PETG) | Parede de 1,6 mm com degrau reto de 90° exigiu suporte, e o PETG gruda no suporte | Parede de 2,0 mm e transição cônica inclinada, sem suporte (relato do notebook, informado; sem peça nossa) | funil PET do notebook |
+| 3MF de outra origem abre só com a geometria | O Bambu Studio só lê configuração de 3MF que ele mesmo salvou | STL para geometria; 3MF salvo pelo Bambu Studio; um STL por placa para montar os projetos | `scripts/placas_3mf.py` |
+| Confundir parede modelada com perímetros do fatiador | Duas grandezas com nomes parecidos | Parede modelada de 1,2 mm no `.scad`; perímetros escolhidos no fatiador pela função da peça | notebook Fronteiras |
