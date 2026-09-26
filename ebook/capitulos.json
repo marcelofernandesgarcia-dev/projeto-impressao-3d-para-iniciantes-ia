@@ -85,12 +85,7 @@
         "Letreiro PAPAI v2",
         "Fase 4c",
         "Modelos/Chaveiro robozinho",
-        "Chaveiros em duas cores",
         "Chaveiro preto e branco em relevo",
-        "Chaveiros LÓTUS",
-        "Referências web",
-        "Mapa de técnicas de cor",
-        "Ficha de estudo de referência",
         "letreiro-papai-v2",
         "arte-extrudada"
       ]
@@ -194,6 +189,20 @@
         "Guia Mestre",
         "Notebook Fronteiras",
         "Fonte - Notebook"
+      ]
+    },
+    {
+      "ordem": 16,
+      "slug": "estudar-referencias-antes-de-modelar",
+      "titulo": "Estudar referências antes de modelar: técnicas de cor, relevo e encaixe",
+      "padroes": [
+        "Referências web",
+        "Mapa de técnicas de cor",
+        "Ficha de estudo de referência",
+        "Chaveiros em duas cores",
+        "Chaveiro preto e branco",
+        "Chaveiros LÓTUS",
+        "Estudo de técnicas nas referências"
       ]
     }
   ]

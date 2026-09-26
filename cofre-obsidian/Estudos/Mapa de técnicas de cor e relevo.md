@@ -36,3 +36,6 @@ fonte: mensagens do usuário em 26/09/2026; títulos e imagens do acervo em Refe
 - Os títulos são das páginas de origem; a técnica real de cada modelo só se confirma abrindo o modelo e a descrição do autor (não foi feito para todos).
 - Espessuras e alturas citadas acima vêm do projeto (provisórias) e não das referências.
 - Imagens de terceiros: uso pessoal, só para estudo, sem redistribuição.
+
+## Aprofundamento (26/09/2026)
+Análise por família de técnica, ganho com as imagens, comparativo antes e agora, plano de evolução e material para o ebook: [[Estudo de técnicas nas referências - análise, comparativo e plano de evolução - 26-09-2026]].
