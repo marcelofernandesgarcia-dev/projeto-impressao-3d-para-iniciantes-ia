@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 01:58: Notebook Fronteiras Fase 1 concluida: nota da fonte (29 fontes, resumo por tema, limites da leitura) e classificacao/plano no cofre, decisoes e pendencias registradas, memoria atualizada
 - 2026-09-26 01:32: Fases 4 e 5 do Guia Mestre agendadas para mais tarde (sem data); proximo: estudo de um novo material a ser apresentado pelo usuario
 - 2026-09-26 01:26: Guia Mestre Fase 3 concluida: briefing de peça (5 elementos + restricoes do projeto) na skill ideia-para-peca-3d, ligado a etapa 1, com teste que amarra os numeros a config; aguarda confirmacao da Fase 4
 - 2026-09-26 01:12: Guia Mestre Fase 2 concluida: folgas por tipo de encaixe (config, padroes.scad, validacao), furo_gota, teste do epsilon, vistas.py, comparar_malhas.py (IoU), criterio da face voltada para a mesa; testes novos; aguarda confirmacao da Fase 3
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 00:28: Alternativas de coracao e nomes geradas (A cheio e cursiva no relevo; B oco com luz e placa; C plano e gravado) em modelos/letreiro_familia_v3_alternativas.scad, prancha comparativa com a referencia, aberto no OpenSCAD; aguarda checklist de fidelidade e escolha do usuario
 - 2026-09-26 00:19: Plano de melhoria de design executado: comparacao v2 x referencia, criterios de design, portao 6b na skill, gate de fidelidade no meta (regras.py, 5 testes), catalogo e ebook atualizados; proxima versao do letreiro aguarda decisao do usuario
 - 2026-09-26 00:11: Atividade do letreiro FAMILIA v2 encerrada a pedido; A1 e A2 fatiados no Bambu Studio; avaliacao do usuario: bom, mas abaixo do imaginado, melhorar tecnicas de criacao e design; uso dos programas melhora o aprendizado do usuario
-- 2026-09-25 23:57: Filamento definido por projeto (cor no project_settings de cada 3MF em stl/placas): preto A1 A2 B1 B2, vermelho translucido A3 B3; perfil translucido a confirmar na interface; scripts/definir_filamento_3mf.py com testes
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
