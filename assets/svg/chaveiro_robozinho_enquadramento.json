@@ -7,5 +7,6 @@
   "argola_x_mm": 25.48,
   "argola_y_mm": 5.0,
   "altura_do_robo_mm": 41.5,
+  "pecas_brancas": 4,
   "aviso": "proporções estimadas sem escala, tiradas da imagem"
 }

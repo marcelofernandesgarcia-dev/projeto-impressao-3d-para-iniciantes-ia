@@ -32,3 +32,15 @@ Relevo (não volume redondo), 50 mm de altura total, argola no topo da cabeça, 
 - Sem fatiamento nem impressão; espessura, camadas e furo são provisórios.
 - No Bambu Studio aparece o perfil "Bambu Lab A1" (mesa maior), e não A1 mini; não alterei a configuração.
 - A segunda variante e a prancha comparativa com a imagem (skill `ideia-para-peca-3d`, etapas 4 e 6) ainda não foram feitas.
+
+## Variante de duas etapas, preto e branco (exercício de 26/09/2026)
+Pedido do usuário depois de ver a versão em relevo no Bambu Studio ("ficou bom, porém pode melhorar"; uma cor é aceitável): imprimir na mesma impressora em **duas etapas**, primeiro a base preta com o contorno da figura em negativo, depois a figura em branco sobre esse contorno.
+
+- **Etapa 1, preto** (`parte="preto"`): base de 3,0 mm com borda preta de 1,2 mm em volta da figura (o contorno escuro da ilustração), argola e um **bolso** de 1,8 mm com o formato da figura. Fundo do bolso: 1,2 mm.
+- **Etapa 2, branco** (`parte="branco"`): figura de 1,8 mm, impressa à parte e encaixada no bolso, rente à borda. Viseira e pneus ficam **vazados** e mostram o preto do fundo; a barba fica branca e liga cabeça e corpo. Olhos e sorriso são 3 peças brancas soltas. Total de 4 peças no arquivo branco.
+- **Folga** do bolso: 0,25 mm diametral (tipo close da tabela do projeto, sem peça impressa).
+- **Ciclo** (`python scripts/ciclo.py chaveiro_robozinho_duas_cores`): aprovado. Preto 47,891 x 49,783 x 3 mm; branco 45,417 x 37,333 x 1,8 mm; conjunto montado sem interferência. M2.
+- **Bambu Studio** (perfil "Bambu Lab A1", não A1 mini; estimativa): placa 1 preto, 2,57 g, 7 min 41 s de impressão (14 min 21 s com preparo); placa 2 branco, 1,73 g, 5 min 54 s (12 min 24 s). Fatiado, **nada enviado à impressora**.
+- **Não foi feito:** filamento branco e preto reais; a montagem depende de colar a figura no bolso e de colar as 3 peças pequenas; a cor "preto/branco" no Bambu aparece igual (perfil único PLA Basic).
+- **Outra leitura possível do pedido, não construída:** empilhar o branco sobre uma base preta na mesma impressão, com pausa de troca de filamento por altura (não serve para cores no mesmo nível, como a viseira).
+- **Lição do dia:** abrir o `.scad` no OpenSCAD não mostra o modelo; é preciso F5 e conferir por captura. Uma janela travada do Lenovo Vantage (processo sem resposta) cobria a área de visualização do OpenSCAD no notebook; foi minimizada sem sucesso (janela fantasma). Depende de o usuário fechar esse programa.

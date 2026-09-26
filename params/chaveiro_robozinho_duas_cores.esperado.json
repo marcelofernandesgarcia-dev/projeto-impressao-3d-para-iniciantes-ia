@@ -1,0 +1,5 @@
+{
+  "preto": {"medidas": [47.891, 49.783, 3], "componentes": 1},
+  "branco": {"medidas": [45.417, 37.333, 1.8], "componentes": 4},
+  "montado": {"medidas": [47.891, 49.783, 3], "imprimivel": false, "soma_de_partes": ["preto", "branco"]}
+}

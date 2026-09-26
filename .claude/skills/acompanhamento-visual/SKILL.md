@@ -25,6 +25,7 @@ Toda vez que o projeto for aberto, os dois programas sobem **juntos** e ficam **
    - OpenSCAD (padrão): `Start-Process "C:\Program Files\OpenSCAD (Nightly)\openscad.exe" -ArgumentList '"C:\Users\marce\Projetos\impressao-3d\modelos\<arquivo>.scad"'`. Na interface, confirmar que *Design > Recarregar e pré-visualizar automaticamente* está ligado; assim cada edição do `.scad` aparece sozinha.
    - Bambu Studio: `Start-Process "C:\Program Files\Bambu Studio\bambu-studio.exe" -ArgumentList '"<caminho do stl>"'`.
    - Inkscape: `Start-Process "C:\Program Files\Inkscape\bin\inkscape.exe" -ArgumentList '"<arquivo>"'`.
+3b. **OpenSCAD: abrir não basta.** Depois de abrir o arquivo, pressione F5 (pré-visualizar) e confirme por captura que o modelo aparece na janela, sem outra janela por cima (lista de janelas sem ler títulos: `EnumWindows` + `GetWindowRect`; `GetWindowText` trava em janela sem resposta). Sem isso, o usuário não vê nada (ocorrido em 26/09/2026).
 4. **Agir** (editar o `.scad`, exportar, fatiar) e **narrar** o que aparece na tela.
 5. **Capturar** o resultado na tela ao final e resumir medidas e verificações.
 6. **Registrar** a etapa no Obsidian (`Cerebro Pessoal`, `Impressão 3D/`).

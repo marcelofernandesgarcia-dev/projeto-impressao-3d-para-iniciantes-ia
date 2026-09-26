@@ -33,6 +33,7 @@ ARGOLA_DIAM_FURO_MM = 5.0
 ARGOLA_ACIMA_MM = 3.5         # centro do furo acima do topo da cabeça
 PAREDE_MIN_MM = 1.2           # mesma regra de config/projeto.json
 MARGEM_MM = 1.5
+AREA_MIN_PECA_MM2 = 1.5       # peças brancas menores que isto são descartadas (o preto do fundo aparece no lugar)
 
 # Recorte do robô na imagem original (x, y, largura, altura em pixels): exclui balões, ícones e plataforma.
 RETANGULO_ROBO = (178, 78, 315, 262)
@@ -96,7 +97,7 @@ def regioes(forma_img):
     return viseira, olhos, barba, gravata, fones, pneus
 
 
-def gerar(imagem, saida, previa):
+def gerar(imagem, saida, previa, argola_acima=ARGOLA_ACIMA_MM, prefixo="chaveiro_robozinho", reserva_inferior=0.0):
     # imdecode: o cv2.imread não abre caminhos com acento no Windows (o cofre tem acentos).
     im = cv2.imdecode(np.fromfile(str(imagem), np.uint8), cv2.IMREAD_COLOR) if Path(imagem).is_file() else None
     if im is None:
@@ -105,8 +106,8 @@ def gerar(imagem, saida, previa):
     viseira, olhos, barba, gravata, fones, pneus = regioes(im.shape[:2])
 
     # Escala: do topo da cabeça ao fundo do robô cabe a altura total menos a parte da argola acima da cabeça.
-    topo_da_argola_mm = ARGOLA_ACIMA_MM + ARGOLA_DIAM_EXT_MM / 2   # do topo da cabeça ao topo da argola
-    altura_robo_mm = ALTURA_TOTAL_MM - topo_da_argola_mm
+    topo_da_argola_mm = argola_acima + ARGOLA_DIAM_EXT_MM / 2   # do topo da cabeça ao topo da argola
+    altura_robo_mm = ALTURA_TOTAL_MM - topo_da_argola_mm - reserva_inferior   # reserva: borda de outra peça sob o robô
     escala = altura_robo_mm / bh                     # mm por pixel da imagem
     largura_mm = bw * escala + 2 * MARGEM_MM
     altura_mm = ALTURA_TOTAL_MM + MARGEM_MM                     # o enquadramento tem folga embaixo; a peça mede ALTURA_TOTAL_MM
@@ -155,20 +156,37 @@ def gerar(imagem, saida, previa):
     camada2 = cv2.bitwise_and(suavizar(camada2), base)
     camada3 = cv2.bitwise_and(suavizar(camada3), camada2)
 
-    camadas = {"camada_1": base, "camada_2": camada2, "camada_3": camada3}
+    # Regiões para a versão de duas cores (preto e branco): tudo recortado pela silhueta.
+    preto_visor = cv2.bitwise_and(suavizar(fina(viseira)), base)
+    pneus_f = suavizar(dentro(pneus))
+    barba_f = suavizar(dentro(barba))
+    # Figura branca (versão de duas cores): silhueta sem viseira e sem pneus (o corte dos pneus cresce 0,9 mm para não
+    # deixar lascas), barba de volta por cima da viseira, olhos e sorriso. Abertura de 0,5 mm e filtro de área tiram lascas.
+    cortes = cv2.bitwise_or(preto_visor, cv2.dilate(pneus_f, disco(0.9)))
+    branco = cv2.bitwise_and(base, cv2.bitwise_not(cortes))
+    branco = cv2.bitwise_or(branco, barba_f)
+    branco = cv2.morphologyEx(branco, cv2.MORPH_OPEN, disco(0.5))
+    branco = cv2.bitwise_or(branco, olhos_f)
+    n, rotulos, estat, _ = cv2.connectedComponentsWithStats(branco, connectivity=8)
+    for i in range(1, n):
+        if estat[i, cv2.CC_STAT_AREA] < AREA_MIN_PECA_MM2 * fator * fator:
+            branco[rotulos == i] = 0
+    pecas_brancas = int(sum(1 for i in range(1, n) if estat[i, cv2.CC_STAT_AREA] >= AREA_MIN_PECA_MM2 * fator * fator))
+    camadas = {"camada_1": base, "camada_2": camada2, "camada_3": camada3,
+               "visor": preto_visor, "pneus": pneus_f, "barba": barba_f, "olhos": olhos_f, "branco": branco}
     saida.mkdir(parents=True, exist_ok=True)
     for nome, m in camadas.items():
-        (saida / f"chaveiro_robozinho_{nome}.svg").write_text(svg(m, fator, largura_mm, altura_mm), encoding="utf-8")
+        (saida / f"{prefixo}_{nome}.svg").write_text(svg(m, fator, largura_mm, altura_mm), encoding="utf-8")
 
     centro_x = (bx + bw / 2 - bx) * escala + MARGEM_MM
     info = {
         "largura_mm": round(largura_mm, 2), "altura_mm": round(altura_mm, 2), "largura_da_peca_mm": round(bw * escala, 2), "altura_da_peca_mm": ALTURA_TOTAL_MM,
         "escala_mm_por_pixel": round(escala, 5), "argola_x_mm": round(centro_x, 2),
-        "argola_y_mm": round(deslocamento_y / fator - ARGOLA_ACIMA_MM, 2),
-        "altura_do_robo_mm": round(altura_robo_mm, 2),
+        "argola_y_mm": round(deslocamento_y / fator - argola_acima, 2),
+        "altura_do_robo_mm": round(altura_robo_mm, 2), "pecas_brancas": pecas_brancas,
         "aviso": "proporções estimadas sem escala, tiradas da imagem",
     }
-    (saida / "chaveiro_robozinho_enquadramento.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    (saida / f"{prefixo}_enquadramento.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if previa:
         rgb = np.full((na, nl, 3), 255, np.uint8)
@@ -202,11 +220,14 @@ def main(argv=None):
     p.add_argument("--imagem", required=True, type=Path)
     p.add_argument("--saida", required=True, type=Path)
     p.add_argument("--previa", type=Path)
+    p.add_argument("--argola-acima", type=float, default=ARGOLA_ACIMA_MM, help="mm do furo da argola acima do topo da cabeça")
+    p.add_argument("--prefixo", default="chaveiro_robozinho", help="prefixo dos arquivos gerados")
+    p.add_argument("--reserva-inferior", type=float, default=0.0, help="mm reservados sob o robô (borda de outra peça)")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, stream=sys.stderr,
                         format='{"nivel":"%(levelname)s","mensagem":"%(message)s","correlacao":"' + uuid.uuid4().hex[:8] + '"}')
     try:
-        gerar(args.imagem, args.saida, args.previa)
+        gerar(args.imagem, args.saida, args.previa, args.argola_acima, args.prefixo, args.reserva_inferior)
     except (FileNotFoundError, ValueError, cv2.error) as erro:
         log.error("falha ao gerar as camadas: %s", erro)
         print(f"Não foi possível gerar as camadas: {erro}", file=sys.stderr)

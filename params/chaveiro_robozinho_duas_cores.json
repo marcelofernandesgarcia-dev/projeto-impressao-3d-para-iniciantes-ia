@@ -1,0 +1,14 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "padrao": {
+      "altura_preto": 3.0
+    },
+    "fundo_fino_demais": {
+      "profundidade_bolso": 2.5
+    },
+    "borda_fina_demais": {
+      "borda_preta": 0.6
+    }
+  }
+}
