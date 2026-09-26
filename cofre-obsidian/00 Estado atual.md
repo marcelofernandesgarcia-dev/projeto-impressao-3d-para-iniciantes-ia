@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 02:47: Licoes validadas pelo usuario: 2 transversais na memoria do assistente, 2 do projeto no CLAUDE.md; nota Aprendizados validados criada
 - 2026-09-26 02:42: Encerramento da sessao de 24 a 26/09/2026: notebook Fronteiras (fases 1 a 4), ebook (reimportado, 15 capitulos, revisao assistida de 286 licoes), apresentacao do projeto; 638 testes; metricas registradas; backup feito; proximo passo: conversa nova
 - 2026-09-26 02:33: Revisao assistida das licoes do ebook: folga 0,3 corrigida em 7 fontes, mascara de caminho pessoal no importador, notas operacionais e duplicatas fora do ebook, banco recriado (280 licoes, 15 capitulos); revisao humana continua com o usuario
 - 2026-09-26 02:26: Curadoria dos capitulos do ebook: 15 capitulos (5 novos), 321 licoes todas com capitulo, nenhum capitulo vazio; texto integral do guia do usuario excluido do banco; banco recriado do zero; teste de curadoria
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 01:58: Notebook Fronteiras Fase 1 concluida: nota da fonte (29 fontes, resumo por tema, limites da leitura) e classificacao/plano no cofre, decisoes e pendencias registradas, memoria atualizada
 - 2026-09-26 01:32: Fases 4 e 5 do Guia Mestre agendadas para mais tarde (sem data); proximo: estudo de um novo material a ser apresentado pelo usuario
 - 2026-09-26 01:26: Guia Mestre Fase 3 concluida: briefing de peça (5 elementos + restricoes do projeto) na skill ideia-para-peca-3d, ligado a etapa 1, com teste que amarra os numeros a config; aguarda confirmacao da Fase 4
-- 2026-09-26 01:12: Guia Mestre Fase 2 concluida: folgas por tipo de encaixe (config, padroes.scad, validacao), furo_gota, teste do epsilon, vistas.py, comparar_malhas.py (IoU), criterio da face voltada para a mesa; testes novos; aguarda confirmacao da Fase 3
 
 ## Próximo passo
 1. **Abrir conversa nova** (a sessão de 24 a 26/09/2026 teve 43 h, 6 compactações e contexto de 965 mil tokens; ver [[Métricas de sessão]]) e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.

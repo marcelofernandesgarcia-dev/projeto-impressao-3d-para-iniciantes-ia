@@ -56,6 +56,8 @@ Projeto pessoal de modelagem 3D por código, automação do ciclo de criação e
 - Não citar lei, artigo ou norma sem fonte verificada. Na ausência: "Informação normativa não localizada na base de conhecimento atualizada."
 - Credenciais (impressora, APIs, chave do Obsidian) apenas em variáveis de ambiente; nunca em arquivo versionado. Chave do Obsidian: `OBSIDIAN_API_KEY_PESSOAL`.
 - Commits pequenos, no imperativo. Nunca comitar `.env`, credencial, STL/3MF grandes de terceiros ou desenho original de pessoa.
+- **Commit só com a suíte verde:** o código de saída de `python -m unittest discover -s tests` tem de ser 0, sem passar por filtro (`| tail` mascara o código); não despejar saída volumosa de falha (lição validada em 26/09/2026).
+- **Automação de janelas só por teclado:** confirmar por título de janela ou captura; nunca clicar por coordenada sem confirmar o monitor; parar se outra janela cobrir o programa (lição validada em 26/09/2026).
 
 ## Regra de validação: usar sempre os programas (usuário, 25/09/2026; substitui a de 24/09/2026)
 - **A cada criação ou alteração de um modelo, abra ou atualize o modelo no OpenSCAD e importe no Bambu Studio, para o usuário acompanhar. Não pergunte antes** ("Utilize sempre os sistemas, quero acompanhar a criação e alterações").
