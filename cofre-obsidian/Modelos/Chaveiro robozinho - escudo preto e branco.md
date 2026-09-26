@@ -33,3 +33,13 @@ Imprime-se o preto até a camada 12 (2,4 mm) e **troca-se o filamento para o bra
 
 ## Arquivos (repositório `C:\Users\marce\Projetos\impressao-3d`)
 `modelos/chaveiro_robozinho_placa.scad`, `params/chaveiro_robozinho_placa.*`, `assets/svg/chaveiro_robozinho_pl_*.svg` (gerados por `scripts/silhueta_svg.py --placa 44 50 32 22 41.4`).
+
+## Prancha comparativa com as três referências (26/09/2026)
+`stl/pranchas/chaveiro_escudo_x_tres_referencias.html` e `.png` (fora do Git): as três referências ([[Robozinho chatbot com barba (referência de chaveiro)]], [[Chaveiro preto e branco em relevo (modelo SUA LOGO AQUI)]], [[Chaveiros LÓTUS em duas cores, cores invertidas]]) ao lado do escudo em preto e branco, inclinado e de topo. As cores da vista são só de apresentação (o STL não tem cor).
+
+**Leitura do assistente, a confirmar pelo usuário no checklist de fidelidade:**
+- **Bate com o escudo "SUA LOGO AQUI":** base preta, filete branco acompanhando o contorno, arte branca em relevo, cantos superiores chanfrados, aba com furo.
+- **Diferenças para o escudo:** a referência tem formas grandes e grossas e o contorno com entalhes; o robô tem partes finas (braços, antenas) e sobra bastante área preta em volta; as bordas da referência parecem chanfradas/arredondadas, as nossas são retas (não verificado se é chanfro real).
+- **Diferenças para o LÓTUS:** a referência usa arte de linha (traços); o robô é uma silhueta cheia, sem linhas internas, e perdeu o detalhe.
+- **Diferenças para a imagem do robô:** rosto, barba e corpo reconhecíveis; faltam dedos, bolinhas das antenas, gravata, placa e fones.
+- **Ideias a testar (não feitas):** ampliar o robô dentro do escudo; acrescentar **linhas pretas vazadas** dentro do branco (contorno do capacete, braços, rodas) para recuperar detalhe, ao estilo do LÓTUS; chanfrar as bordas do filete e da moldura; aproximar o filete da borda.
