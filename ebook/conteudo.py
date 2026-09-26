@@ -96,6 +96,14 @@ def contem_dado_sensivel(texto):
     return achados
 
 
+_CAMINHO_PESSOAL = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s`'\"|)]+", re.IGNORECASE)
+
+
+def mascarar_caminhos(texto):
+    r"""Troca o início de caminhos de pasta de usuário do Windows (C:\Users\nome) por <pasta do usuário>; o resto do caminho fica."""
+    return _CAMINHO_PESSOAL.sub("<pasta do usuário>", texto)
+
+
 def extrair_pendencias(secoes, titulos=("pendências", "pendencias", "lacunas", "limites", "riscos")):
     """Itens de lista sob seções cujo título começa com um dos `titulos` (sem diferenciar maiúsculas)."""
     itens = []

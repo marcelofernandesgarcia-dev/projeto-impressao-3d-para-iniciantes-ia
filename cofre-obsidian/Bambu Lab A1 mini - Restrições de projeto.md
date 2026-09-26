@@ -29,7 +29,7 @@ Limitação: as páginas foram bloqueadas ao acesso direto (HTTP 403/402); os va
 | Parâmetro | Valor |
 |---|---|
 | Parede mínima | 1,2 mm (ideal 2 mm) |
-| Folga de furos | 0,3 mm |
+| Folga de furos | 0,25 mm (tipo close da tabela informada pelo usuário em 26/09/2026; antes 0,3 mm provisório) |
 | Balanço | até 45 graus |
 
 Regra: peça maior que o volume é dividida em módulos com encaixe. Validar os parâmetros com impressão real após a compra.

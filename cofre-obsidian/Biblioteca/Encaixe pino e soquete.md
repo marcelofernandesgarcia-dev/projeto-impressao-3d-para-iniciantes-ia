@@ -14,7 +14,7 @@ Encaixe para unir peças. Eixo em +z, base em z = 0. Imprime sem suporte com o e
 | Módulo | Parâmetros (padrão) |
 |---|---|
 | `pino` | diam 5, altura 2,5, chanfro 0,6 |
-| `soquete` | diam 5, profundidade 2,8, folga 0,3, chanfro 0,6, extra 0,01 |
+| `soquete` | diam 5, profundidade 2,8, folga 0,25 (padrão desde 26/09/2026; antes 0,3), chanfro 0,6, extra 0,01 |
 
 A folga é **diametral**: soquete = pino + folga. O chanfro de entrada do soquete é de 0,6 mm por lado (raio de 2,65 para 3,25 mm). Validações: pino ≥ 2,4 mm de diâmetro; chanfro menor que metade do diâmetro; folga não negativa.
 Testes: volume analítico com o fator de aproximação poligonal, diferença de diâmetro soquete − pino igual à folga (0,3 mm), bordas e erros.

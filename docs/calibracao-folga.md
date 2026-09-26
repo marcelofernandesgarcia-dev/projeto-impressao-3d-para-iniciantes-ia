@@ -10,7 +10,7 @@ A folga de um encaixe pode vir de dois lugares:
 Usar os dois ao mesmo tempo aplica a folga em dobro (encaixe frouxo). Também não aplicar a compensação nas duas peças de um par: só na que entra, senão a folga também dobra. Fonte da regra: vídeos de referência (não oficial), estudo em `Impressão 3D/Estudos/Vídeos de referência - 24-09-2026` no Obsidian. Por enquanto o projeto usa a **folga geométrica** e deixa a compensação do fatiador em 0.
 
 ## Unidades
-`folga_encaixe = 0,3` em `lib/padroes.scad` é **diametral** (furo = pino + 0,3 mm), ou seja, **0,15 mm por lado**. A peça de calibração usa folga **por lado**: furo = pino + 2 x folga.
+`folga_encaixe = 0,25` em `lib/padroes.scad` (tipo close, desde 26/09/2026; antes 0,3) é **diametral** (furo = pino + 0,25 mm), ou seja, **0,125 mm por lado**. A peça de calibração usa folga **por lado**: furo = pino + 2 x folga.
 
 ## Peça
 `modelos/calibracao_folga.scad`, duas placas de 82 x 26 mm que imprimem deitadas, sem suporte:

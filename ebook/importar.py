@@ -72,7 +72,7 @@ def importar_notas(conexao, arquivos, capitulos, resumo):
                 "INSERT INTO licao (capitulo_id, fase, titulo, texto, fonte_arquivo, atualizado_em) VALUES (?, ?, ?, ?, ?, ?) "
                 "ON CONFLICT(fonte_arquivo, titulo) DO UPDATE SET texto = excluded.texto, fase = excluded.fase, "
                 "capitulo_id = excluded.capitulo_id, atualizado_em = excluded.atualizado_em",
-                (ids.get(slug), fase, titulo, corpo, relativo, banco.agora()))
+                (ids.get(slug), fase, conteudo.mascarar_caminhos(titulo), conteudo.mascarar_caminhos(corpo), relativo, banco.agora()))
             resumo["licoes"] += 1
         for descricao in conteudo.extrair_pendencias(secoes):
             if conteudo.contem_dado_sensivel(descricao):

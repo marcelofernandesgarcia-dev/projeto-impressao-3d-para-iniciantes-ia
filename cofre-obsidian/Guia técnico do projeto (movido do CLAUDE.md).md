@@ -39,7 +39,7 @@ Ver [[00 Estado atual]] e [[Impressão 3D com IA - MOC]].
 - 160+ testes, só biblioteca padrão.
 
 ## Parâmetros provisórios (vêm do roteiro do usuário, sem fonte verificada)
-Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,3 mm; balanços até 45 graus; chanfro em vez de filete nas bordas inferiores. Validar com impressão real após a compra.
+Parede mínima 1,2 mm (ideal 2 mm); folga de furos 0,25 mm (tipo close; antes 0,3 mm); balanços até 45 graus; chanfro em vez de filete nas bordas inferiores. Validar com impressão real após a compra.
 
 ## Conjuntos de parâmetros e estabilidade (letreiro v2)
 - `ciclo.py` aplica cada conjunto de `params/<modelo>.json` com `-D chave=valor` (nunca `-p/-P`, que ignora variáveis não literais em silêncio).

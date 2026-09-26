@@ -18,6 +18,6 @@ Duas placas de 82 x 26 mm que imprimem deitadas, sem suporte, para descobrir qua
 
 - Verificado: cada placa é uma peça só, malha fechada, 0 mm2 de balanço; volumes conferidos a 0,05% contra fórmulas.
 - Bambu Studio (A1 mini, 0.20 mm, PLA Basic), as duas placas: 4,08 m, 12,37 g, 22 min 43 s de impressão, 29 min 14 s no total.
-- **Regra:** folga no modelo OU compensação do fatiador, nunca as duas (a folga dobra). `folga_encaixe` = 0,3 mm é diametral = 0,15 mm por lado.
+- **Regra:** folga no modelo OU compensação do fatiador, nunca as duas (a folga dobra). `folga_encaixe` = 0,25 mm (tipo close, desde 26/09/2026; antes 0,3 mm) é diametral = 0,125 mm por lado.
 - Procedimento completo: `docs/calibracao-folga.md` no repositório.
 - **Não executada**: depende da compra da impressora. A faixa vem de vídeos de referência, não do fabricante.

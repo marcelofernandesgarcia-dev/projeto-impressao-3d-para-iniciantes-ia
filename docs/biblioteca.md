@@ -1,6 +1,6 @@
 # Biblioteca de módulos (`lib/`)
 
-Módulos OpenSCAD parametrizados, genéricos e testados. Nenhum usa desenho de terceiros. Valores comuns em `lib/padroes.scad`, que **devem coincidir** com `config/projeto.json` (há teste). Todos os valores de parede (1,2 mm), folga (0,3 mm) e balanço (45°) são **provisórios**, vindos do roteiro do usuário, sem fonte oficial nem validação por impressão real.
+Módulos OpenSCAD parametrizados, genéricos e testados. Nenhum usa desenho de terceiros. Valores comuns em `lib/padroes.scad`, que **devem coincidir** com `config/projeto.json` (há teste). Todos os valores de parede (1,2 mm), folga (0,25 mm, tipo close; antes 0,3 mm) e balanço (45°) são **provisórios ou informados** (a folga vem da tabela do usuário de 26/09/2026), sem validação por impressão real.
 
 Uso: `use <../lib/argola.scad>` e `include <../lib/padroes.scad>` no modelo.
 

@@ -21,7 +21,7 @@ Placa de identificação paramétrica com texto "TESTE" em relevo e dois furos e
 |---|---|
 | Placa | 150 x 50 x 3 mm, cantos de 5 mm |
 | Texto | "TESTE", Liberation Sans Bold, tamanho 18, relevo de 1 mm |
-| Furo | parafuso 4 mm + folga 0,3 mm = 4,3 mm, a 10 mm das extremidades |
+| Furo | parafuso 4 mm + folga 0,25 mm = 4,25 mm (a folga era 0,3 mm até 26/09/2026), a 10 mm das extremidades |
 | Escareado | cabeça de **7,5 mm** (provisório, conferir com o parafuso real), cone de 90 graus |
 | Parede sob o escareado | 1,4 mm (mínimo adotado: 1,2 mm) |
 

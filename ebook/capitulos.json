@@ -2,7 +2,16 @@
   "publico": "iniciante",
   "excluir_arquivos": [
     "Pessoal",
-    "Fonte - Guia Mestre de impressão 3D"
+    "Fonte - Guia Mestre de impressão 3D",
+    "00 Estado atual",
+    "01 Índice",
+    "02 Decisões",
+    "03 Pendências",
+    "Métricas de sessão",
+    "Guia - Backup e conector do Obsidian",
+    "docs/estudo-uso-viabilidade",
+    "docs/estudo-openscad",
+    "docs/estudo-videos"
   ],
   "capitulos": [
     {
@@ -164,7 +173,8 @@
         "02 Decisões",
         "Métricas de sessão",
         "Registro - Banco de dados do ebook",
-        "Índice de modelos"
+        "Índice de modelos",
+        "Revisão das lições do ebook"
       ]
     },
     {

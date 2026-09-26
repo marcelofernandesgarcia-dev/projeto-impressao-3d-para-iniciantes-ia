@@ -61,5 +61,46 @@ class TestCuradoria(unittest.TestCase):
         self.assertEqual(conteudo.capitulo_para("cofre-obsidian/Modelos/Letreiro FAMÍLIA.md", CONFIG["capitulos"]), "letreiros-da-familia")
 
 
+class TestMascaraDeCaminhos(unittest.TestCase):
+    def test_mascara_o_inicio_do_caminho_de_usuario(self):
+        self.assertEqual(conteudo.mascarar_caminhos(r"repositório `C:\Users\marce\Projetos\impressao-3d` fim"),
+                         r"repositório `<pasta do usuário>\Projetos\impressao-3d` fim")
+        self.assertEqual(conteudo.mascarar_caminhos("C:/Users/marce/x/y.txt"), "<pasta do usuário>/x/y.txt")
+        self.assertEqual(conteudo.mascarar_caminhos(r"c:\users\Ana\doc"), r"<pasta do usuário>\doc")
+
+    def test_texto_sem_caminho_e_vazio_ficam_iguais(self):
+        for t in ("sem caminho nenhum", "", "pasta Users solta e C: sozinho"):
+            self.assertEqual(conteudo.mascarar_caminhos(t), t)
+
+    def test_nenhuma_licao_do_banco_atual_traz_caminho_pessoal(self):
+        banco = RAIZ / "ebook" / "ebook.sqlite"
+        if not banco.exists():
+            self.skipTest("banco não gerado nesta máquina")
+        import sqlite3
+        con = sqlite3.connect(banco)
+        try:
+            achadas = []
+            for fonte, texto, titulo in con.execute("select fonte_arquivo, texto, titulo from licao"):
+                if conteudo._CAMINHO_PESSOAL.search(texto + titulo):
+                    achadas.append(fonte)
+        finally:
+            con.close()
+        self.assertEqual(achadas, [], "reimporte o banco (apague ebook.sqlite e rode ebook/importar.py)")
+
+
+class TestNotasOperacionaisForaDoEbook(unittest.TestCase):
+    def test_estado_indice_decisoes_pendencias_e_guia_de_credencial_ficam_fora(self):
+        fora = ("00 Estado atual", "01 Índice", "02 Decisões", "03 Pendências", "Métricas de sessão", "Guia - Backup e conector do Obsidian")
+        for nome in fora:
+            self.assertIn(nome, CONFIG["excluir_arquivos"], nome)
+        importaveis = notas_importaveis()
+        for nome in fora:
+            self.assertFalse([n for n in importaveis if nome in n], nome)
+
+    def test_duplicatas_de_docs_dos_estudos_ficam_fora(self):
+        for nome in ("docs/estudo-uso-viabilidade", "docs/estudo-openscad", "docs/estudo-videos"):
+            self.assertIn(nome, CONFIG["excluir_arquivos"])
+
+
 if __name__ == "__main__":
     unittest.main()
