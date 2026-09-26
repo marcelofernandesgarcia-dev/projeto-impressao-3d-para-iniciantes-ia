@@ -2,7 +2,7 @@
 tipo: modelo
 status: ativo
 data: 2026-09-26
-resumo: Três alternativas conceituais (M1/M2) de coração e nomes para o letreiro FAMÍLIA, geradas depois da comparação com as referências; comparam aparência, ainda sem o ciclo de fabricação; aguardam o checklist de fidelidade do usuário.
+resumo: Três alternativas conceituais (M1/M2) de coração e nomes para o letreiro FAMÍLIA, geradas depois da comparação com as referências; comparam aparência, ainda sem o ciclo de fabricação; serviram como teste de aprendizado (sem escolha).
 ---
 # Letreiro FAMÍLIA: alternativas de coração e nomes
 
@@ -22,5 +22,5 @@ Comum às três: palavra em letra de forma grossa com chanfro na frente, ligaç�
 - Acento do Í desenhado à parte e colado (peça separada), como na referência.
 - Sem ciclo, sem requisitos, sem medidas de luz reais: tudo conceito até a escolha.
 
-## Próximo passo
-Preencher o checklist de fidelidade com o usuário olhando a prancha (`stl/pranchas/familia_alternativas.html`, local) e escolher uma alternativa para levar ao ciclo. Ver [[03 Pendências]].
+## Desfecho (26/09/2026)
+O usuário esclareceu que as alternativas **foram testes** que ajudaram a entender melhorias no sistema e que **não fará escolha**. Portanto: nenhuma alternativa vai ao ciclo de fabricação, o modelo fica como material de aprendizado e o valor está nas técnicas e nas regras registradas em [[Técnicas de design - aprendidas no letreiro FAMÍLIA]]. Ver [[02 Decisões]].
