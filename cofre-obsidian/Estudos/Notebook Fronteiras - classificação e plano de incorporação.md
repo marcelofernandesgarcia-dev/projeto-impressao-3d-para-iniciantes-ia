@@ -28,10 +28,10 @@ Fonte: [[Fonte - Notebook Fronteiras da Impressão 3D (pesquisa do usuário)]]. 
 | Exercícios de percepção visual | B | passo opcional do checklist de fidelidade e opção `--invertida` na prancha (Fase 3) |
 | Projetos para iniciantes e catálogo | C | backlog sem modelar |
 | Trilha de aprendizagem guiada | C | nota nova (Fase 4) |
-| Página do produto A1 mini Combo (AMS lite) | D | confirmar a configuração real da impressora do usuário |
+| Página do produto A1 mini Combo (AMS lite) | E | confirmado em 26/09/2026: a impressora do usuário é só de uma cor, sem AMS lite |
 
 ## Decisões aprovadas em 26/09/2026
-Fases 1 a 4 em sequência, com confirmação do usuário ao fim de cada uma; registrar os números de fatiamento como "informado", sem alterar código e sem tratá-los como confirmados; manter a decisão de não instalar MCP, skills de terceiros nem Meshy; regra de publicação (nada abaixo de M5, foto real, aviso de IA); opção de prancha invertida com teste. **Sem resposta ainda:** se a A1 mini do usuário tem AMS lite (versão Combo). A classificação foi tratada como validada ao aprovar a execução.
+Fases 1 a 4 em sequência, com confirmação do usuário ao fim de cada uma; registrar os números de fatiamento como "informado", sem alterar código e sem tratá-los como confirmados; manter a decisão de não instalar MCP, skills de terceiros nem Meshy; regra de publicação (nada abaixo de M5, foto real, aviso de IA); opção de prancha invertida com teste. **Respondido em 26/09/2026:** a A1 mini do usuário é só de uma cor, sem AMS lite; os itens de cor e de 3MF multicolorido ficam na classe E. A classificação foi tratada como validada ao aprovar a execução.
 
 ## Fases
 | Fase | Conteúdo | Situação |

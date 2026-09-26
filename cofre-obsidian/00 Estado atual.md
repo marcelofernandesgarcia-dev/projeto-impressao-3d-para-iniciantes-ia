@@ -28,6 +28,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-09-26 02:08: Confirmado pelo usuario: A1 mini so de uma cor, sem AMS lite; itens de cor e 3MF multicolorido do notebook na classe E; pendencia resolvida
 - 2026-09-26 02:05: Notebook Fronteiras Fases 2 a 4 concluidas: relatorio de falha fisica, licoes (funil PETG, 3MF externo, parede x perimetros), regra de publicacao M5, convencao STL/3MF, prancha --invertida e checklist de percepcao, trilha de aprendizagem; fatiamento segue com Fase 4 do Guia Mestre
 - 2026-09-26 01:58: Notebook Fronteiras Fase 1 concluida: nota da fonte (29 fontes, resumo por tema, limites da leitura) e classificacao/plano no cofre, decisoes e pendencias registradas, memoria atualizada
 - 2026-09-26 01:32: Fases 4 e 5 do Guia Mestre agendadas para mais tarde (sem data); proximo: estudo de um novo material a ser apresentado pelo usuario
@@ -37,7 +38,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 00:42: Alternativas A B C encerradas como teste de aprendizado por decisao do usuario (sem escolha, sem ciclo); pendencia de escolha resolvida
 - 2026-09-26 00:37: Melhorias de design adotadas como aprendizado: tecnicas-de-design.md na skill, nota de tecnicas no cofre, catalogo, ebook (capitulo 10 e erros), prancha recusa extensao diferente de .html
 - 2026-09-26 00:28: Alternativas de coracao e nomes geradas (A cheio e cursiva no relevo; B oco com luz e placa; C plano e gravado) em modelos/letreiro_familia_v3_alternativas.scad, prancha comparativa com a referencia, aberto no OpenSCAD; aguarda checklist de fidelidade e escolha do usuario
-- 2026-09-26 00:19: Plano de melhoria de design executado: comparacao v2 x referencia, criterios de design, portao 6b na skill, gate de fidelidade no meta (regras.py, 5 testes), catalogo e ebook atualizados; proxima versao do letreiro aguarda decisao do usuario
 
 ## Próximo passo
 1. Plano do cofre concluído (V0 a V7, ver [[Plano - Cofre como memória do projeto]]). **Abrir conversa nova** e retomar por esta nota e por [[03 Pendências]]; medir a nova conversa com `python scripts/medir_sessao.py --sessao ID --registrar`.
