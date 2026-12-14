@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "unofficial-bambu-mcp": {
+      "command": "C:\\Users\\marce\\.gemini\\antigravity\\mcp\\unofficial-bambu-mcp\\.venv\\Scripts\\unofficial-bambu-mcp.exe",
+      "args": [],
+      "env": {
+        "BAMBU_STUDIO_PATH": "C:\\Program Files\\Bambu Studio\\bambu-studio.exe"
+      }
+    }
+  }
+}

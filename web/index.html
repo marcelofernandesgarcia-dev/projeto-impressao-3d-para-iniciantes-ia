@@ -26,7 +26,7 @@
       color: var(--text);
       line-height: 1.5;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -51,10 +51,10 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 1fr;
       gap: 20px;
     }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -107,6 +107,50 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .semaforo {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+    }
+    .sem-ok { border-color: var(--ok); color: #86efac; }
+    .sem-warn { border-color: var(--warn); color: #fcd34d; }
+    .sem-err { border-color: var(--err); color: #fca5a5; }
+    .visual-guides {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) { .visual-guides { grid-template-columns: 1fr; } }
+    .guide-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .guide-box strong { display: block; margin-top: 4px; color: var(--text); }
+    .guide-box span { color: var(--muted); font-size: 11px; }
+    .mesa-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .mesa-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
     .err-box {
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid var(--err);
@@ -145,6 +189,33 @@
     .muted { color: var(--muted); font-size: 13px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
     .checkbox-row input { width: auto; }
+    .nav-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .nav-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .tab-pane.hidden { display: none; }
+    .sintoma-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 780px) { .sintoma-grid { grid-template-columns: 1fr; } }
+    .sintoma-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .sintoma-card h3 { margin: 8px 0 6px; font-size: 15px; }
+    .sintoma-card p { margin: 4px 0; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -152,31 +223,42 @@
     <header>
       <div>
         <h1>impressao-3d-ia · Assistente para Iniciantes</h1>
-        <div class="muted">Configuração segura → Validação automática (ciclo.py) → Cartão de Pré-voo Bambu Studio</div>
+        <div class="muted">Configuração visual segura → Validação automática (ciclo.py) → Guia passo a passo Bambu Studio</div>
       </div>
       <span class="badge" id="printer-badge">Bambu Lab A1 mini · 180×180×180 mm</span>
     </header>
 
+    <nav class="nav-tabs" aria-label="Seções do aplicativo">
+      <button type="button" class="nav-tab active" data-pane="pane-criar">1. Criar &amp; Validar Peça</button>
+      <button type="button" class="nav-tab" data-pane="pane-calibrar">2. Calibração de Folgas</button>
+      <button type="button" class="nav-tab" data-pane="pane-sintomas">3. Algo deu errado? (Sintomas)</button>
+    </nav>
+
+    <div id="pane-criar" class="tab-pane">
     <div class="grid">
-      <!-- Coluna Esquerda: Formulário Paramétrico com Guardrails -->
+      <!-- Coluna Esquerda: Formulário Paramétrico com Explicações Visuais -->
       <section class="card">
-        <h2>1. Configurar Peça</h2>
+        <h2>1. Configurar Peça e Objetivo</h2>
 
         <label for="modelo">Escolha um modelo base</label>
         <select id="modelo"></select>
         <div id="modelo-desc" class="muted" style="margin-top: 4px;"></div>
 
-        <label>Resistência (Preset de parede segura)</label>
+        <label for="perfil_objetivo">Objetivo da impressão (ajusta camada, paredes e preenchimento no fatiador)</label>
+        <select id="perfil_objetivo"></select>
+        <div id="perfil-desc" class="muted" style="margin-top: 4px;"></div>
+
+        <label>Resistência da parede no modelo (Preset seguro)</label>
         <div class="presets" id="presets-resistencia"></div>
 
         <div class="row2">
           <div>
             <label for="comprimento">Comprimento (mm · máx 180)</label>
-            <input id="comprimento" type="number" step="0.5" min="5" value="60" />
+            <input id="comprimento" type="number" step="0.5" min="5" value="150" />
           </div>
           <div>
             <label for="largura">Largura (mm · máx 180)</label>
-            <input id="largura" type="number" step="0.5" min="5" value="30" />
+            <input id="largura" type="number" step="0.5" min="5" value="50" />
           </div>
         </div>
 
@@ -187,7 +269,7 @@
           </div>
           <div>
             <label for="altura_relevo">Relevo / Camada de cor (mm · mín 0.8)</label>
-            <input id="altura_relevo" type="number" step="0.1" min="0" value="0.8" />
+            <input id="altura_relevo" type="number" step="0.1" min="0" value="1.0" />
           </div>
         </div>
 
@@ -213,6 +295,38 @@
           </div>
         </div>
 
+        <div id="semaforo" class="semaforo sem-ok">Parâmetros dentro dos limites seguros da Bambu Lab A1 mini.</div>
+
+        <!-- Mini-diagramas visuais didáticos -->
+        <div class="visual-guides">
+          <div class="guide-box">
+            <svg viewBox="0 0 120 42" width="100%" height="38" aria-label="Parede mínima 1.2 mm">
+              <rect x="12" y="10" width="96" height="6" rx="2" fill="#38bdf8" />
+              <rect x="12" y="18" width="96" height="6" rx="2" fill="#38bdf8" />
+              <rect x="12" y="26" width="96" height="6" rx="2" fill="#38bdf8" />
+            </svg>
+            <strong>Parede ≥ 1.2 mm</strong>
+            <span>3 linhas do bico 0.4 mm</span>
+          </div>
+          <div class="guide-box">
+            <svg viewBox="0 0 120 42" width="100%" height="38" aria-label="Ângulo de balanço 45 graus">
+              <line x1="20" y1="36" x2="100" y2="36" stroke="#64748b" stroke-width="2" />
+              <polygon points="30,36 55,36 72,10 47,10" fill="#22c55e" opacity="0.85" />
+              <text x="86" y="26" fill="#94a3b8" font-size="11">≤45°</text>
+            </svg>
+            <strong>Inclinação ≤ 45°</strong>
+            <span>Imprime sem suporte</span>
+          </div>
+          <div class="guide-box">
+            <svg viewBox="0 0 120 42" width="100%" height="38" aria-label="Camada de cor mínima 0.8 mm">
+              <rect x="18" y="22" width="84" height="12" rx="2" fill="#475569" />
+              <rect x="28" y="12" width="64" height="10" rx="2" fill="#f59e0b" />
+            </svg>
+            <strong>Cor / Relevo ≥ 0.8 mm</strong>
+            <span>4 camadas de 0.20 mm</span>
+          </div>
+        </div>
+
         <label class="checkbox-row">
           <input id="ignorar_guardrails" type="checkbox" />
           <span>Testar envio direto ao ciclo.py (simular erro sem trava do formulário)</span>
@@ -221,12 +335,88 @@
         <button class="btn-primary" id="btn-validar">Gerar e Verificar Peça</button>
       </section>
 
-      <!-- Coluna Direita: Resultado, Erros em 3 Partes e Cartão de Pré-voo -->
+      <!-- Coluna Direita: Mesa Virtual 180x180 mm + Cartão de Pré-voo A1 mini -->
       <section class="card">
-        <h2>2. Resultado &amp; Cartão de Pré-voo A1 mini</h2>
-        <div id="resultado-area">
-          <p class="muted">Ajuste os parâmetros ao lado e clique em <strong>Gerar e Verificar Peça</strong>.</p>
+        <h2>2. Escala na Mesa &amp; Pré-voo Bambu Studio</h2>
+
+        <div class="mesa-box">
+          <div class="mesa-header">
+            <strong>Mesa Bambu Lab A1 mini (180 × 180 mm)</strong>
+            <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input id="mostrar-cartao-ref" type="checkbox" checked style="width:auto;" />
+              <span>Mostrar cartão de referência (85×54 mm)</span>
+            </label>
+          </div>
+          <svg id="svg-mesa" viewBox="0 0 220 200" width="100%" style="max-height:210px; display:block;" role="img" aria-label="Escala proporcional na mesa de 180 por 180 milímetros"></svg>
+          <div id="mesa-legenda" class="muted" style="font-size:12px; margin-top:4px;"></div>
         </div>
+
+        <div id="resultado-area">
+          <p class="muted">Ajuste os parâmetros ao lado e clique em <strong>Gerar e Verificar Peça</strong> para gerar o roteiro completo do Bambu Studio.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <!-- Aba 2: Assistente Visual de Calibração de Folgas -->
+    <div id="pane-calibrar" class="tab-pane hidden">
+      <div class="grid">
+        <section class="card">
+          <h2>Assistente de Calibração de Folgas</h2>
+          <p class="muted">
+            Depois de imprimir a <strong>Placa de Calibração de Folga</strong> (<code>calibracao_folga.scad</code>), teste os pinos nos furos e informe abaixo os valores que funcionaram melhor na sua A1 mini. O sistema atualiza <code>config/projeto.json</code> com segurança.
+          </p>
+          <div class="row2">
+            <div>
+              <label for="folga_press">Pressão / Firme (press · mm)</label>
+              <input id="folga_press" type="number" step="0.01" min="0.05" />
+            </div>
+            <div>
+              <label for="folga_close">Justo / Padrão (close · mm)</label>
+              <input id="folga_close" type="number" step="0.01" min="0.05" />
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="folga_slide">Deslizante (slide · mm)</label>
+              <input id="folga_slide" type="number" step="0.01" min="0.05" />
+            </div>
+            <div>
+              <label for="folga_loose">Folgado (loose · mm)</label>
+              <input id="folga_loose" type="number" step="0.01" min="0.05" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-salvar-folgas">Salvar Folgas Calibradas</button>
+          <div id="calibrar-status" style="margin-top:12px;"></div>
+        </section>
+
+        <section class="card">
+          <h2>Como escolher cada folga</h2>
+          <svg viewBox="0 0 320 110" width="100%" style="max-height:130px; margin-bottom:10px;" aria-label="Diagrama de folga pino e furo">
+            <rect x="20" y="30" width="120" height="60" rx="6" fill="#0b1220" stroke="#475569" stroke-width="1.5" />
+            <rect x="52" y="30" width="56" height="42" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+            <rect x="60" y="12" width="40" height="50" rx="4" fill="#38bdf8" fill-opacity="0.7" />
+            <text x="160" y="45" fill="#f8fafc" font-size="12">Folga = folga total no diâmetro</text>
+            <text x="160" y="65" fill="#94a3b8" font-size="11">press &lt; close &lt; slide &lt; loose</text>
+          </svg>
+          <div class="preflight-item"><strong>Pressão (press):</strong> entra com leve força, não solta sozinho.</div>
+          <div class="preflight-item"><strong>Justo (close):</strong> entra alinhado sem folga perceptível (padrão).</div>
+          <div class="preflight-item"><strong>Deslizante (slide):</strong> desliza suavemente com a mão.</div>
+          <div class="preflight-item"><strong>Folgado (loose):</strong> encaixe livre para tampas fáceis.</div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Aba 3: Galeria Visual de Sintomas e Diagnóstico -->
+    <div id="pane-sintomas" class="tab-pane hidden">
+      <section class="card" style="margin-bottom:20px;">
+        <h2>Algo deu errado na impressão? Identifique pelo visual</h2>
+        <div id="sintomas-grid" class="sintoma-grid"></div>
+      </section>
+      <section class="card">
+        <h2>Lições de Erros Curadas no Projeto (ebook/erros.json)</h2>
+        <input id="busca-erro-ebook" type="text" placeholder="Buscar por sintoma ou causa (ex.: cor, fatiador, letra)..." style="margin-bottom:12px;" />
+        <div id="erros-ebook-lista"></div>
       </section>
     </div>
   </div>
@@ -240,7 +430,16 @@
 
       const selModelo = document.getElementById("modelo");
       selModelo.innerHTML = CFG.modelos.map(m => `<option value="${m.id}">${m.nome}</option>`).join("");
-      selModelo.addEventListener("change", aplicarDefaultsModelo);
+      selModelo.addEventListener("change", () => {
+        aplicarDefaultsModelo();
+        atualizarSemaforoEMesa();
+      });
+
+      const selPerfil = document.getElementById("perfil_objetivo");
+      selPerfil.innerHTML = CFG.perfis_objetivo.map(p =>
+        `<option value="${p.id}" ${p.id === "equilibrada" ? "selected" : ""}>${p.nome} (${p.altura_camada_mm.toFixed(2)} mm · ${p.paredes} paredes · ${p.preenchimento})</option>`
+      ).join("");
+      selPerfil.addEventListener("change", aplicarPerfilSelecionado);
 
       const presetsDiv = document.getElementById("presets-resistencia");
       presetsDiv.innerHTML = CFG.presets_resistencia.map((p, idx) =>
@@ -251,6 +450,7 @@
           presetsDiv.querySelectorAll("button").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           document.getElementById("parede_mm").value = btn.dataset.parede;
+          atualizarSemaforoEMesa();
         });
       });
 
@@ -265,7 +465,22 @@
         `<option value="${k}">${nomesEncaixe[k] || k} — ${v} mm</option>`
       ).join("");
 
+      ["comprimento", "largura", "parede_mm", "altura_relevo"].forEach(id => {
+        document.getElementById(id).addEventListener("input", atualizarSemaforoEMesa);
+      });
+      document.getElementById("mostrar-cartao-ref").addEventListener("change", atualizarSemaforoEMesa);
+
       aplicarDefaultsModelo();
+      aplicarPerfilSelecionado();
+      atualizarSemaforoEMesa();
+    }
+
+    function aplicarPerfilSelecionado() {
+      const id = document.getElementById("perfil_objetivo").value;
+      const p = CFG.perfis_objetivo.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("perfil-desc").textContent = p.descricao;
+      document.getElementById("altura_camada_mm").value = p.altura_camada_mm.toFixed(2);
     }
 
     function aplicarDefaultsModelo() {
@@ -281,12 +496,67 @@
       document.getElementById("altura_troca_mm").value = m.usa_troca_cor ? "2.4" : "";
     }
 
+    function atualizarSemaforoEMesa() {
+      if (!CFG) return;
+      const comp = Number(document.getElementById("comprimento").value) || 0;
+      const larg = Number(document.getElementById("largura").value) || 0;
+      const parede = Number(document.getElementById("parede_mm").value) || 0;
+      const relevo = Number(document.getElementById("altura_relevo").value) || 0;
+
+      const sem = document.getElementById("semaforo");
+      const avisos = [];
+      if (comp > 180 || larg > 180) avisos.push("Excede a mesa 180×180 mm da A1 mini.");
+      if (parede < CFG.limites.parede_minima_mm) avisos.push(`Parede (${parede} mm) abaixo do mínimo (${CFG.limites.parede_minima_mm} mm).`);
+      if (relevo > 0 && relevo < CFG.limites.camada_cor_min_mm) avisos.push(`Relevo/cor (${relevo} mm) abaixo do mínimo (${CFG.limites.camada_cor_min_mm} mm).`);
+
+      if (avisos.length > 0) {
+        sem.className = "semaforo sem-err";
+        sem.textContent = "Atenção: " + avisos.join(" ");
+      } else if (parede === CFG.limites.parede_minima_mm) {
+        sem.className = "semaforo sem-warn";
+        sem.textContent = "Parede no limite mínimo (1.2 mm — uso decorativo). Para uso diário, prefira 2.0 mm.";
+      } else {
+        sem.className = "semaforo sem-ok";
+        sem.textContent = "Parâmetros dentro dos limites seguros da Bambu Lab A1 mini.";
+      }
+
+      // Desenha mesa 180x180 mm em escala 1:1 no SVG (offset x=20, y=10)
+      const svg = document.getElementById("svg-mesa");
+      const showRef = document.getElementById("mostrar-cartao-ref").checked;
+      const pecaW = Math.max(4, Math.min(200, comp));
+      const pecaH = Math.max(4, Math.min(190, larg));
+      const px = 20 + (180 - Math.min(180, comp)) / 2;
+      const py = 10 + (180 - Math.min(180, larg)) / 2;
+      const corPeca = (comp > 180 || larg > 180) ? "#ef4444" : "#38bdf8";
+
+      let html = `
+        <rect x="20" y="10" width="180" height="180" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+        <line x1="80" y1="10" x2="80" y2="190" stroke="#1e293b" stroke-width="1" />
+        <line x1="140" y1="10" x2="140" y2="190" stroke="#1e293b" stroke-width="1" />
+        <line x1="20" y1="70" x2="200" y2="70" stroke="#1e293b" stroke-width="1" />
+        <line x1="20" y1="130" x2="200" y2="130" stroke="#1e293b" stroke-width="1" />
+        <rect x="${px}" y="${py}" width="${pecaW}" height="${pecaH}" rx="2" fill="${corPeca}" fill-opacity="0.35" stroke="${corPeca}" stroke-width="1.5" />
+        <text x="110" y="${py + pecaH / 2 + 4}" text-anchor="middle" fill="#f8fafc" font-size="11">${comp}×${larg} mm</text>
+      `;
+      if (showRef) {
+        html += `
+          <rect x="24" y="132" width="85" height="54" rx="3" fill="none" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.2" />
+          <text x="66" y="182" text-anchor="middle" fill="#fcd34d" font-size="9">Cartão 85×54 mm</text>
+        `;
+      }
+      svg.innerHTML = html;
+      const ocupacao = Math.round((comp * larg) / (180 * 180) * 100);
+      document.getElementById("mesa-legenda").textContent =
+        `Sua peça (${comp}×${larg} mm) ocupa cerca de ${ocupacao}% da área da mesa da A1 mini.`;
+    }
+
     async function validarPeca() {
       const area = document.getElementById("resultado-area");
       area.innerHTML = `<p class="muted">Executando OpenSCAD e verificando regras...</p>`;
 
       const payload = {
         modelo: document.getElementById("modelo").value,
+        perfil_objetivo: document.getElementById("perfil_objetivo").value,
         ignorar_guardrails: document.getElementById("ignorar_guardrails").checked,
         altura_troca_mm: document.getElementById("altura_troca_mm").value,
         altura_camada_mm: document.getElementById("altura_camada_mm").value,
@@ -313,7 +583,7 @@
       const area = document.getElementById("resultado-area");
       if (!data.ok) {
         const erros = data.erros_traduzidos || [];
-        area.innerHTML = erros.map((e, i) => `
+        area.innerHTML = erros.map(e => `
           <div class="err-box">
             <h3>Ajuste necessário (${e.regra})</h3>
             <p><strong>1. O que aconteceu na impressora:</strong> ${e.o_que_aconteceu}</p>
@@ -326,6 +596,7 @@
           btn.addEventListener("click", () => {
             const el = document.getElementById(btn.dataset.campo);
             if (el) el.value = btn.dataset.valor;
+            atualizarSemaforoEMesa();
             validarPeca();
           });
         });
@@ -336,12 +607,18 @@
       area.innerHTML = `
         <div class="ok-box">
           <strong>Peça aprovada para a ${pf.impressora}!</strong>
-          <div class="muted" style="margin-top:4px;">Medidas finais: ${pf.medidas_mm.join(" × ")} mm</div>
+          <div class="muted" style="margin-top:4px;">Medidas finais: ${pf.medidas_mm.join(" × ")} mm · Perfil: ${pf.perfil_fatiamento.nome}</div>
         </div>
         <div class="preflight-item"><strong>Placa recomendada:</strong> ${pf.placa_recomendada}</div>
         <div class="preflight-item"><strong>Orientação na mesa:</strong> ${pf.orientacao}</div>
         <div class="preflight-item"><strong>Suportes:</strong> ${pf.suporte.texto}</div>
         ${pf.pausa_cor ? `<div class="preflight-item pausa-destaque"><strong>Pausa de cor calculada:</strong> ${pf.pausa_cor.instrucao}</div>` : ""}
+        <div class="preflight-item">
+          <strong>Passo a passo no Bambu Studio:</strong>
+          <ul style="list-style:none; margin:6px 0 0 0; padding:0;">
+            ${pf.passo_a_passo_bambu.map(p => `<li style="margin-bottom:4px;">${p}</li>`).join("")}
+          </ul>
+        </div>
         <div class="preflight-item">
           <strong>Checklist antes de clicar em Print:</strong>
           <ul style="margin:6px 0 0 18px; padding:0;">
@@ -353,7 +630,91 @@
     }
 
     document.getElementById("btn-validar").addEventListener("click", validarPeca);
-    carregarConfig();
+
+    // Navegação entre abas
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const alvo = btn.dataset.pane;
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== alvo));
+      });
+    });
+
+    function preencherFolgasAtuais() {
+      if (!CFG || !CFG.folgas_encaixe_mm) return;
+      document.getElementById("folga_press").value = CFG.folgas_encaixe_mm.press;
+      document.getElementById("folga_close").value = CFG.folgas_encaixe_mm.close;
+      document.getElementById("folga_slide").value = CFG.folgas_encaixe_mm.slide;
+      document.getElementById("folga_loose").value = CFG.folgas_encaixe_mm.loose;
+    }
+
+    document.getElementById("btn-salvar-folgas").addEventListener("click", async () => {
+      const status = document.getElementById("calibrar-status");
+      const folgas = {
+        press: Number(document.getElementById("folga_press").value),
+        close: Number(document.getElementById("folga_close").value),
+        slide: Number(document.getElementById("folga_slide").value),
+        loose: Number(document.getElementById("folga_loose").value),
+      };
+      const resp = await fetch("/api/calibrar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ folgas }),
+      });
+      const data = await resp.json();
+      if (!data.ok) {
+        status.innerHTML = `<div class="err-box"><strong>Não foi possível salvar:</strong> ${data.erro}</div>`;
+        return;
+      }
+      CFG.folgas_encaixe_mm = data.folgas_encaixe_mm;
+      status.innerHTML = `<div class="ok-box"><strong>Folgas atualizadas em config/projeto.json!</strong></div>`;
+    });
+
+    const ICONES_SINTOMA = {
+      fios: `<svg viewBox="0 0 120 42" width="100" height="36"><rect x="15" y="10" width="22" height="28" fill="#475569"/><rect x="83" y="10" width="22" height="28" fill="#475569"/><path d="M37 16 Q60 22 83 14 M37 26 Q60 18 83 28" stroke="#f59e0b" stroke-width="1.5" fill="none"/></svg>`,
+      warping: `<svg viewBox="0 0 120 42" width="100" height="36"><line x1="10" y1="36" x2="110" y2="36" stroke="#64748b" stroke-width="2"/><path d="M20 26 Q60 38 100 26 L100 14 L20 14 Z" fill="#ef4444" fill-opacity="0.7"/></svg>`,
+      encaixe: `<svg viewBox="0 0 120 42" width="100" height="36"><rect x="20" y="18" width="38" height="18" fill="#475569"/><rect x="64" y="10" width="36" height="18" fill="#38bdf8"/></svg>`,
+      buracos: `<svg viewBox="0 0 120 42" width="100" height="36"><rect x="20" y="12" width="80" height="20" fill="#475569"/><circle cx="42" cy="22" r="4" fill="#0f172a"/><circle cx="62" cy="22" r="4" fill="#0f172a"/><circle cx="80" cy="22" r="4" fill="#0f172a"/></svg>`,
+    };
+
+    let ERROS_EBOOK = [];
+    async function carregarDiagnostico() {
+      const resp = await fetch("/api/diagnostico");
+      const data = await resp.json();
+      document.getElementById("sintomas-grid").innerHTML = data.sintomas.map(s => `
+        <div class="sintoma-card">
+          ${ICONES_SINTOMA[s.icone] || ""}
+          <h3>${s.titulo}</h3>
+          <p><strong>Aparência:</strong> ${s.aparencia}</p>
+          <p><strong>Causa provável:</strong> ${s.causa}</p>
+          <p style="color:#86efac;"><strong>Ajuste no Bambu Studio:</strong> ${s.ajuste_bambu}</p>
+        </div>
+      `).join("");
+      ERROS_EBOOK = data.erros_ebook || [];
+      renderErrosEbook("");
+    }
+
+    function renderErrosEbook(filtro) {
+      const q = filtro.trim().toLowerCase();
+      const lista = ERROS_EBOOK.filter(e =>
+        !q || (e.titulo + " " + e.o_que_deu_errado + " " + e.causa + " " + e.correcao).toLowerCase().includes(q)
+      );
+      document.getElementById("erros-ebook-lista").innerHTML = lista.map(e => `
+        <div class="preflight-item">
+          <strong>${e.titulo}</strong>
+          <div class="muted" style="margin-top:4px;"><strong>Causa:</strong> ${e.causa}</div>
+          <div style="margin-top:4px; color:#86efac;"><strong>Correção:</strong> ${e.correcao}</div>
+        </div>
+      `).join("") || `<p class="muted">Nenhuma lição encontrada para este filtro.</p>`;
+    }
+
+    document.getElementById("busca-erro-ebook").addEventListener("input", ev => renderErrosEbook(ev.target.value));
+
+    carregarConfig().then(() => {
+      preencherFolgasAtuais();
+      carregarDiagnostico();
+    });
   </script>
 </body>
 </html>

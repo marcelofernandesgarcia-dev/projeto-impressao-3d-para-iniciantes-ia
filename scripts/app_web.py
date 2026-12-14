@@ -16,6 +16,7 @@ from urllib.parse import unquote, urlparse
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import diagnostico  # noqa: E402
 import preflight  # noqa: E402
 import tradutor_erros  # noqa: E402
 
@@ -115,6 +116,7 @@ def montar_payload_config(cfg):
             {"id": "reforcada", "rotulo": "Reforçada (3.2 mm)", "parede_mm": 3.2},
         ],
         "folgas_encaixe_mm": regras_cfg.get("folgas_encaixe_mm", {}),
+        "perfis_objetivo": list(preflight.PERFIS_OBJETIVO.values()),
         "modelos": MODELOS_INICIANTES,
     }
 
@@ -157,7 +159,8 @@ def executar_validacao(payload, cfg):
     parametros = payload.get("parametros", {})
     ignorar_guardrails = bool(payload.get("ignorar_guardrails", False))
     altura_troca = payload.get("altura_troca_mm")
-    altura_camada = float(payload.get("altura_camada_mm") or 0.20)
+    altura_camada = payload.get("altura_camada_mm")
+    perfil_objetivo = payload.get("perfil_objetivo", "equilibrada")
 
     if not ignorar_guardrails:
         erros_form = validar_guardrails_preventivos(parametros, cfg)
@@ -208,13 +211,15 @@ def executar_validacao(payload, cfg):
         }
 
     altura_troca_val = float(altura_troca) if altura_troca not in (None, "", 0, "0") else None
+    altura_camada_val = float(altura_camada) if altura_camada not in (None, "", 0, "0") else None
     cartao = preflight.gerar_cartao_preflight(
         modelo=modelo,
         medidas_mm=medidas,
         balanco_mm2=balanco,
         cfg=cfg,
         altura_troca_mm=altura_troca_val,
-        altura_camada_mm=altura_camada,
+        altura_camada_mm=altura_camada_val,
+        perfil_objetivo=perfil_objetivo,
     )
     return {
         "ok": True,
@@ -255,6 +260,11 @@ class Handler(BaseHTTPRequestHandler):
             self._enviar_arquivo(RAIZ / "web" / "index.html")
         elif rota == "/api/config":
             self._enviar_json(montar_payload_config(carregar_cfg()))
+        elif rota == "/api/diagnostico":
+            self._enviar_json({
+                "sintomas": diagnostico.SINTOMAS_FISICOS,
+                "erros_ebook": diagnostico.carregar_erros_ebook(RAIZ / "ebook" / "erros.json"),
+            })
         elif rota.startswith("/stl/"):
             rel = rota.lstrip("/")
             alvo = (RAIZ / rel).resolve()
@@ -263,6 +273,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(403, "Acesso negado")
                 return
             self._enviar_arquivo(alvo)
+        elif parsed.path == "/api/calibrar":
+            tamanho = int(self.headers.get("Content-Length", 0))
+            bruto = self.rfile.read(tamanho)
+            try:
+                payload = json.loads(bruto.decode("utf-8"))
+                folgas = diagnostico.atualizar_folgas_projeto(RAIZ / "config" / "projeto.json", payload.get("folgas", {}))
+                self._enviar_json({"ok": True, "folgas_encaixe_mm": folgas}, 200)
+            except Exception as exc:
+                self._enviar_json({"ok": False, "erro": str(exc)}, 400)
         else:
             self.send_error(404, "Rota não encontrada")
 
@@ -275,6 +294,15 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.loads(bruto.decode("utf-8"))
                 resposta = executar_validacao(payload, carregar_cfg())
                 self._enviar_json(resposta, 200)
+            except Exception as exc:
+                self._enviar_json({"ok": False, "erro": str(exc)}, 400)
+        elif parsed.path == "/api/calibrar":
+            tamanho = int(self.headers.get("Content-Length", 0))
+            bruto = self.rfile.read(tamanho)
+            try:
+                payload = json.loads(bruto.decode("utf-8"))
+                folgas = diagnostico.atualizar_folgas_projeto(RAIZ / "config" / "projeto.json", payload.get("folgas", {}))
+                self._enviar_json({"ok": True, "folgas_encaixe_mm": folgas}, 200)
             except Exception as exc:
                 self._enviar_json({"ok": False, "erro": str(exc)}, 400)
         else:

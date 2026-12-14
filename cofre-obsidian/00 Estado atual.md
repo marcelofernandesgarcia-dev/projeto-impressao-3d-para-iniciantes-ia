@@ -32,6 +32,7 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 
 ## Últimas atividades
 
+- 2026-12-14 14:23: Etapas 2A e 2B do MVP web (mesa 180x180, diagramas SVG, perfis de objetivo, calibracao de folgas e galeria de sintomas), estrutura Antigravity (AGENTS.md, .agents/, unofficial-bambu-mcp) e estudo oficial da A1 mini; 670 testes verdes
 - 2026-12-14 11:14: Fase 1 MVP web (app_web.py, web/index.html, tradutor_erros.py, preflight.py): interface guiada para iniciantes na A1 mini, presets seguros, traducao de erros em 3 partes, pre-voo com camada de pausa e 665 testes verdes; video demo narrado com Kokoro (F:\kokoro-tts)
 - 2026-09-26 16:38: Atualizacao geral: README, Estado atual, Guia tecnico, indice; licoes propostas P1-P8; backup local verificado; push para o GitHub
 - 2026-09-26 16:29: 5 modelos CC0 + exemplo estudados por completo: 3MF lidos, fatiados na A1 mini, fichas 00 a 05 e sintese no cofre, ferramenta estudar_3mf com testes; capitulo 16 do ebook atualizado
@@ -41,7 +42,6 @@ Projeto **pessoal** (uso e cunho pessoal, ver [[Regra do projeto - Uso pessoal]]
 - 2026-09-26 14:23: Caminho B do chaveiro: escudo preto e branco, ciclo aprovado M2, aberto no OpenSCAD (F5) e Bambu Studio, pausa na camada 13, fatiado 4,73 g e 16 min; nada enviado a impressora
 - 2026-09-26 14:12: Referencias de chaveiros em 2 cores arquivadas (escudo SUA LOGO AQUI e LOTUS); estudo de tecnicas registrado; aguardando escolha do caminho para o robozinho
 - 2026-09-26 13:51: Chaveiro robozinho em duas etapas (preto/branco): 3 partes, ciclo aprovado, fatiado no Bambu (placa 1 preto 2,57 g; placa 2 branco 1,73 g); OpenSCAD com F5; janela travada do Lenovo Vantage cobre o viewport
-- 2026-09-26 13:27: Chaveiro do robozinho (teste): referencia arquivada, camadas SVG, modelo em relevo 50 mm, ciclo aprovado em M2, aberto no OpenSCAD e Bambu Studio; falta validacao do usuario, variante e prancha
 
 ## Próximo passo
 1. **Com o usuário (validação):** plano E1 a E8 e lições candidatas ([[Aprendizados validados - projeto 3D]]); checklist de fidelidade do escudo v2 olhando a prancha; qual etapa começar (E1 fichas restantes ou E2 ferramenta de cores discretas).

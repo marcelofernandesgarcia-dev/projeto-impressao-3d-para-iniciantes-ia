@@ -9,6 +9,9 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import app_web  # noqa: E402
 
 
+import diagnostico  # noqa: E402
+
+
 class TestAppWeb(unittest.TestCase):
     def setUp(self):
         self.cfg = app_web.carregar_cfg()
@@ -40,7 +43,11 @@ class TestAppWeb(unittest.TestCase):
     def test_payload_config_inclui_presets_e_folgas(self):
         payload = app_web.montar_payload_config(self.cfg)
         self.assertEqual(len(payload["presets_resistencia"]), 3)
+        self.assertEqual(len(payload["perfis_objetivo"]), 4)
         self.assertIn("close", payload["folgas_encaixe_mm"])
+
+    def test_sintomas_diagnostico_disponiveis(self):
+        self.assertEqual(len(diagnostico.SINTOMAS_FISICOS), 4)
 
 
 if __name__ == "__main__":

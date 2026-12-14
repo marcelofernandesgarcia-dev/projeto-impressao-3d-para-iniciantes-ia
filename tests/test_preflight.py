@@ -49,9 +49,25 @@ class TestPreflight(unittest.TestCase):
             medidas_mm=[50.0, 50.0, 30.0],
             balanco_mm2=15.0,
             cfg=self.cfg,
+            perfil_objetivo="resistente",
         )
         self.assertTrue(cartao["suporte"]["necessario"])
         self.assertIsNone(cartao["pausa_cor"])
+        self.assertEqual(cartao["perfil_fatiamento"]["paredes"], 5)
+        self.assertIn("Enable support", cartao["passo_a_passo_bambu"][3])
+
+    def test_perfil_fino_recalcula_camada_de_pausa(self):
+        cartao = preflight.gerar_cartao_preflight(
+            modelo="chaveiro_robozinho_placa_v2",
+            medidas_mm=[44.0, 50.0, 3.6],
+            balanco_mm2=0.0,
+            cfg=self.cfg,
+            altura_troca_mm=2.4,
+            perfil_objetivo="fino",
+        )
+        self.assertEqual(cartao["pausa_cor"]["altura_camada_mm"], 0.16)
+        self.assertEqual(cartao["pausa_cor"]["camada"], 15)
+        self.assertIn("Add Pause", cartao["passo_a_passo_bambu"][4])
 
 
 if __name__ == "__main__":
